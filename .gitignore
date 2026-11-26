@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
+secrets/
+
+# build / tooling
+build/
+.gradle/
+.idea/
+*.log
+.claude/settings.local.json
