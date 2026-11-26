@@ -10,10 +10,11 @@ Pilot app for the factory: minimal offline Android utility (cache, memory, batte
 Research done; scope decided 2026-11-27 (see `vision.md`): personal sideload app, all features incl. advanced ones, Play-restricted parts isolated, Play publishing deferred. No code yet. No app repo yet.
 
 ## Next
-1. PRD (#20) for the decided scope.
+1. Owner signs off PRD (`prd.md`, `requirements.md`, #20 PR).
 2. Architect (#21, modules, advanced-layer isolation, repo strategy ADR) and UX/UI (#22) in parallel only if independent.
 
 ## Blockers / needs approval
+- PRD sign-off (#20).
 - Creating the app repo and any module repos.
 - Creating the app repo and any module repos.
 
@@ -28,4 +29,4 @@ Research done; scope decided 2026-11-27 (see `vision.md`): personal sideload app
 - Ads and billing SDKs add third-party code and policy obligations.
 
 ## Pointers
-`vision.md`, `research/`. Still missing: `tech-stack.md` (Architect). Others on demand.
+`vision.md`, `prd.md`, `requirements.md`, `research/`. Still missing: `tech-stack.md` (Architect). Others on demand.
