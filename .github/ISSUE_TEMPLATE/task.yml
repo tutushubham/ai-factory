@@ -1,0 +1,69 @@
+name: Task
+description: A unit of factory or app work
+title: "[task] "
+labels: ["status:backlog"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Task type
+      options: [feature, bug, research, refactor, test, docs, infra]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P1, P2, P3]
+      default: 1
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      placeholder: factory | phone-optimizer | ...
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Assigned agent
+      options: [director, product-research, android-architect, android-engineer, qa-director, code-reviewer, documentation]
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Dependencies
+      placeholder: "#12, #14"
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options: [low, medium, high]
+  - type: input
+    id: skills
+    attributes:
+      label: Required skills
+  - type: input
+    id: tests
+    attributes:
+      label: Required tests
+  - type: dropdown
+    id: approval
+    attributes:
+      label: Human approval required
+      options: ["no", "yes"]
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Budget
+      options: [small, medium, large]

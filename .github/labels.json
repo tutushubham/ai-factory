@@ -1,0 +1,10 @@
+[
+  {"name": "status:backlog", "color": "ededed", "description": "Not yet ready"},
+  {"name": "status:ready", "color": "0e8a16", "description": "Director should analyze and route"},
+  {"name": "status:planning", "color": "1d76db", "description": "Being planned"},
+  {"name": "status:in-progress", "color": "fbca04", "description": "Being implemented"},
+  {"name": "status:review", "color": "5319e7", "description": "In code review"},
+  {"name": "status:testing", "color": "0052cc", "description": "In QA"},
+  {"name": "status:blocked", "color": "b60205", "description": "Blocked, see comments"},
+  {"name": "status:approval-required", "color": "d93f0b", "description": "Waiting for the user"}
+]

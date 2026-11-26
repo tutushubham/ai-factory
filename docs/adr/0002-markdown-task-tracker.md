@@ -1,6 +1,6 @@
 # ADR 0002: Markdown task files as the initial tracker
 
-- Status: Accepted (user approval 2026-11-27)
+- Status: Superseded by ADR 0003 (2026-11-27)
 - Date: 2026-11-27
 
 ## Context

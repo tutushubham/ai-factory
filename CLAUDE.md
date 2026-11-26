@@ -35,8 +35,10 @@ Definitions go in `agents/` (Phase 3). Agent = ownership; skill = reusable proce
 - Approval-required = a task with `approval: required`, any merge/release, any new dependency of unknown provenance, any spend.
 
 ## Tasks
-Markdown files in `tasks/` (see ADR 0002). Statuses: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done.
-Moving a task to Ready means: analyze it, set owner/dependencies/risk/tests, and split it if it is more than about a day of work.
+GitHub Issues (see ADR 0003), via `gh issue`. Status = one `status:*` label; closed = Done. Execution history = issue comments. Sub-tasks = linked issues.
+Statuses: backlog, ready, planning, in-progress, review, testing, blocked, approval-required, Done (closed).
+When an issue is `status:ready`: analyze it, set owner/dependencies/risk/tests, split it if it is more than about a day of work, comment the routing decision, move the label.
+Use `gh issue list --label status:ready --json number,title` rather than loading all issues.
 
 ## Learning
 Record observations in the task file. Promote to knowledge or a skill change only with evidence from at least one validated run, a version bump and a note of why. One-off failures stay observations.

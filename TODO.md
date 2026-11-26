@@ -15,7 +15,9 @@
 - [ ] Smoke test: create a dummy task, have the Director route it, check it follows CLAUDE.md and updates BOARD.md; then delete the dummy
 
 - [x] Task-flow smoke test (file format + board update) done inline; the real test (a fresh Claude Code session opened in this folder auto-loading CLAUDE.md) still to do
-- [ ] Reconsider tracker per "reuse famous tools": `gh` is logged in (scopes: repo, workflow; no `project` scope). GitHub Issues works today; Projects board needs `gh auth refresh -s project`. Decide before Phase 5.
+- [x] Tracker switched to GitHub Issues (ADR 0003 supersedes 0002); issue template and label list in `.github/`
+- [ ] Create private GitHub repo `ai-factory`, push, apply labels (needs user confirmation of name/visibility)
+- [ ] Optional later: Projects board (`gh auth refresh -s project`)
 
 ## Phase 3: Agents and skills (drafted)
 - [x] Agent contract template and skill template (with version/evidence change log)
