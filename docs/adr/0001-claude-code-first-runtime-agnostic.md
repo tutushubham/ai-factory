@@ -16,6 +16,7 @@
 2. All durable knowledge lives in this git repo as plain files, independent of any runtime.
 3. Hermes is deferred. It may be adopted later as a replaceable Director once a provider route is acceptable. Evaluation, if any, uses a non-Claude provider.
 4. `ANTHROPIC_API_KEY` must stay unset (Claude Code would bill the API instead of the subscription).
+5. The user has an API key (noted 2026-11-27). It is a fallback only: usable after explicit per-use approval, never stored in this repo or printed. This also reopens Hermes as a supported option (API-key auth), which will be reconsidered with a budget cap.
 
 ## Consequences
 - Phases 2-7 and 10 are unaffected by the runtime choice.

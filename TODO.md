@@ -1,19 +1,23 @@
 # Factory TODO
 
-## Phase 1: Environment
+## Phase 1: Environment (done except GitHub repo)
 - [x] Assess environment (Git, Python 3.13, Node 22, gh, JDK 21, adb, Android SDK present)
 - [x] Decide runtime: Claude Code first, Hermes deferred (ADR 0001)
-- [x] Create repo `C:\dev\ai-factory`, architecture doc, ADR 0001
-- [ ] Initial commit (needs user go-ahead)
-- [ ] Create GitHub repo for the factory (private), needs user approval
-- [ ] Confirm Claude Code subscription login works from `C:\dev\ai-factory` and `ANTHROPIC_API_KEY` is unset
-- [ ] Check Android SDK: emulator package, system image, AVD (needed by Phase 9)
+- [x] Create repo `C:\dev\ai-factory`, architecture doc, ADR 0001; initial commit
+- [x] Verify `ANTHROPIC_API_KEY` unset at User and Machine level (2026-11-27)
+- [x] Android SDK check: platforms 31/34/35/36/37, build-tools up to 37, platform-tools, cmdline-tools. **Missing: `emulator` package and any system image/AVD** (install in Phase 9, needs approval; ~1-2 GB)
+- [ ] Create private GitHub repo for the factory (needs user approval)
 
-## Phase 2: Director + project structure (next)
-- [ ] `CLAUDE.md` with Director rules, safety rules, budget rules
-- [ ] Project brain template (`projects/_template/`) with `PROJECT_STATE.md`
-- [ ] Decide task tracker: GitHub Issues + Projects vs. markdown (evaluate simplest first)
+## Phase 2: Director + project structure (in progress)
+- [x] `CLAUDE.md` Director, safety and budget rules
+- [x] `tasks/` template and `BOARD.md`; `projects/_template/PROJECT_STATE.md`
+- [x] ADR 0002 (markdown task tracker) accepted
+- [ ] Smoke test: create a dummy task, have the Director route it, check it follows CLAUDE.md and updates BOARD.md; then delete the dummy
+
+## Phase 3: Agents and skills (next)
+- [ ] Agent contract template (`agents/_TEMPLATE.md`): role, responsibilities, boundaries, inputs, outputs, tools, skills, context, permissions, evaluation, feedback loop, escalation
+- [ ] Define the 7 initial agents; skill template with version/validation fields
 
 ## Parked / revisit
-- [ ] Hermes as Director: revisit if Anthropic documents a supported subscription route or a paid API budget is approved
+- [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
 - [ ] Usage tracking approach (approximate per-task cost log)
