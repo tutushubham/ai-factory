@@ -40,6 +40,16 @@ Statuses: backlog, ready, planning, in-progress, review, testing, blocked, appro
 When an issue is `status:ready`: analyze it, set owner/dependencies/risk/tests, split it if it is more than about a day of work, comment the routing decision, move the label.
 Use `gh issue list --label status:ready --json number,title` rather than loading all issues.
 
+## Retrieval (project brain; details in `projects/_template/README.md`)
+Always read `PROJECT_STATE.md` first (max 40 lines), then only:
+- feature: `prd.md`, `requirements.md`, `architecture.md`/`modules.md`, `coding-guidelines.md`
+- bug: `modules.md`, `testing-strategy.md`
+- research: `research/` first, then `vision.md`
+- UI: `design-system.md`, `ux-flows.md`
+- test: `testing-strategy.md`, `requirements.md`
+- refactor/infra: `architecture.md`, `tech-stack.md`, `adr/`
+Missing file = not needed yet; don't create it unless the task requires it.
+
 ## Learning
 Record observations in the task file. Promote to knowledge or a skill change only with evidence from at least one validated run, a version bump and a note of why. One-off failures stay observations.
 

@@ -1,30 +1,36 @@
 # Factory TODO
 
-## Phase 1: Environment (done except GitHub repo)
+## Phase 1: Environment (done)
 - [x] Assess environment (Git, Python 3.13, Node 22, gh, JDK 21, adb, Android SDK present)
 - [x] Decide runtime: Claude Code first, Hermes deferred (ADR 0001)
 - [x] Create repo `C:\dev\ai-factory`, architecture doc, ADR 0001; initial commit
 - [x] Verify `ANTHROPIC_API_KEY` unset at User and Machine level (2026-11-27)
 - [x] Android SDK check: platforms 31/34/35/36/37, build-tools up to 37, platform-tools, cmdline-tools. **Missing: `emulator` package and any system image/AVD** (install in Phase 9, needs approval; ~1-2 GB)
-- [ ] Create private GitHub repo for the factory (needs user approval)
+- [x] Private GitHub repo `tutushubham/ai-factory` exists; status labels applied
 
-## Phase 2: Director + project structure (in progress)
+## Phase 2: Director + project structure (done)
 - [x] `CLAUDE.md` Director, safety and budget rules
-- [x] `tasks/` template and `BOARD.md`; `projects/_template/PROJECT_STATE.md`
-- [x] ADR 0002 (markdown task tracker) accepted
-- [ ] Smoke test: create a dummy task, have the Director route it, check it follows CLAUDE.md and updates BOARD.md; then delete the dummy
-
-- [x] Task-flow smoke test (file format + board update) done inline; the real test (a fresh Claude Code session opened in this folder auto-loading CLAUDE.md) still to do
-- [x] Tracker switched to GitHub Issues (ADR 0003 supersedes 0002); issue template and label list in `.github/`
-- [x] Private GitHub repo `tutushubham/ai-factory` exists (already contained commit e1d6af3 when checked); status labels applied
-- [ ] Issue #1 "Define project brain conventions (Phase 4)" is `status:ready`: run the Director on it from a fresh Claude Code session in `C:\dev\ai-factory` (this is also the real routing/CLAUDE.md test)
+- [x] Tracker: GitHub Issues (ADR 0003 supersedes 0002); issue template and label list in `.github/`
+- [x] Real test: a fresh Claude Code session in this folder loaded CLAUDE.md and routed issue #1 correctly (3 tool calls)
 - [ ] Optional later: Projects board (`gh auth refresh -s project`)
 
-## Phase 3: Agents and skills (drafted)
+## Phase 3: Agents and skills (done for now)
 - [x] Agent contract template and skill template (with version/evidence change log)
 - [x] 7 initial agents: director, product-research, android-architect, android-engineer, qa-director, code-reviewer, documentation
+- [x] First real task routed and executed through the Director (issue #1 -> PR #2)
 - [ ] Skills are named in agents as "to be written"; write each only when first needed
-- [ ] Real run: have the Director route one real task through agents (do this with the first factory task, not a dummy)
+
+## Phase 4: Project memory (done via PR #2)
+- [x] Brain conventions in `projects/_template/README.md`; PROJECT_STATE.md max 40 lines; retrieval rule in CLAUDE.md
+- [ ] Verify the Retrieval section in a fresh session on the next real task
+
+## Follow-ups from the first Director run (small)
+- [ ] CLAUDE.md: low-risk `approval: no` tasks go to a feature branch without asking (Director asked unnecessarily on #1)
+- [ ] Issue/PR comment format: add an "Agent:" line (all comments appear as the one GitHub user)
+
+## Next phases
+- [ ] Phase 5: deepen routing and subtasks as needed
+- [ ] Phase 7: Android build integration (Gradle build + unit tests runnable by the Engineer) before Phase 9 QA/emulator
 
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
