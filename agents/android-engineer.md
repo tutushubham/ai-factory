@@ -27,7 +27,7 @@ Code on a feature branch, test results, short handoff note in the task file.
 Git, Gradle, Android SDK, adb, files.
 
 ## Skills
-android-build, compose-feature, unit-testing (to be written).
+android-build (v0.1.0, written), compose-feature, unit-testing (to be written).
 
 ## Context requirements
 Task, module doc, files to change. Not the whole repo.

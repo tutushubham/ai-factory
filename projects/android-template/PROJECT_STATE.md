@@ -7,10 +7,9 @@ Updated: 2026-11-27 · Phase/milestone: factory Phase 7 (Android build integrati
 Minimal Compose template app in its own repo (tutushubham/android-template). Build, unit tests, ktlint and CI all work; used as the factory's first registry asset.
 
 ## Current focus
-Done: scaffold (PR #1), ktlint (PR #2), CI + README (PR #3), registry entry (this PR). Factory tracker issue: ai-factory #4.
+Done: scaffold (PR #1), ktlint (PR #2), CI + README (PR #3), registry entry, template flag, tag v0.1.0. Factory tracker issue: ai-factory #4.
 
 ## Next
-- Optionally mark the repo as a GitHub template repository and tag `v0.1.0` (both need approval).
 - Use it as the base for the first pilot app (Phase 12).
 
 ## Blockers / needs approval
