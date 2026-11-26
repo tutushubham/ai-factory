@@ -5,7 +5,7 @@
 - [x] Decide runtime: Claude Code first, Hermes deferred (ADR 0001)
 - [x] Create repo `C:\dev\ai-factory`, architecture doc, ADR 0001; initial commit
 - [x] Verify `ANTHROPIC_API_KEY` unset at User and Machine level (2026-11-27)
-- [x] Android SDK check: platforms 31/34/35/36/37, build-tools up to 37, platform-tools, cmdline-tools. **Missing: `emulator` package and any system image/AVD** (install in Phase 9, needs approval; ~1-2 GB)
+- [x] Android SDK check: platforms 31/34/35/36/37, build-tools up to 37, platform-tools, cmdline-tools. `emulator` package and system images are intentionally not installed (phone is the device target, see Phase 9 decision)
 - [x] Private GitHub repo `tutushubham/ai-factory` exists; status labels applied
 
 ## Phase 2: Director + project structure (done)
@@ -18,7 +18,8 @@
 - [x] Agent contract template and skill template (with version/evidence change log)
 - [x] 7 initial agents: director, product-research, android-architect, android-engineer, qa-director, code-reviewer, documentation
 - [x] First real task routed and executed through the Director (issue #1 -> PR #2)
-- [ ] Skills are named in agents as "to be written"; write each only when first needed
+- [x] 8th agent: `ux-ui-designer` (issue #17): senior-product-designer scope, honest about no real user research
+- [ ] Skills are named in agents as "to be written"; write each only when first needed (incl. screen-spec, a11y-review, design-qa, design-system-tokens)
 
 ## Phase 4: Project memory (done via PR #2)
 - [x] Brain conventions in `projects/_template/README.md`; PROJECT_STATE.md max 40 lines; retrieval rule in CLAUDE.md
@@ -36,7 +37,8 @@
 - [x] Phase 7 follow-ups: repo flagged as GitHub template, tag v0.1.0, `skills/android-build.md` v0.1.0 written from observations on #6 and #8 (2026-11-27)
 - [ ] Verify the Retrieval rule and the "proceed without asking" rule held during the Phase 7 run (they did: low-risk issues went straight to branches; check again next run)
 
-- [x] Phase 9 phone-first (issue #14, done 2026-11-27): template app installed, launched, no crash, 1 instrumented test green on a real phone; `skills/device-run.md` v0.1.0 (draft); android-template PR #5 merged. Emulator still pending (needs approval)
+- [x] Phase 9 phone-first (issue #14, done 2026-11-27): template app installed, launched, no crash, 1 instrumented test green on a real phone; `skills/device-run.md` v0.1.0 (draft); android-template PR #5 merged.
+- [x] Decision 2026-11-27: no emulator. The user's physical phone is the device target (A063, API 35). Revisit only if a task needs other Android versions or CI device runs.
 
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)

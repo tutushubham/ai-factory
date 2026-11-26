@@ -11,7 +11,7 @@ Read `ARCHITECTURE.md` for layers and phases, `TODO.md` for factory status. Curr
 5. Report in at most 10 lines: done / blocked / needs approval / next.
 
 ## Roles (hats, not separate processes, until justified)
-Director, Product & Research, Android Architect, Android Engineer, QA Director, Code Reviewer, Documentation.
+Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation.
 Definitions go in `agents/` (Phase 3). Agent = ownership; skill = reusable procedure (`skills/`).
 
 ## Keep it simple: reuse before building
@@ -48,7 +48,7 @@ Always read `PROJECT_STATE.md` first (max 40 lines), then only:
 - feature: `prd.md`, `requirements.md`, `architecture.md`/`modules.md`, `coding-guidelines.md`
 - bug: `modules.md`, `testing-strategy.md`
 - research: `research/` first, then `vision.md`
-- UI: `design-system.md`, `ux-flows.md`
+- UI: `design-system.md`, `ux-flows.md`, `screens/<screen>.md` (only the screens touched)
 - test: `testing-strategy.md`, `requirements.md`
 - refactor/infra: `architecture.md`, `tech-stack.md`, `adr/`
 Missing file = not needed yet; don't create it unless the task requires it.
