@@ -28,7 +28,7 @@ Test plan, results summary (pass/fail counts, failing cases, logs path), verdict
 Gradle, adb, emulator (Phase 9), files.
 
 ## Skills
-test-selection, failure-triage (to be written).
+device-run (draft, `skills/device-run.md`); test-selection, failure-triage (to be written).
 
 ## Context requirements
 Diff summary, affected modules, testing strategy.

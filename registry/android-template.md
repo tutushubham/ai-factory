@@ -7,7 +7,7 @@
 | Repo | https://github.com/tutushubham/android-template (private) |
 | Local path | `C:\dev\android-template` |
 | Version | 0.1.0 (`versionName`; git tag `v0.1.0`) |
-| Maturity | experimental: builds, 2 unit tests, ktlint and CI green; no UI tests, no emulator run, no release signing |
+| Maturity | experimental: builds, 2 unit tests, ktlint and CI green; 1 Compose instrumented test and a real-phone run (PR #5, pending merge), no emulator run, no release signing |
 | Built | 2026-11-27 via issues #4 to #9 |
 | Stack | Gradle 9.9.2, AGP 9.5.3, Kotlin 2.4.21, Compose BOM 2026.11.01, JDK 21 (details: repo `docs/tech-stack.md`) |
 

@@ -36,6 +36,8 @@
 - [x] Phase 7 follow-ups: repo flagged as GitHub template, tag v0.1.0, `skills/android-build.md` v0.1.0 written from observations on #6 and #8 (2026-11-27)
 - [ ] Verify the Retrieval rule and the "proceed without asking" rule held during the Phase 7 run (they did: low-risk issues went straight to branches; check again next run)
 
+- [~] Phase 9 phone-first (issue #14): template app installed, launched, no crash, 1 instrumented test green on a real phone; `skills/device-run.md` v0.1.0 (draft); android-template PR #5 awaiting merge. Emulator still pending (needs approval)
+
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
 - [ ] Usage tracking approach (approximate per-task cost log)
