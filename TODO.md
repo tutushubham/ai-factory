@@ -25,8 +25,9 @@
 - [ ] Verify the Retrieval section in a fresh session on the next real task
 
 ## Follow-ups from the first Director run (small)
-- [ ] CLAUDE.md: low-risk `approval: no` tasks go to a feature branch without asking (Director asked unnecessarily on #1)
-- [ ] Issue/PR comment format: add an "Agent:" line (all comments appear as the one GitHub user)
+- [x] CLAUDE.md: low/medium-risk `approval: no` tasks go to a feature branch without asking (Director asked unnecessarily on #1)
+- [x] Issue/PR comment format: `**Agent: <role>**` first line (all comments appear as the one GitHub user)
+- [ ] Verify both on the next real Director run
 
 ## Next phases
 - [ ] Phase 5: deepen routing and subtasks as needed
