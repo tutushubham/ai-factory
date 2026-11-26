@@ -10,7 +10,6 @@ Minimal Compose template app in its own repo (tutushubham/android-template). Bui
 Done: scaffold (PR #1), ktlint (PR #2), CI + README (PR #3), registry entry, template flag, tag v0.1.0. Factory tracker issue: ai-factory #4.
 
 ## Next
-- Merge android-template PR #5 (instrumented test; ai-factory #14).
 - Use it as the base for the first pilot app (Phase 12).
 
 ## Blockers / needs approval
