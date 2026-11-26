@@ -4,17 +4,17 @@
 Updated: 2026-11-27 · Phase/milestone: pilot kickoff (research)
 
 ## Summary
-Pilot app for the factory: minimal offline Android utility (cache, memory, battery, settings shortcuts, photo and junk cleanup), modules-first, Material 3 Expressive, Play Store target, monetization later. Brief: `brief.md`.
+Pilot app for the factory: minimal offline Android utility (cache, memory, battery, settings shortcuts, photo and junk cleanup), modules-first, Material 3 Expressive, personal sideload (Play deferred), monetization deferred. Brief: `brief.md`.
 
 ## Current focus
-Research done (`research/feasibility.md`, `research/monetization-and-policy.md`); MVP recommendation in `vision.md`, waiting for the owner's scope decision (#27). No code yet. No app repo yet.
+Research done; scope decided 2026-11-27 (see `vision.md`): personal sideload app, all features incl. advanced ones, Play-restricted parts isolated, Play publishing deferred. No code yet. No app repo yet.
 
 ## Next
-1. Owner answers the decision list in #27 and approves MVP scope.
-2. PRD (#20), then Architect (#21, modules and repo strategy ADR) and UX/UI (#22) in parallel only if independent.
+1. PRD (#20) for the decided scope.
+2. Architect (#21, modules, advanced-layer isolation, repo strategy ADR) and UX/UI (#22) in parallel only if independent.
 
 ## Blockers / needs approval
-- MVP scope decision (#27).
+- Creating the app repo and any module repos.
 - Creating the app repo and any module repos.
 
 ## Key decisions
