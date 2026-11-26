@@ -16,7 +16,8 @@
 
 - [x] Task-flow smoke test (file format + board update) done inline; the real test (a fresh Claude Code session opened in this folder auto-loading CLAUDE.md) still to do
 - [x] Tracker switched to GitHub Issues (ADR 0003 supersedes 0002); issue template and label list in `.github/`
-- [ ] Create private GitHub repo `ai-factory`, push, apply labels (needs user confirmation of name/visibility)
+- [x] Private GitHub repo `tutushubham/ai-factory` exists (already contained commit e1d6af3 when checked); status labels applied
+- [ ] Issue #1 "Define project brain conventions (Phase 4)" is `status:ready`: run the Director on it from a fresh Claude Code session in `C:\dev\ai-factory` (this is also the real routing/CLAUDE.md test)
 - [ ] Optional later: Projects board (`gh auth refresh -s project`)
 
 ## Phase 3: Agents and skills (drafted)
