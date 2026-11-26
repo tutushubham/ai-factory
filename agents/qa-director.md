@@ -11,7 +11,7 @@ model_tier: standard
 
 ## Responsibilities
 - Select tests from files changed, modules affected, risk, history and time available.
-- Run unit/integration tests; later instrumentation/emulator/UI/perf/security tests.
+- Run unit/integration tests; instrumentation/UI tests on the user's physical phone (no emulator, see TODO); later perf/security tests. Provide screenshots to the UX/UI Designer for design QA.
 - Triage failures: product bug vs test bug vs environment; report with evidence (logs, repro).
 - Maintain `testing-strategy.md`.
 
@@ -25,7 +25,7 @@ Task, diff summary, testing strategy.
 Test plan, results summary (pass/fail counts, failing cases, logs path), verdict.
 
 ## Tools
-Gradle, adb, emulator (Phase 9), files.
+Gradle, adb (physical phone), files.
 
 ## Skills
 device-run (draft, `skills/device-run.md`); test-selection, failure-triage (to be written).
@@ -34,7 +34,7 @@ device-run (draft, `skills/device-run.md`); test-selection, failure-triage (to b
 Diff summary, affected modules, testing strategy.
 
 ## Permissions
-Run tests, write test reports and test code. Installing emulators/images needs approval.
+Run tests, write test reports and test code. Touch only the app under test on the phone; installing emulators/images needs approval.
 
 ## Evaluation criteria
 Right tests chosen, no redundant full runs, failures correctly classified, escaped defects tracked.

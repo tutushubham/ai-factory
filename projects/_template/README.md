@@ -12,7 +12,7 @@ The "brain" is the set of short files in `projects/<name>/` that hold current pr
 |---|---|
 | `prd.md`, `requirements.md` | the first feature needs scoping |
 | `architecture.md`, `modules.md` | the first module split or layer decision |
-| `design-system.md`, `ux-flows.md` | the first UI work |
+| `design-system.md`, `ux-flows.md`, `screens/<name>.md`, `design-decisions.md` | the first UI work (owner: UX/UI Designer) |
 | `coding-guidelines.md` | a convention is repeated or disputed twice |
 | `testing-strategy.md` | the first test task |
 | `research/` | a research task produces findings (check here before researching again) |

@@ -4,7 +4,7 @@ Machine-specific facts only. Reusable procedures belong in `skills/`. Each line 
 
 - 2026-11-27 Java (JDK 21) cannot download the Gradle distribution (IPv6 connect timeout, while curl works). Workaround: `JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true`. CI is not affected.
 - 2026-11-27 `ANDROID_HOME` is not set in the shell; use `C:\Users\tutus\AppData\Local\Android\Sdk` (Git Bash: `/c/Users/tutus/AppData/Local/Android/Sdk`).
-- 2026-11-27 SDK platform 37.2 was auto-installed by AGP (needed by current AndroidX). Installed: 31, 34-37.x. Emulator package and system images are not installed (Phase 9, needs approval).
+- 2026-11-27 SDK platform 37.2 was auto-installed by AGP (needed by current AndroidX). Installed: 31, 34-37.x. Emulator package and system images are intentionally not installed: the physical phone is the device target (decision 2026-11-27).
 - 2026-11-27 JDK: Temurin 21.0.9 at `C:\Program Files\Eclipse Adoptium\jdk-21.0.9.10-hotspot`. Global `gradle` 9.8.0 (chocolatey) is only for generating wrappers; projects use `./gradlew`.
 - 2026-11-27 Git on Windows commits scripts without the exec bit and warns about CRLF; the fixes are per-project (`git update-index --chmod=+x`, `.gitattributes`).
 - 2026-11-27 Git Bash `sed -i` with backslash escapes in Kotlin scripts silently changed nothing; use the Edit tool for those.
