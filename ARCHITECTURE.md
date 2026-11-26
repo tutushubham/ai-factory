@@ -20,6 +20,9 @@ ai-factory/
   (Phase 2+)  CLAUDE.md, agents/, skills/, projects/<name>/ (project brain), registry/
 ```
 
+## Principle: simple, and reuse established tools
+Prefer open-source and widely used apps/services over custom builds (see CLAUDE.md). Candidate defaults, to be confirmed in the phase that needs them: GitHub Issues/Projects + Actions (tracking, CI), Gradle + ktlint/detekt, Maestro (UI flows), Fastlane (release), Telegram bot (messaging), Hermes (Director runtime, deferred).
+
 ## Operating rules (cost and safety)
 - One primary agent by default. Subagents only when clearly worth it. Sequential by default.
 - Concise structured task input and output. State in local files (PROJECT_STATE.md), not chat history.

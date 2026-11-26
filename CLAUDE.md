@@ -14,6 +14,11 @@ Read `ARCHITECTURE.md` for layers and phases, `TODO.md` for factory status. Curr
 Director, Product & Research, Android Architect, Android Engineer, QA Director, Code Reviewer, Documentation.
 Definitions go in `agents/` (Phase 3). Agent = ownership; skill = reusable procedure (`skills/`).
 
+## Keep it simple: reuse before building
+- Prefer established, widely used open-source tools and well-known apps/services over custom code or custom tooling (e.g. GitHub Issues/Actions, Gradle, ktlint/detekt, Maestro, Fastlane, Telegram Bot API). Build custom only when nothing established fits, and say why.
+- Prefer the simplest thing that works now. No new framework, service or file unless the current phase needs it.
+- Applies to Android libraries too (Compose, Retrofit, Room, Hilt/Koin, Coil, etc.), still subject to the dependency vetting rule below.
+
 ## Cost rules (Claude Pro subscription, hard limits)
 - Subscription login only. `ANTHROPIC_API_KEY` must stay unset in the shell. An API key exists but may be used only after the user explicitly approves that specific use; never read, print, store or commit it.
 - No pay-as-you-go or extra usage without explicit approval.

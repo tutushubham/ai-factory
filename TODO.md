@@ -14,9 +14,14 @@
 - [x] ADR 0002 (markdown task tracker) accepted
 - [ ] Smoke test: create a dummy task, have the Director route it, check it follows CLAUDE.md and updates BOARD.md; then delete the dummy
 
-## Phase 3: Agents and skills (next)
-- [ ] Agent contract template (`agents/_TEMPLATE.md`): role, responsibilities, boundaries, inputs, outputs, tools, skills, context, permissions, evaluation, feedback loop, escalation
-- [ ] Define the 7 initial agents; skill template with version/validation fields
+- [x] Task-flow smoke test (file format + board update) done inline; the real test (a fresh Claude Code session opened in this folder auto-loading CLAUDE.md) still to do
+- [ ] Reconsider tracker per "reuse famous tools": `gh` is logged in (scopes: repo, workflow; no `project` scope). GitHub Issues works today; Projects board needs `gh auth refresh -s project`. Decide before Phase 5.
+
+## Phase 3: Agents and skills (drafted)
+- [x] Agent contract template and skill template (with version/evidence change log)
+- [x] 7 initial agents: director, product-research, android-architect, android-engineer, qa-director, code-reviewer, documentation
+- [ ] Skills are named in agents as "to be written"; write each only when first needed
+- [ ] Real run: have the Director route one real task through agents (do this with the first factory task, not a dummy)
 
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
