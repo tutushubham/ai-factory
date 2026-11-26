@@ -7,20 +7,20 @@ Updated: 2026-11-27 · Phase/milestone: pilot kickoff (research)
 Pilot app for the factory: minimal offline Android utility (cache, memory, battery, settings shortcuts, photo and junk cleanup), modules-first, Material 3 Expressive, Play Store target, monetization later. Brief: `brief.md`.
 
 ## Current focus
-Feasibility and Play-policy research, then scope decision by the owner. No code yet. No app repo yet.
+Research done (`research/feasibility.md`, `research/monetization-and-policy.md`); MVP recommendation in `vision.md`, waiting for the owner's scope decision (#27). No code yet. No app repo yet.
 
 ## Next
-1. Research issue: per-feature feasibility, Play policy, monetization options, scope recommendation.
-2. Owner approves MVP scope.
-3. PRD, then Architect (modules and repo strategy ADR) and UX/UI (design language, onboarding) in parallel only if independent.
+1. Owner answers the decision list in #27 and approves MVP scope.
+2. PRD (#20), then Architect (#21, modules and repo strategy ADR) and UX/UI (#22) in parallel only if independent.
 
 ## Blockers / needs approval
-- MVP scope (after research).
+- MVP scope decision (#27).
 - Creating the app repo and any module repos.
 
 ## Key decisions
 - Device target: owner's physical phone (A063, API 35); no emulator (TODO.md).
 - Tasks live as GitHub issues in `ai-factory` with label `project:phone-optimizer`.
+- Research finding (2026-11-27): on Android 14+ a third-party app cannot clear other apps' caches or stop other apps; no "boost" claims. Batch actions are advanced-build only (not on Play).
 
 ## Risks
 - Several wanted features may not be possible on stock Android or on Play (see feasibility flags in `brief.md`).
@@ -28,4 +28,4 @@ Feasibility and Play-policy research, then scope decision by the owner. No code 
 - Ads and billing SDKs add third-party code and policy obligations.
 
 ## Pointers
-Required at start still missing: `vision.md`, `tech-stack.md` (created by Product & Research / Architect). Others on demand.
+`vision.md`, `research/`. Still missing: `tech-stack.md` (Architect). Others on demand.
