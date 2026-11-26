@@ -31,7 +31,9 @@
 
 ## Next phases
 - [ ] Phase 5: deepen routing and subtasks as needed
-- [ ] Phase 7: Android build integration (Gradle build + unit tests runnable by the Engineer) before Phase 9 QA/emulator
+- [x] Phase 7: Android build integration: `android-template` repo (build, unit tests, ktlint, CI green), registry entry; issues #4 to #9 (2026-11-27)
+- [ ] Phase 7 follow-ups: mark repo as a GitHub template, tag v0.1.0 (both need approval); write the `android-build` skill from the observations on #6 and #8
+- [ ] Verify the Retrieval rule and the "proceed without asking" rule held during the Phase 7 run (they did: low-risk issues went straight to branches; check again next run)
 
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
