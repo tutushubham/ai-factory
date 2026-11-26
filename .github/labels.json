@@ -6,5 +6,6 @@
   {"name": "status:review", "color": "5319e7", "description": "In code review"},
   {"name": "status:testing", "color": "0052cc", "description": "In QA"},
   {"name": "status:blocked", "color": "b60205", "description": "Blocked, see comments"},
-  {"name": "status:approval-required", "color": "d93f0b", "description": "Waiting for the user"}
+  {"name": "status:approval-required", "color": "d93f0b", "description": "Waiting for the user"},
+  {"name": "learning", "color": "bfd4f2", "description": "Issue has a Learning: observation comment (failure, cause, fix)"}
 ]

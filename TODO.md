@@ -30,6 +30,7 @@
 - [ ] Verify both on the next real Director run
 
 ## Next phases
+- [~] Phase 6 minimal (issue #12): knowledge/dev-machine.md, observation format in CLAUDE.md, skills/retro.md v0.1.0 (draft), android-build v0.2.0; first real retro still to run
 - [ ] Phase 5: deepen routing and subtasks as needed
 - [x] Phase 7: Android build integration: `android-template` repo (build, unit tests, ktlint, CI green), registry entry; issues #4 to #9 (2026-11-27)
 - [x] Phase 7 follow-ups: repo flagged as GitHub template, tag v0.1.0, `skills/android-build.md` v0.1.0 written from observations on #6 and #8 (2026-11-27)
