@@ -40,6 +40,11 @@
 - [x] Phase 9 phone-first (issue #14, done 2026-11-27): template app installed, launched, no crash, 1 instrumented test green on a real phone; `skills/device-run.md` v0.1.0 (draft); android-template PR #5 merged.
 - [x] Decision 2026-11-27: no emulator. The user's physical phone is the device target (A063, API 35). Revisit only if a task needs other Android versions or CI device runs.
 
+## Phase 12: Pilot (Phone Optimizer), started 2026-11-27
+- [x] Brief captured in `projects/phone-optimizer/brief.md`; project state seeded; epic and first issues created
+- [ ] Research and scope decision -> PRD -> modules-first architecture and design language -> build -> Play readiness (privacy policy, listing, closed testing) -> monetization
+- [ ] First real run of Product & Research, Architect, UX/UI and Reviewer (untested so far)
+
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
 - [ ] Usage tracking approach (approximate per-task cost log)
