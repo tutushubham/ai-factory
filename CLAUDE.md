@@ -41,6 +41,7 @@ When an issue is `status:ready`: analyze it, set owner/dependencies/risk/tests, 
 Use `gh issue list --label status:ready --json number,title` rather than loading all issues.
 After routing, a task with risk low/medium and `approval: no` proceeds straight to a feature branch; do not ask first. Ask only for approval-required items, scope ambiguity, or expected budget overrun.
 Start every issue/PR comment with `**Agent: <role>**` (all comments appear under the one GitHub user, so this identifies the author).
+Verify state on GitHub (`gh pr view` / `gh issue view`) before acting on "merged" or "done" from chat. When closing an issue, remove its `status:*` label.
 
 ## Retrieval (project brain; details in `projects/_template/README.md`)
 Always read `PROJECT_STATE.md` first (max 40 lines), then only:
@@ -54,6 +55,7 @@ Missing file = not needed yet; don't create it unless the task requires it.
 
 ## Learning
 Record observations as comments on the task's issue. Promote to knowledge or a skill change only with evidence from at least one validated run, a version bump and a note of why. One-off failures stay observations.
+Resolved failures only: comment `**Agent: <role>** Learning:` symptom / cause / fix / scope (general, this-machine, this-project) / evidence (PR or run), and add the `learning` label. Machine facts go to `knowledge/dev-machine.md`. Retro procedure: `skills/retro.md`.
 
 ## Documentation
 Keep `PROJECT_STATE.md` short (current state, next, blockers, decisions). Record decisions as ADRs in `docs/adr/`.

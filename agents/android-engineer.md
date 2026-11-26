@@ -30,7 +30,7 @@ Git, Gradle, Android SDK, adb, files.
 android-build (v0.1.0, written), compose-feature, unit-testing (to be written).
 
 ## Context requirements
-Task, module doc, files to change. Not the whole repo.
+Task, module doc, files to change. For build/environment problems read `knowledge/dev-machine.md` first. Not the whole repo.
 
 ## Permissions
 Edit source and tests on feature branches. Dependency additions, signing configs, and anything destructive need approval.
