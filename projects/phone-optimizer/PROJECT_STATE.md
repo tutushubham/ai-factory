@@ -7,13 +7,12 @@ Updated: 2026-11-27 · Phase/milestone: planning revised (libraries-first); no c
 Pilot for the factory: offline Android device-care app (battery, shortcuts, cache helper, memory info, brightness presets, widget; advanced layer for batch cache clear, stop apps, junk scan, photo finder, large files). Honest claims only. Personal sideload first; Play decided later but structure must allow a Play flavor with ads. Brief: `brief.md`.
 
 ## Current focus
-Revising requirements (#58), architecture and the build re-plan (#59) and design (#60) for the owner's decisions below. Research (#19) and first PRD/architecture/design drafts are done and merged.
+Requirements revised and signed off (#58, merged). Libraries-first architecture and re-plan (#59) and design updates (#60) are drafted on PRs awaiting the owner. No code, no repos yet.
 
 ## Next
-1. #58 revised PRD and requirements (PR open); owner signs off.
-2. #59 libraries-first architecture, flavor and ads seam, re-plan; owner picks repo layout and approves repo creation.
-3. #60 design updates (folds, ad slots, flavors).
-4. Then build: library modules with standalone tests first, then the app on top.
+1. Owner approves #60 design direction (PR) and #59 layout/re-plan (PR; layout stays "proposed" in ADR 0005 until decided).
+2. Director creates the new issue set from `architecture.md` section 11 (41 rows, about 678 tool calls, about 13.6 days) and closes superseded #34 to #55.
+3. Owner approves repo creation; then build: foundation libraries (Gate G1), then the app, library fixes through the pilot.
 
 ## Blockers / needs approval
 - Repo layout and creating the library repo(s) and the app repo (#59).
