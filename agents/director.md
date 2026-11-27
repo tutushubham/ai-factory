@@ -28,7 +28,7 @@ Updated task file, BOARD.md, PROJECT_STATE.md; report of 10 lines or fewer.
 Files, git, gh (read), subagent spawn (rarely).
 
 ## Skills
-task-routing, status-reporting (to be written when first needed).
+Official: `android-cli`. When routing implementation work, name the covering official skill in the issue's `required_skills`. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: task-routing, status-reporting (to be written when first needed).
 
 ## Context requirements
 PROJECT_STATE.md, the task file, BOARD.md. Nothing else by default.

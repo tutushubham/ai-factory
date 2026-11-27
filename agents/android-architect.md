@@ -28,7 +28,7 @@ PRD/requirements, PROJECT_STATE.md, registry index.
 Files, Gradle/project inspection, read-only git.
 
 ## Skills
-module-design, adr-writing (to be written).
+Official: `navigation-3`, `adaptive`, `testing-setup`, `android-permissions-security`, `jetpack-compose-performance`, `android-cli`; `agp-9-upgrade` only when upgrading. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: module-design, adr-writing (to be written).
 
 ## Context requirements
 PRD, current architecture, registry index. Read code only for the affected modules.

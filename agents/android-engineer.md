@@ -27,7 +27,7 @@ Code on a feature branch, test results, short handoff note in the task file.
 Git, Gradle, Android SDK, adb, files.
 
 ## Skills
-android-build (v0.1.0, written), compose-feature, unit-testing (to be written).
+Official (install per project, only those needed): `android-cli`, `edge-to-edge`, `adaptive`, `navigation-3`, `glance-appwidget-updates-and-memory`, `glance-canonical-layouts`, `jetpack-compose-performance`, `android-permissions-security`, `testing-setup`, `r8-analyzer`, `anr-audit-and-fix`; `agp-9-upgrade` and `play-billing-library-version-upgrade` for upgrades only. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: android-build (v0.2.0), android-cli (draft); compose-feature, unit-testing (to be written).
 
 ## Context requirements
 Task, module doc, files to change. For build/environment problems read `knowledge/dev-machine.md` first. Not the whole repo.

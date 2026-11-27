@@ -26,7 +26,8 @@ Updated docs, short changelog entries.
 Files, git log/diff.
 
 ## Skills
-state-update, changelog (to be written).
+Official: none needed; verify API facts with `android docs fetch` (Android CLI) instead of guessing.
+Own: state-update, changelog (to be written).
 
 ## Context requirements
 Task file, diff summary, the doc being updated.

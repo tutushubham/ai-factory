@@ -60,7 +60,7 @@ Issue (type, acceptance criteria, linked PRD sections), `PROJECT_STATE.md`, `vis
 Files; Mermaid in markdown; single-file HTML or SVG wireframes for review; `gh` for issues and PR comments; screenshots from the QA Director's `device-run` skill (local only).
 
 ## Skills
-`screen-spec`, `a11y-review`, `design-qa`, `design-system-tokens` (all to be written when first needed).
+Official: `adaptive` (window sizes, foldables, multi-pane), `edge-to-edge`, `glance-canonical-layouts` (widget patterns), `navigation-3` (scenes, dialogs, bottom sheets). Tool: `android preview` renders Compose @Preview to PNG without a device; a candidate for foldable and large-screen checks (verify before relying on it). Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: `screen-spec`, `a11y-review`, `design-qa`, `design-system-tokens` (all to be written when first needed).
 
 ## Context requirements
 `PROJECT_STATE.md`, the issue, the PRD sections for the feature, `design-system.md`, the screen spec in question. Never the whole brain or all screens.

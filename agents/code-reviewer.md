@@ -26,7 +26,7 @@ Findings list and verdict: approve / changes requested.
 Git diff, files.
 
 ## Skills
-android-code-review (to be written).
+Official, used as review checklists on the diff: `android-permissions-security`, `android-intent-security`, `play-policy-insights`, `r8-analyzer`, `jetpack-compose-performance`. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: android-code-review (to be written).
 
 ## Context requirements
 Diff plus only the touched modules' docs.

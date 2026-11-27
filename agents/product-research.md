@@ -27,7 +27,7 @@ Idea/brief, existing research notes, repo URL.
 Web search/fetch, files.
 
 ## Skills
-repo-evaluation, prd-writing (to be written).
+Official: use `android docs search/fetch` (Android CLI) for API facts before web search; `play-policy-insights` to audit code against Play policy once code exists. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: repo-evaluation, prd-writing (to be written).
 
 ## Context requirements
 PROJECT_STATE.md, existing research index.
