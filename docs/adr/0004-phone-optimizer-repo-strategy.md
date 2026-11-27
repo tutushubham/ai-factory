@@ -1,6 +1,6 @@
 # ADR 0004: Phone Optimizer repo strategy (one multi-module monorepo, extract later)
 
-- Status: Superseded by ADR 0005 (2026-11-27): the owner chose libraries-first instead of monorepo-and-extract
+- Status: Superseded by ADR 0005 (2026-11-27). The owner chose libraries-first instead of monorepo-and-extract. Kept for history; do not follow its Decision section.
 - Date: 2026-11-27
 - Issue: #21 (parent #19). Related: `projects/phone-optimizer/architecture.md`, `modules.md`
 
