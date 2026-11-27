@@ -1,31 +1,38 @@
 # Phone Optimizer: State
 <!-- Max 40 lines, current facts only. Conventions: ../_template/README.md -->
 
-Updated: 2026-11-27 · Phase/milestone: pilot kickoff (research)
+Updated: 2026-11-27 · Phase/milestone: planning revised (libraries-first); no code, no repos yet
 
 ## Summary
-Pilot app for the factory: minimal offline Android utility (cache, memory, battery, settings shortcuts, photo and junk cleanup), modules-first, Material 3 Expressive, personal sideload (Play deferred), monetization deferred. Brief: `brief.md`.
+Pilot for the factory: offline Android device-care app (battery, shortcuts, cache helper, memory info, brightness presets, widget; advanced layer for batch cache clear, stop apps, junk scan, photo finder, large files). Honest claims only. Personal sideload first; Play decided later but structure must allow a Play flavor with ads. Brief: `brief.md`.
 
 ## Current focus
-Research done; scope decided 2026-11-27 (see `vision.md`): personal sideload app, all features incl. advanced ones, Play-restricted parts isolated, Play publishing deferred. PRD signed off (#20). Architecture (#21) and design (#22) drafted, awaiting approval. No code yet. No app repo yet.
+Revising requirements (#58), architecture and the build re-plan (#59) and design (#60) for the owner's decisions below. Research (#19) and first PRD/architecture/design drafts are done and merged.
 
 ## Next
-1. Owner approves architecture and ADR 0004 (PR for #21) and the design direction (PR for #22).
-2. Owner approves creating the app repo; then build sub-issues from `architecture.md` section 9.
+1. #58 revised PRD and requirements; owner signs off.
+2. #59 libraries-first architecture, flavor and ads seam, re-plan; owner picks repo layout and approves repo creation.
+3. #60 design updates (folds, ad slots, flavors).
+4. Then build: library modules with standalone tests first, then the app on top.
 
 ## Blockers / needs approval
-- Architecture and repo strategy approval (#21); design direction approval (#22).
-- Creating the app repo and any module repos.
+- Repo layout and creating the library repo(s) and the app repo (#59).
+- Emulator install (about 1-2 GB) when foldable verification starts.
+- Backlog issues #34 to #55 are superseded pending the re-plan: do not start them.
 
-## Key decisions
-- Device target: owner's physical phone (A063, API 35); no emulator (TODO.md).
-- Tasks live as GitHub issues in `ai-factory` with label `project:phone-optimizer`.
-- Research finding (2026-11-27): on Android 14+ a third-party app cannot clear other apps' caches or stop other apps; no "boost" claims. Batch actions are advanced-build only (not on Play).
+## Key decisions (2026-11-27, owner)
+- Libraries first, standalone-tested, then the app on top (ADR 0005, supersedes 0004).
+- Everything Play-problematic must be omittable from a `play` flavor; the `play` flavor will have ads (seam now, SDK later).
+- Foldable support built in from the start; test later on emulator and a real foldable.
+- Shizuku: spike-only dependency approved. minSdk 31 approved.
+- Play publishing: later decision. No fake "boost" claims, ever.
+- Device now: owner's phone (A063, API 35).
 
 ## Risks
-- Several wanted features may not be possible on stock Android or on Play (see feasibility flags in `brief.md`).
-- Foldable verification without a foldable or emulator.
-- Ads and billing SDKs add third-party code and policy obligations.
+- Wave B mechanisms unproven on A063 (spikes first).
+- Library-first upfront cost before visible features; keep modules small.
+- Foldable behavior unverified until emulator and a real foldable.
+- Ads and billing SDKs add third-party code and policy duties (later).
 
 ## Pointers
-`vision.md`, `prd.md`, `requirements.md`, `research/`. Still missing: `tech-stack.md` (Architect). Others on demand.
+`vision.md`, `prd.md`, `requirements.md`, `architecture.md`, `modules.md`, `research/`. Some docs predate the decisions above until #58 and #59 land.
