@@ -45,8 +45,3 @@ Other valid agent targets include `hermes-agent` and `android-studio`, so the sa
 
 ## MCP
 No official Android MCP server exists: Android CLI is the interface, and Android Studio acts as an MCP *client*, not a server. A CLI call costs far less context than an MCP tool schema, so we use the CLI. Third-party candidates, none installed and none vetted: `mobile-next/mobile-mcp` (Apache-2.0, drives real devices; would control the owner's phone, so gate it), `rnett/gradle-mcp` (Apache-2.0) and `IlyaGulya/gradle-mcp-server` (MIT; its README carries a deprecation notice). Revisit only with a concrete need, and vet like a dependency.
-
-## Change log
-| date | change | evidence |
-|---|---|---|
-| 2026-11-27 | catalog created | `android skills list` (41 skills), repo tree and SKILL.md frontmatter read, scratch install verified (issue #56) |

@@ -1,36 +1,56 @@
-# AI Mobile Development Factory: Architecture (v0)
+# Architecture
 
-The factory is the product. Phone Optimizer is the first pilot. Not started.
+The factory is a reusable organization that builds Android apps, like a studio that makes many films with the same crew, equipment and process. Only the story changes per project.
 
-## Layers (loosely coupled)
-| Layer | Contents | Replaceable? |
+## Layers
+| Layer | What | Where |
 |---|---|---|
-| Intelligence | Runtime (Claude Code now), Director, agents, skills, memory, learning | Yes: this is the swap point |
-| Engineering | Git/GitHub, Kotlin, Compose, Gradle, Android SDK, adb, emulator, tests, CI | Stable |
-| Organization | Tasks, project brains, ADRs, module registry, agent registry, approvals, reports | Stable; plain files in git |
+| Intelligence | Runtime, Director, role agents, skills, learning loop | `CLAUDE.md`, `agents/`, `skills/` |
+| Engineering | Git, GitHub, Kotlin, Compose, Gradle, Android SDK and CLI, adb, automated tests, CI | The project and library repos; skills describe how |
+| Organization | Board, project docs, module registry, project index, templates, approvals | GitHub Project, `registry/`, `templates/`, each project's `docs/` |
 
-Rule: knowledge lives in files in the Organization layer, never only in a runtime's memory.
+The layers are loosely coupled. All knowledge is plain files and GitHub data, so the runtime can change without losing anything.
 
-## Repo layout (grows only when a phase needs it)
-```
-ai-factory/
-  ARCHITECTURE.md   this file
-  TODO.md           factory backlog and phase checklist
-  docs/adr/         architecture decisions
-  (Phase 2+)  CLAUDE.md, agents/, skills/, projects/<name>/ (project brain), registry/
-```
+## Repos
+- **This repo (`ai-factory`)**: the factory only. No project's requirements, code or tasks.
+- **Project repos**: one per app. Code, `README.md`, `docs/`, issues.
+- **Library repos**: reusable modules built as standalone, independently versioned and tested libraries. Apps consume them. New modules are extracted or added as projects need them, and recorded in `registry/modules.yml`.
 
-## Principle: simple, and reuse established tools
-Prefer open-source and widely used apps/services over custom builds (see CLAUDE.md). Candidate defaults, to be confirmed in the phase that needs them: GitHub Issues/Projects + Actions (tracking, CI), Gradle + ktlint/detekt, Maestro (UI flows), Fastlane (release), Telegram bot (messaging), Hermes (Director runtime, deferred).
+## Board
+One GitHub Project spans every repo. Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Budget, Calls. Moving a card to Ready is the signal for the Director to route it. The board is the live status of all projects and the future dashboard's data source.
 
-## Operating rules (cost and safety)
-- One primary agent by default. Subagents only when clearly worth it. Sequential by default.
-- Concise structured task input and output. State in local files (PROJECT_STATE.md), not chat history.
-- Iteration limits and per-task budgets. When stuck, stop and ask.
-- Never: touch `main`, merge, deploy, publish, delete user data, commit secrets, or enable pay-as-you-go without explicit approval.
-- Evaluate dependencies and external repos before using them.
-- `ANTHROPIC_API_KEY` stays unset.
+## Roles
+| Role | Owns |
+|---|---|
+| Director | Routing, splitting, dependencies, validation, approvals, reports |
+| Product & Research | Research, requirements, PRD, repo evaluation |
+| Android Architect | Structure, modules, tech stack, reuse decisions |
+| UX/UI Designer | Flows, design system, screens, accessibility, design QA |
+| Android Engineer | Implementation, unit tests, branches and PRs |
+| QA Director | Test selection, device runs, failure triage |
+| Code Reviewer | One focused review per change |
+| Documentation | README, docs and registry accuracy |
 
-## Phases
-1 Environment (done when docs committed) · 2 Director + project structure · 3 Agents and skills · 4 Project memory/state · 5 Kanban and routing · 6 Feedback and learning · 7 Android build integration · 8 GitHub/PR workflow · 9 QA and emulator · 10 Module registry · 11 Messaging · 12 Pilot.
-Each phase must demonstrably work before the next starts.
+Each agent has a contract in `agents/`: role, responsibilities, boundaries, inputs, outputs, tools, skills, context, permissions, evaluation, feedback loop, escalation.
+
+## Flow of one project
+Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build (libraries first, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation, every merge and every release.
+
+## Standards for every app
+- Libraries first: reusable modules exist as standalone libraries before the app uses them; the app holds feature code and identity only.
+- Play-removable: every feature and permission is classed Play-safe or Play-problematic; problematic code lives in modules a `play` flavor never includes.
+- Ads-ready: the `play` flavor gets ads through a provider contract, so the SDK is added to that flavor only.
+- Adaptive from the start: window size and fold posture aware layouts, verified by previews, screenshot tests and later an emulator and a real foldable.
+- Honest claims: numbers come from the device; no "boost" copy.
+
+## Learning
+Observations (issue comments) feed `retro`, which proposes versioned skill changes as PRs backed by evidence. After each project the Director runs `extraction-review`: reusable parts move into libraries and the registry, so the next project starts faster.
+
+## Runtime
+Claude Code on the owner's Pro subscription. Hermes or any other runtime can replace it because nothing lives in the runtime. Anthropic's terms do not allow routing subscription credentials through third-party tools, so another runtime would use an API key with a budget cap and the owner's approval.
+
+## Dashboard
+The board plus `registry/projects.yml` and `registry/modules.yml` already give every project's progress and the shared assets. A graphical dashboard later is a viewer on these sources, useful once several projects run.
+
+## Device
+Testing uses the owner's physical phone. An emulator and a foldable come when foldable verification starts; installing the emulator needs approval.

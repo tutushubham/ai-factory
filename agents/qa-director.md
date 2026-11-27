@@ -28,7 +28,7 @@ Test plan, results summary (pass/fail counts, failing cases, logs path), verdict
 Gradle, adb (physical phone), files.
 
 ## Skills
-Official: `testing-setup`, `anr-audit-and-fix`, `android-profiler`, `android-cli` (device `input`, `screen`, `layout` commands: evaluate against our adb routine before replacing it). Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: device-run (draft), android-cli (draft); test-selection, failure-triage (to be written).
+Our skills: `device-run`, `android-cli`. Official: `testing-setup`, `anr-audit-and-fix`, `android-profiler`. The CLI device commands (`input`, `screen`, `layout`) may replace raw adb; evaluate before relying on them.
 
 ## Context requirements
 Diff summary, affected modules, testing strategy.

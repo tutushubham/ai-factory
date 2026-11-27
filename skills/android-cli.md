@@ -13,7 +13,7 @@ owner_agent: android-engineer
 ## Procedure
 1. Check the catalog first: `registry/android-skills.md`. If an official skill covers the task, use it instead of working from scratch, and name it in the issue's `required_skills`.
 2. Always pass `--no-metrics` (telemetry is on by default). Check the tool with `android info --no-metrics` (SDK path, version).
-3. Downloads (skills list/add/update) need IPv4 on this machine: set `JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true` for that process only (see `knowledge/dev-machine.md`).
+3. If downloads (skills list/add/update) fail with a connect timeout, check `CLAUDE.local.md` for the local network workaround and apply it to that process only.
 4. Install a skill per project, only what is needed: `android skills add <name> --agent=claude-code --project=<repo> --no-metrics` (writes `<repo>/.claude/skills/<name>/`). Commit it with a note in `tech-stack.md`. Updates arrive as PRs.
 5. Prefer CLI commands over hand-written steps where they fit: `android docs search|fetch` for API facts, `android preview` for Compose previews, `android describe` for project metadata.
 6. Do not run without approval: `android init`, `android auth login`, `android sdk install/update` (size), `android emulator`, `android update`.
@@ -24,11 +24,11 @@ In: task issue, catalog. Out: skill installed in the project (committed), or a C
 
 ## Pitfalls
 - `--agent` takes `claude-code`, not `claude`.
-- `skills list` fails with a connect timeout without the IPv4 workaround.
+- `skills list` can time out on networks where Java prefers IPv6; see local notes.
 - The global Claude plugin installs all skills and bloats context; do not use it.
 - `android preview` and the device commands are untested here; verify on the template before relying on them.
 
 ## Change log (evidence-based; no entry without evidence)
 | version | what changed | why | evidence | projects validated in | validation status |
 |---|---|---|---|---|---|
-| 0.1.0 | initial procedure | integrate the CLI and skills; tested `skills list` and a project-level `skills add edge-to-edge` in a scratch folder | ai-factory #56 | none yet | draft |
+| 0.1.0 | initial procedure | integrate the CLI and skills; tested `skills list` and a project-level `skills add edge-to-edge` in a scratch folder | integration test, 2026-11-27 | none yet | draft |

@@ -1,0 +1,20 @@
+# AI Factory
+
+A reusable, AI-run studio for building Android apps. A Director and a small crew of role agents turn an idea into a researched, designed, tested and reviewed app, reusing shared libraries and skills, and getting faster with each project.
+
+- Model and rules: [ARCHITECTURE.md](ARCHITECTURE.md), [CLAUDE.md](CLAUDE.md) (the Director's instructions)
+- Crew: [agents/](agents/). Procedures: [skills/](skills/)
+- Shared assets: [registry/](registry/) (projects, reusable modules, official Android skills)
+- New-project starter: [templates/project/](templates/project/)
+- Board (all projects): https://github.com/users/tutushubham/projects/2
+
+## Use
+Open a Claude Code session in this repo, then:
+- `Start a new project: <idea>` runs the `new-project` skill.
+- `Process the Ready cards` routes and runs whatever is in Ready on the board.
+- `Status` reports what is in progress, blocked and waiting for you.
+
+Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
+
+## Requirements
+Claude Code signed in with a subscription, `gh` logged in with `repo`, `workflow` and `project` access, JDK 21, Android SDK with platform-tools, a connected Android phone for device tests. Machine-specific notes go in `CLAUDE.local.md` (git-ignored).

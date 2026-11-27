@@ -37,7 +37,7 @@ model_tier: cheap | standard | strong   # default; strong only when justified
 -
 
 ## Feedback loop
-Receive -> load context/skills -> plan -> execute -> evaluate -> analyze failures -> record observation in task file -> propose improvement (never self-apply) -> validate -> update.
+Receive -> load context/skills -> plan -> execute -> evaluate -> analyze failures -> record a `Learning:` comment on the issue -> propose improvement (never self-apply) -> validate -> update.
 
 ## Escalation
 <!-- when to stop and ask: attempts exhausted, ambiguity, risk, budget -->
