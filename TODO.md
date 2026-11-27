@@ -45,6 +45,11 @@
 - [ ] Research and scope decision -> PRD -> modules-first architecture and design language -> build -> Play readiness (privacy policy, listing, closed testing) -> monetization
 - [ ] First real run of Product & Research, Architect, UX/UI and Reviewer (untested so far)
 
+## Android CLI and official skills (issue #56, 2026-11-27)
+- [x] Catalog `registry/android-skills.md`, `skills/android-cli.md` v0.1.0 (draft), agents list their official skills, reuse rule in CLAUDE.md
+- [ ] Decide: set telemetry off globally via `%USERPROFILE%\.androidrc` (user-level config, needs owner approval)
+- [ ] First real use: install `adaptive`, `edge-to-edge`, `navigation-3` etc. in the pilot app repo when it exists; try `android preview` for foldable checks on the template first
+
 ## Parked / revisit
 - [ ] Hermes as Director: API key now available; reconsider with an explicit budget cap and approval (ADR 0001 item 5)
 - [ ] Usage tracking approach (approximate per-task cost log)

@@ -18,6 +18,7 @@ Definitions go in `agents/` (Phase 3). Agent = ownership; skill = reusable proce
 - Prefer established, widely used open-source tools and well-known apps/services over custom code or custom tooling (e.g. GitHub Issues/Actions, Gradle, ktlint/detekt, Maestro, Fastlane, Telegram Bot API). Build custom only when nothing established fits, and say why.
 - Prefer the simplest thing that works now. No new framework, service or file unless the current phase needs it.
 - Applies to Android libraries too (Compose, Retrofit, Room, Hilt/Koin, Coil, etc.), still subject to the dependency vetting rule below.
+- Official Android skills and the Android CLI come first: check `registry/android-skills.md` before implementing; if a skill covers the task, install it in the project (`skills/android-cli.md`) and use it instead of working from scratch. Install only the needed ones. Pass `--no-metrics`.
 
 ## Cost rules (Claude Pro subscription, hard limits)
 - Subscription login only. `ANTHROPIC_API_KEY` must stay unset in the shell. An API key exists but may be used only after the user explicitly approves that specific use; never read, print, store or commit it.
