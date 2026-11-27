@@ -10,7 +10,7 @@ Pilot for the factory: offline Android device-care app (battery, shortcuts, cach
 Revising requirements (#58), architecture and the build re-plan (#59) and design (#60) for the owner's decisions below. Research (#19) and first PRD/architecture/design drafts are done and merged.
 
 ## Next
-1. #58 revised PRD and requirements; owner signs off.
+1. #58 revised PRD and requirements (PR open); owner signs off.
 2. #59 libraries-first architecture, flavor and ads seam, re-plan; owner picks repo layout and approves repo creation.
 3. #60 design updates (folds, ad slots, flavors).
 4. Then build: library modules with standalone tests first, then the app on top.

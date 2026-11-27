@@ -1,6 +1,6 @@
 # Phone Optimizer: Requirements
 
-Issue #20. Companion to `prd.md`. IDs are stable; each requirement is testable. "Denied" = the user declined or has not granted the access. Test types: U = unit, I = instrumented/on-device, M = manual on A063.
+Issue #20, revised in #58 (2026-11-27) for libraries-first, flavors, ads-ready and foldable (new sections D, L, FD, AD; X6, X8, X11, X12 revised). Companion to `prd.md`. IDs are stable; each requirement is testable. "Denied" = the user declined or has not granted the access. Test types: U = unit, I = instrumented/on-device, M = manual on A063.
 Sources and unverified items: `research/feasibility.md` and `research/monetization-and-policy.md`. Mechanisms tagged **[spike]** are unproven on A063.
 
 ## Access levels
@@ -91,14 +91,67 @@ Story: clear caches of many apps in one go.
 - X3 Settings: dark mode (system/light/dark), haptics on/off, sound on/off, permission shortcuts. AC: persists across restart (I).
 - X4 Help: what each feature does and its limits in plain language. AC: every feature has a Help entry (U).
 - X5 About: app name, version, "Made by Shubham Bhattacharyya", contact details supplied by the owner (value pending). AC: shown; contact field filled before first install of a release build.
-- X6 Design: Material 3 Expressive, minimal; adaptive layout using window size classes (compact, medium, expanded). AC: no clipped content at 360 dp and at 840 dp emulated widths; foldable verification route per #21/#22 (M).
+- X6 Design: Material 3 Expressive, minimal; adaptive layout using window size classes (compact, medium, expanded). AC: no clipped content at 360 dp and at 840 dp emulated widths (M). Foldable specifics are in section FD (supersedes the earlier "verification route" note).
 - X7 Haptics and sound: tasteful haptic on key confirmations and completion, optional sound; both respect Settings and system haptic setting. AC: M.
-- X8 Offline and private: manifest has no `INTERNET` permission; no analytics or network SDKs. AC: manifest check in CI (U).
+- X8 Offline and private (revised, flavor-aware): `full` flavor manifest has no `INTERNET` and no `AD_ID`; no analytics or network SDKs in any flavor. `play` flavor declares `INTERNET` and `AD_ID` only through the ads module, and no other network code exists. AC: merged-manifest check per flavor in CI (U).
 - X9 Honest copy: all user-facing text avoids "boost", "speed up", "optimize performance", "clean N GB" unless tied to a measured value from this run. AC: a lint/grep check on string resources plus review (U).
 - X10 Safety: every destructive or stopping action has preview, confirmation and a protected list; actions log a local history entry (what, when, result). AC: history screen lists the last actions (I).
-- X11 Modularity: features built on reusable modules per #21; advanced-layer code (L2, All-files, READ_MEDIA, QUERY_ALL_PACKAGES) is isolated so it can be excluded from a build. AC: a build without the advanced layer compiles and runs Wave A (I).
-- X12 Monetization hooks: `Ads` and `Billing` interfaces and a feature-entitlement flag exist with no-op implementations; no ad/billing dependency in the build. AC: dependency check (U).
+- X11 Modularity (revised): superseded by sections L (libraries first) and D (distribution flavors).
+- X12 Monetization hooks (revised): superseded by section AD (ads-ready). Billing stays an interface plus a feature-entitlement flag with a no-op implementation; no billing dependency. AC: dependency check (U).
 - X13 Performance: cold start under 1.5 s on A063; scans run off the main thread. AC: M plus a startup measurement.
+
+## D Distribution flavors (new, owner decision 2026-11-27)
+Classes: **PS** Play-safe (no restricted permission, expected to pass review); **PC** Play-conditional (needs a Play declaration, outcome uncertain: treat as removable); **PP** Play-problematic (likely rejected: `full` only). Classification is a working view from `research/`; Play review outcomes are not guaranteed.
+
+| Item | Class | Why (source in research) | In `play` flavor |
+|---|---|---|---|
+| F1 battery health | PS | public BatteryManager, no permission | yes |
+| F2 shortcuts (deep links) | PS | no permission | yes |
+| F3 widget (status/shortcuts) | PS | no permission | yes, no Wave B actions |
+| F4 guided cache helper (launcher-intent query) | PS | no QUERY_ALL_PACKAGES; usage access optional | yes (usage access policy unverified: treat sizes as optional) |
+| F5 brightness presets (WRITE_SETTINGS) | PS, declaration check pending | user-granted special permission; Play stance not examined in research | yes, behind a check; removable |
+| F6 memory info | PS | no permission | yes |
+| F10 photo finder, picker mode | PS | Photo Picker, no broad permission | yes |
+| F10 photo finder, whole library (READ_MEDIA_IMAGES) | PC | declaration must show picker is insufficient | removable |
+| F11 large files, media/Downloads only | PC | READ_MEDIA_* | removable |
+| F11 large files, All-files part | PP | MANAGE_EXTERNAL_STORAGE | no |
+| F7 batch cache clear (Shizuku) | PP | elevated shell | no |
+| F8 stop background apps (Shizuku) | PP | elevated shell, performance-claim risk | no |
+| F9 junk scan (All-files or Shizuku) | PP | cleaner not a permitted All-files use | no |
+| QUERY_ALL_PACKAGES, accessibility automation | PP | policy | never used |
+
+- D1 Two flavors, `full` and `play`, built from the same code. AC: both assemble in CI (I).
+- D2 All PP and PC code, manifest entries, resources and strings live in modules that the `play` flavor does not depend on; Play-safe features work with those modules absent (features degrade via the feature registry, not via `if` checks in Play-safe code). AC: `play` build compiles and runs Wave A with PP/PC modules excluded (I).
+- D3 CI checks the merged `play` manifest and runtime classpath for banned permissions (`MANAGE_EXTERNAL_STORAGE`, `QUERY_ALL_PACKAGES`, `READ_MEDIA_*`, accessibility service, Shizuku) and fails on a hit. AC: CI job with a deliberate-violation test (U).
+- D4 Strings in `play` contain no copy that mentions removed features (Help, onboarding, widget). AC: resource check (U).
+- D5 The classification table is kept up to date when a feature or permission is added; a feature with no class fails CI. AC: registry test (U).
+
+## L Libraries first (new)
+- L1 Each reusable module is an independently consumable library with its own version, public API vs internal split, and a README of its contract. AC: a sample app depends on the module without the pilot (I).
+- L2 Each module has its own unit and UI tests and passes them standalone in CI, before the pilot uses it. AC: standalone CI job per module (I).
+- L3 Modules are small and driven by feature needs; no module without a consumer in the pilot's first waves. AC: review against the build plan.
+- L4 Defects found through the pilot are fixed in the module with a regression test in the module, not patched in the app. AC: PR checklist plus a module test per fix.
+- L5 The pilot contains feature code and app identity only (no copies of module code). AC: dependency/duplication check (U).
+- Repo layout and publishing (composite build, versions) are decided in #59.
+
+## FD Foldable support (new, beyond window size classes)
+- FD1 Posture-aware layouts: closed (phone), open flat (book/two-pane on medium and expanded widths), tabletop/half-opened (content on top, controls below) where relevant. AC: previews and screenshot tests for each posture on key screens (U).
+- FD2 Two-pane (list-detail) for list-heavy screens (cache helper, junk scan, photo finder, large files, history) at medium and wider widths. AC: screenshot tests (U).
+- FD3 State continuity across fold/unfold and rotation: selection, scroll position, in-progress scan, open dialog survive configuration and posture change. AC: instrumented test recreating the activity (I) and manual check on the emulator or foldable later (M).
+- FD4 Nothing is placed across the hinge/fold area; essential controls stay reachable in every posture. AC: design spec review plus screenshots with a simulated fold (U).
+- FD5 Ad slots (section AD) adapt to posture and width without shifting controls. AC: screenshots (U).
+- FD6 Test plan: now previews/screenshot tests/window-size tests on A063; later an emulator (needs owner approval to install) and a real foldable. The plan lists what each tier cannot cover. AC: plan in `testing-strategy.md` (owner of the doc: QA/Architect).
+
+## AD Ads-ready (new; replaces the earlier no-op-only hook)
+Applies to the `play` flavor; `full` shows no ads and has no ad code path.
+- AD1 `Ads` contract in a library module (init-after-consent, load, show for slot types banner/native placeholder), with a no-op provider and a fake provider that renders a clearly labelled test ad. AC: swapping providers needs no change to feature code (U).
+- AD2 Ad-slot composables with explicit slot positions in layouts, adapting to size and posture. AC: screenshots with fake provider (U).
+- AD3 Placement rules enforced in code and tests: no ads on the widget, onboarding permission pages, destructive confirmations or progress/result screens of actions, or at launch; no interstitial before a first-time screen. AC: a registry of allowed slots; test fails on an ad in a banned context (U).
+- AD4 No deceptive ads: slots are labelled "Ad", never styled as app controls or system warnings, spaced from tappable controls. AC: design review and screenshot test (U).
+- AD5 Consent: a UMP-style consent step in `play` onboarding before any ad request; privacy-options entry in Settings. AC: ads never requested before consent state allows it (U with fake consent provider).
+- AD6 `INTERNET` and `AD_ID` appear only in the ads module of `play` (see X8). The AdMob SDK is not added until vetted and an account exists; adding it touches only a new adapter module. AC: dependency check (U).
+- AD7 Honest-claims rules (X9) cover ad-supported screens: ad copy sits outside the app's result figures; ads never appear inside or adjacent to a measured result in a way that implies endorsement. AC: design review.
+- AD8 Settings explains ads plainly (what is shown, why, how to change consent). AC: copy review.
 
 ## Access summary
 | Access | Features | Denied behavior |
