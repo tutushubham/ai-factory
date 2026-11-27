@@ -7,17 +7,16 @@ Updated: 2026-11-27 · Phase/milestone: planning revised (libraries-first); no c
 Pilot for the factory: offline Android device-care app (battery, shortcuts, cache helper, memory info, brightness presets, widget; advanced layer for batch cache clear, stop apps, junk scan, photo finder, large files). Honest claims only. Personal sideload first; Play decided later but structure must allow a Play flavor with ads. Brief: `brief.md`.
 
 ## Current focus
-Requirements revised and signed off (#58, merged). Libraries-first architecture and re-plan (#59) and design updates (#60) are drafted on PRs awaiting the owner. No code, no repos yet.
+Requirements (#58), design updates (#60) and the libraries-first architecture and re-plan (#59) are merged and approved. New build issues #65 to #98 exist (replacing #34 to #55, closed). No code, no repos yet.
 
 ## Next
-1. Owner approves #60 design direction (PR) and #59 layout/re-plan (PR; layout stays "proposed" in ADR 0005 until decided).
-2. Director creates the new issue set from `architecture.md` section 11 (41 rows, about 678 tool calls, about 13.6 days) and closes superseded #34 to #55.
-3. Owner approves repo creation; then build: foundation libraries (Gate G1), then the app, library fixes through the pilot.
+1. Route and run #65 (DOC-1) and #66 (DOC-2), the only `status:ready` issues.
+2. Owner approves creating the library repo (#67, LIB-0) and picks repo and Maven group names; then foundation libraries to Gate G1 (about 3.5 days), then the app (#75 APP-0 needs repo approval).
 
 ## Blockers / needs approval
-- Repo layout and creating the library repo(s) and the app repo (#59).
-- Emulator install (about 1-2 GB) when foldable verification starts.
-- Backlog issues #34 to #55 are superseded pending the re-plan: do not start them.
+- Repo creation: library repo (#67), app repo (#75); group names.
+- Package access and token setup at #74 (LIB-7), done by the owner.
+- Emulator install (about 1-2 GB) at #97 (VER-1) when foldable verification starts.
 
 ## Key decisions (2026-11-27, owner)
 - Libraries first, standalone-tested, then the app on top (ADR 0005, supersedes 0004).

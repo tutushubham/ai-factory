@@ -1,6 +1,6 @@
 # ADR 0005: Libraries first, Play-removable flavors, ads-ready (supersedes ADR 0004)
 
-- Status: Decisions 1, 2, 4 to 7 accepted (owner, 2026-11-27). **Decision 3 (Layout) is proposed**: the Architect's recommendation below is complete (issue #59); it stays "proposed" until the owner decides, and no repo is created before that.
+- Status: Accepted (owner, 2026-11-27). Decision 3 (Layout): the owner approved the Architect's recommended choices (layout A, gated libs-first, GitHub Packages, one catalog app, re-plan in `architecture.md` section 11). Still open: repo and Maven group names (decide at LIB-0), and no repo is created until the owner approves LIB-0 and APP-0 explicitly.
 - Date: 2026-11-27
 - Supersedes: ADR 0004 (monorepo, extract on the second app)
 - Issues: #58 (requirements), #59 (architecture and re-plan), #60 (design). Detail: `projects/phone-optimizer/architecture.md`, `modules.md`, `tech-stack.md`
