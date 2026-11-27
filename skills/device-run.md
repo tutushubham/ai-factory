@@ -11,9 +11,9 @@ owner_agent: qa-director
 **Use when:** verifying that a debug build installs, launches and survives on a connected phone, or running instrumented tests on it.
 
 ## Procedure
-1. Precondition: `adb devices -l` lists a device in `device` state (not `unauthorized`/`offline`). If none: set the task `status:blocked`, comment the user steps (enable Developer options > USB debugging, connect, File transfer mode, accept the prompt), stop; do not poll. Adb path for this machine: `knowledge/dev-machine.md`.
-2. Record model, Android version and API (`getprop ro.product.model`, `ro.build.version.release`, `ro.build.version.sdk`) in `knowledge/dev-machine.md`. Never record the serial.
-3. Install: `./gradlew installDebug` (Java IPv4 workaround if needed, see `skills/android-build.md`).
+1. Precondition: `adb devices -l` lists a device in `device` state (not `unauthorized`/`offline`). If none: move the card to Blocked, comment the user steps (enable Developer options > USB debugging, connect, File transfer mode, accept the prompt), stop; do not poll. The adb path is in `CLAUDE.local.md`.
+2. Record model, Android version and API (`getprop ro.product.model`, `ro.build.version.release`, `ro.build.version.sdk`) in `CLAUDE.local.md`. Never record the serial.
+3. Install: `./gradlew installDebug` (see `skills/android-build.md`).
 4. Launch: `adb logcat -c`, then `adb shell am start -W -n <applicationId>/.MainActivity` (check `Status: ok`); wait ~4 s; `adb shell pidof <applicationId>` must return a pid.
 5. Evidence, local only, in a git-ignored `artifacts/`: `adb exec-out screencap -p > artifacts/launch.png`; `adb logcat -d --pid=<pid> > artifacts/app.log`. View the screenshot locally to confirm the app is in front. Never commit or post raw screenshots/logs (status bar and logs can hold personal data).
 6. Crash check: `grep -c "FATAL EXCEPTION\|ANR in" artifacts/app.log`; 0 = pass. Report in words in the issue.
@@ -21,7 +21,7 @@ owner_agent: qa-director
 8. Touch only the app under test; no `adb root`, no changes to phone settings, no other packages.
 
 ## Inputs / outputs
-In: task issue, connected authorized device, debug-buildable project. Out: pass/fail verdict in words, local artifacts, `knowledge/` device facts.
+In: the issue, a connected authorized device, debug-buildable project. Out: pass/fail verdict in words, local artifacts, device facts in `CLAUDE.local.md`.
 
 ## Pitfalls
 - `connectedDebugAndroidTest` uninstalls the app and the test APK when it finishes. Re-run `installDebug` if the app must stay installed.
@@ -32,4 +32,4 @@ In: task issue, connected authorized device, debug-buildable project. Out: pass/
 ## Change log (evidence-based; no entry without evidence)
 | version | what changed | why | evidence | projects validated in | validation status |
 |---|---|---|---|---|---|
-| 0.1.0 | initial draft | first real-device run | ai-factory #14; android-template PR #5 | android-template | draft (one run) |
+| 0.1.0 | initial draft | first real-device run | android-template PR 5 | android-template | draft (one run) |

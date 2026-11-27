@@ -1,0 +1,33 @@
+---
+name: board
+version: 0.1.0
+previous_version: none
+status: validated
+owner_agent: director
+---
+
+# Read and move cards on the board
+
+**Use when:** finding Ready work, moving a card, adding an issue to the board, or setting its fields. The board owner and number are in `registry/projects.yml`.
+
+## Procedure
+1. List cards: `gh project item-list <n> --owner <owner> --format json -L 200`. Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue.
+2. IDs for edits: `gh project view <n> --owner <owner> --format json` (project id) and `gh project field-list <n> --owner <owner> --format json` (field and option ids).
+3. Move a card or set a field: `gh project item-edit --id <item> --project-id <pid> --field-id <fid> --single-select-option-id <oid>`; for the numeric `Calls` field use `--number <n>`.
+4. New issue: `gh issue create -R <repo> ...`, then `gh project item-add <n> --owner <owner> --url <issue-url> --format json`, then set Status, Project, Agent, Priority, Risk, Approval, Budget and Task type.
+5. Many edits: one GraphQL request with aliased `updateProjectV2ItemFieldValue` calls, sent with `gh api graphql --input <file.json>`. Windows PowerShell strips inner double quotes from command-line arguments, so never pass the query inline.
+6. Status meanings: Ready = route it; Planning, In Progress = being worked; Review, Testing = in review or QA; Blocked = needs something, say what in a comment; Approval Required = waiting for the owner; Done = closed.
+
+## Inputs / outputs
+In: board owner and number. Out: cards in the right column with their fields filled.
+
+## Pitfalls
+- The field is named `Task type`: GitHub reserves `Type`.
+- A new project name is a new option of the `Project` field. Add it in the GitHub UI (field settings, add option), which keeps existing values; do not recreate the options through the API.
+- Board views (Board layout, a "Needs me" filter) are created in the GitHub UI; `gh` cannot create views.
+- `gh issue transfer` renumbers issues and drops labels; GitHub rewrites cross-references to `owner/repo#n`.
+
+## Change log
+| version | what changed | why | evidence | validated in | status |
+|---|---|---|---|---|---|
+| 0.1.0 | initial procedure | board created and 35 cards added and filled through these commands | board setup, 2026-11-27 | phone-optimizer | validated (one run) |

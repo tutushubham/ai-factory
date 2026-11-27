@@ -1,0 +1,14 @@
+# Project index. One entry per project; tasks live on the board.
+board:
+  owner: tutushubham
+  number: 2
+  url: https://github.com/users/tutushubham/projects/2
+
+projects:
+  - name: phone-optimizer
+    purpose: Offline Android device-care app; the factory's pilot
+    repos:
+      - tutushubham/phone-optimizer
+    status: planning
+    started: 2026-11-27
+    modules_used: []

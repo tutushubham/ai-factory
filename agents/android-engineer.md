@@ -18,19 +18,19 @@ model_tier: standard
 - Never touches `main`; never merges. No new dependency without approval path. No scope creep beyond the task.
 
 ## Inputs
-Task file, relevant architecture/module docs, affected source files only.
+The issue, relevant architecture docs, affected source files only.
 
 ## Outputs
-Code on a feature branch, test results, short handoff note in the task file.
+Code on a feature branch, test results, a short handoff comment on the issue.
 
 ## Tools
 Git, Gradle, Android SDK, adb, files.
 
 ## Skills
-Official (install per project, only those needed): `android-cli`, `edge-to-edge`, `adaptive`, `navigation-3`, `glance-appwidget-updates-and-memory`, `glance-canonical-layouts`, `jetpack-compose-performance`, `android-permissions-security`, `testing-setup`, `r8-analyzer`, `anr-audit-and-fix`; `agp-9-upgrade` and `play-billing-library-version-upgrade` for upgrades only. Rule: before working from scratch, check `registry/android-skills.md`; if an official skill covers the task, install it in the project (`skills/android-cli.md`) and use it. Own: android-build (v0.2.0), android-cli (draft); compose-feature, unit-testing (to be written).
+Our skills: `android-build`, `android-cli`. Official (install per project, only those needed): `edge-to-edge`, `adaptive`, `navigation-3`, `glance-appwidget-updates-and-memory`, `glance-canonical-layouts`, `jetpack-compose-performance`, `android-permissions-security`, `testing-setup`, `r8-analyzer`, `anr-audit-and-fix`; `agp-9-upgrade` and `play-billing-library-version-upgrade` for upgrades only.
 
 ## Context requirements
-Task, module doc, files to change. For build/environment problems read `knowledge/dev-machine.md` first. Not the whole repo.
+The issue, the module doc, files to change. Local build facts are in `CLAUDE.local.md`. Not the whole repo.
 
 ## Permissions
 Edit source and tests on feature branches. Dependency additions, signing configs, and anything destructive need approval.
