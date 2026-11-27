@@ -38,12 +38,17 @@
 - [ ] Verify the Retrieval rule and the "proceed without asking" rule held during the Phase 7 run (they did: low-risk issues went straight to branches; check again next run)
 
 - [x] Phase 9 phone-first (issue #14, done 2026-11-27): template app installed, launched, no crash, 1 instrumented test green on a real phone; `skills/device-run.md` v0.1.0 (draft); android-template PR #5 merged.
-- [x] Decision 2026-11-27: no emulator. The user's physical phone is the device target (A063, API 35). Revisit only if a task needs other Android versions or CI device runs.
+- [x] Decision 2026-11-27: no emulator for now; the physical phone (A063, API 35) is the device target.
+- [ ] REVISED 2026-11-27 (ADR 0005): the owner will test foldable support on an emulator and a real foldable later. Install the emulator package and a foldable/resizable image when foldable verification starts (about 1-2 GB, needs owner approval). Until then foldable support is built in and verified by previews, Robolectric and screenshot tests.
 
 ## Phase 12: Pilot (Phone Optimizer), started 2026-11-27
 - [x] Brief captured in `projects/phone-optimizer/brief.md`; project state seeded; epic and first issues created
 - [ ] Research and scope decision -> PRD -> modules-first architecture and design language -> build -> Play readiness (privacy policy, listing, closed testing) -> monetization
-- [ ] First real run of Product & Research, Architect, UX/UI and Reviewer (untested so far)
+- [x] First real run of Product & Research, Architect and UX/UI done (research, PRD, architecture, design, merged); Reviewer still untested
+- [x] Owner decisions 2026-11-27 recorded in ADR 0005 (libraries first as standalone libraries, Play-removable flavors, ads-ready, foldable built in; Shizuku spike-only and minSdk 31 approved). ADR 0004 superseded.
+- [ ] Revision issues: #58 PRD/requirements, #59 architecture and re-plan (supersedes backlog #34 to #55, do not start those), #60 design updates
+- [ ] Owner picks library repo layout (one multi-module library repo recommended vs repo per module) and approves repo creation (#59)
+- [ ] Cleanup: remove the 4 leftover subagent worktrees under `.claude/worktrees/` (needs approval); `.claude/worktrees/` now git-ignored
 
 ## Android CLI and official skills (issue #56, 2026-11-27)
 - [x] Catalog `registry/android-skills.md`, `skills/android-cli.md` v0.1.0 (draft), agents list their official skills, reuse rule in CLAUDE.md
