@@ -28,3 +28,10 @@ Counters via polite live region at most every 5 s; long paths wrap, copyable; pe
 Local history: scope, counts, measured freed.
 ## Acceptance
 Findings are real files with path and size (M); no deletion without confirm (I); path allow-list enforced (U, F9.4).
+
+## Posture, flavor and ads (#60)
+- Posture: Medium+ and book: list left, totals and `Review` right. Tabletop: totals and progress on top, list in the bottom half; `ConfirmSheet` limited to the bottom half, scrollable, nothing under the fold; Cancel during progress sits in the bottom half.
+- Kept on fold: selection, expanded categories, scroll, scan progress, open ConfirmSheet; an action in flight keeps running and the result is restored (and is in History).
+- Flavor: `full` only; absent from `play`.
+- Ads: none (destructive flow, results).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.

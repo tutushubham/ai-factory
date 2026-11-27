@@ -20,3 +20,10 @@ Headings hierarchical; numbered steps as a list semantic; no screenshots (text o
 None.
 ## Acceptance
 Every F-feature has an entry (U check against feature registry); copy review for banned terms.
+
+## Posture, flavor and ads (#60)
+- Posture: list left, entry right; tabletop: entry title on top, entry text scrolls in the bottom half. Kept: selected entry, scroll.
+- **Flavor `play`:** entries only for present features (Battery, Shortcuts, Widget, Cache helper, Brightness, Memory, Compare photos, History); no Elevated mode, All-files or Photos guides; new entry "Ads and privacy choices". Privacy entry uses the `play` wording in `ux-flows.md` 11. The `?` button on a feature screen exists only if its entry exists.
+- Ads: slot `help_end` at the end of the entry list (not inside an entry), `play` only.
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
+- Acceptance: every present feature has an entry and no entry points to a removed feature (U registry check).

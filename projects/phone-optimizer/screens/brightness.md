@@ -26,3 +26,10 @@ Slider exposes value text and adjustable steps; ButtonGroup items labelled by re
 Local history: "Brightness 64% auto on -> 20% auto off".
 ## Acceptance
 Values set and restored on A063 (M); 20% mapping unit test (U); denied path opens Display settings (M).
+
+## Posture, flavor and ads (#60)
+- Posture: book: state card left, presets right; tabletop: state card on top, presets and slider at the bottom (reachable by thumb).
+- Kept on fold: slider drag; previous values already persisted (F5.2).
+- Flavor: identical, but may be absent from `play` (decision O3); then Tools and Help drop it and Shortcuts "Display settings" remains.
+- Ads: none.
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.

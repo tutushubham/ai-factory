@@ -31,3 +31,11 @@ None (X8).
 Values equal Battery/Memory screens at the same moment (M); updates within 5 s of plug/unplug (I); no banned copy (U lint); no clipping at 360dp and 840dp at font scale 2.0 (M).
 ## Questions
 Show Wave B shortcuts on Home when L2 is on? Default no (Tools holds them).
+
+## Posture, flavor and ads (#60)
+- Posture: see `ux-flows.md` 6.4. Book: Battery + Memory left, Shortcuts + Latest action right. Tabletop: Battery card on top; the rest scrolls in the bottom half.
+- Kept on fold: scroll, open side pane. Values are re-read.
+- Flavor: `play` has the same cards; Access summary counts only existing accesses; no "Elevated mode on" chip.
+- Ads: none on Home (banned, D13).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
+- Acceptance: previews for closed, flat, book, tabletop with simulated fold (U); no control in the safe zone (U); `play` Home has no elevated chip (U).

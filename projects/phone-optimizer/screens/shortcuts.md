@@ -19,3 +19,9 @@ Label includes destination ("Open Battery saver settings"). State text read by T
 None.
 ## Acceptance
 Each opens the matching screen on A063 or shows fallback (M); resolver-null unit test (U); copy review F2.4.
+
+## Posture, flavor and ads (#60)
+- Posture: Medium+: 2x2 grid, one column per pane in book; tabletop: title and battery saver state on top, four targets in the bottom half.
+- Kept on fold: scroll; "disabled after failed tap" state.
+- Flavor and ads: identical; no ad (control-dense).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.

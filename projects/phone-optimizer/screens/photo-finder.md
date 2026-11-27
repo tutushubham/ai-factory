@@ -29,3 +29,11 @@ Thumbnails have descriptions like "Photo, 3 MB, taken 12 Mar, group of 2 duplica
 Local history: counts and size; never thumbnails or names beyond what the user selected.
 ## Acceptance
 Seeded duplicates found (M); no deletion without system dialog (I); 5,000-image scan keeps UI responsive (M).
+
+## Posture, flavor and ads (#60)
+- Posture: flat Medium+ and book: groups left, compare right (2-4 photos side by side; no photo crosses the fold). Tabletop: photos in the top half; Keep/Remove, Previous/Next and Review in the bottom half (replaces the earlier one-line tabletop note; no gesture-only control).
+- Kept on fold: mode, scan progress (not restarted), open group, compare index, keep/remove choices, open ConfirmSheet. After process death: mode and choices; interrupted scan restarts with a note [A].
+- **Flavor `play`:** title "Compare photos"; primary `Pick photos to compare`; modes Duplicates and Similar over the picked set; no Large mode, no library scan, no access card, no "scan" wording. If deleting picked photos needs media access [U, spike]: read-only compare, no Remove toggle, no Review.
+- Ads: none (selection and destructive action).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
+- Acceptance: simulated book and tabletop screenshots (U); `play` screen has no reference to library scan or permissions (U string check).

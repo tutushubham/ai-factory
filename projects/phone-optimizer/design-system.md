@@ -1,7 +1,9 @@
 # Phone Optimizer: Design System (draft v0.1)
 
-Owner: UX/UI Designer. Issue #22. Status: draft for owner approval before the design-system module is built. Labels: **[V]** verified from a cited source, **[U]** unverified or from background knowledge, **[A]** assumption.
-Module boundary: one design-system module (name and Gradle path decided in #21) exports `PhoneOptimizerTheme`, the tokens below and the components in section 8. It contains no feature logic and no permission logic.
+Owner: UX/UI Designer. Issue #22, revised in #60 (2026-11-27): library-ready split (section 11), catalog app (12), posture and ad-slot components (13). Superseded text is marked. Status: draft for owner approval before the design-system module is built. Labels: **[V]** verified from a cited source, **[U]** unverified or from background knowledge, **[A]** assumption.
+Module boundary: **Superseded in #60** by section 11 (the design system is a standalone, brand-neutral library; the app supplies brand and text). Earlier text named `PhoneOptimizerTheme`; the library theme has a neutral name (11.3).
+
+Where this document and `ux-flows.md` sections 6, 10 and 11 differ on posture, ads or flavors, those sections win.
 
 ## 1. Material 3 Expressive in Compose: availability (checked 2026-11-27)
 Sources (all accessed 2026-11-27):
@@ -99,7 +101,7 @@ Sound:
 | Dialogs | `AlertDialog` (confirm), `ModalBottomSheet` (preview+confirm) | stable | destructive flows |
 | Feedback | `Snackbar` (with Undo), `LinearProgressIndicator`, `CircularProgressIndicator`; `LoadingIndicator` optional | stable / experimental | all |
 | Pager/Stepper | `HorizontalPager` + dots | stable | Onboarding |
-| Adaptive | `NavigationSuiteScaffold`, `ListDetailPaneScaffold`, `SupportingPaneScaffold`, `currentWindowAdaptiveInfo()` | adaptive 1.3.0 stable [V] | shell, lists |
+| Adaptive | `NavigationSuiteScaffold`, list-detail and supporting-pane via Navigation 3 scene strategies per the adaptive skill (**superseded:** `ListDetailPaneScaffold`, `SupportingPaneScaffold`; open item O2), `currentWindowAdaptiveInfo()` | adaptive 1.3.0 stable [V] | shell, lists |
 | Widget | Jetpack Glance (decision in #21) | n/a | Widget |
 | Icons | Material Symbols as vector drawables | n/a | all |
 
@@ -129,3 +131,68 @@ Sound:
 - **A5** Reduced motion respected (section 5); no auto-advancing content.
 - **A6** Meaning never by color alone (icon + text); no information conveyed by haptic or sound alone.
 - Also: RTL-safe (start/end, no hard-coded left/right), strings externalized, no text in images.
+
+## 11. Library-ready design system (added in #60; ADR 0005, requirements L1-L5)
+The design system is a standalone, independently versioned and tested library consumed by the Phone Optimizer app and later apps. Module name, version and repo layout are the Architect's (#59); names below are working names [A].
+
+### 11.1 Rules for the library
+1. **No app-specific text or branding** in tokens, components, resources, previews or API: no "Battery", "Cache", "Shizuku", "Phone Optimizer", no brand seed color, no app icon, no app string. Components take text and icons as parameters or slots.
+2. The only strings the library may own are generic UI words (for example "Ad", "Cancel", "Next", "Back", "Advertisement" description, "Selected"), prefixed `ds_`, overridable and localizable; the app can replace every one.
+3. The theme takes a color scheme and an optional typography and shape set as input. The library ships a neutral baseline scheme for previews and the catalog only; the app passes its brand.
+4. No feature logic, permission logic, network code, ad SDK types or analytics. No manifest permissions. Public API uses only stable Material 3 APIs, so consumers need no experimental opt-in [A]; experimental pieces (`LoadingIndicator`, `MaterialShapes`) stay internal behind the fallbacks in section 1.
+5. Accessibility baseline A1-A6 (section 10) is built in and tested in the library's own Compose tests; reduced-motion and 200% font are covered in the catalog.
+6. Every public component has a README entry (purpose, parameters, states), a preview per state, and a screenshot test; the `ds_` resource prefix prevents clashes.
+
+### 11.2 What is library and what stays in the app
+| Item | Library | App |
+|---|---|---|
+| Spacing, shape, elevation, motion tokens; typography scale | yes | none |
+| Theme function, dynamic color support, neutral baseline scheme | yes | passes its brand scheme; "Use wallpaper colors" switch label |
+| Status roles (`statusOk`, `statusCaution`, `statusBlocked`) with on-colors | yes (generic semantics) | may override hues |
+| **Brand seed colors** (teal `#2F6F73`, slate, clay), generated light/dark schemes | no | yes |
+| **App icon** ("care ring") and adaptive icon layers | no | yes |
+| **App name, all copy, the banned-words list** | no (lint tool is generic) | yes |
+| Components in 11.3 | yes | compose them |
+| Posture and hinge helpers, adaptive shell and pane helpers (section 13) | yes (here or in a sibling adaptive module; Architect decides) | supplies destinations |
+| Ad slot frame (visual only) | yes | the ads library fills it; no ad SDK type in the design system |
+| Haptics, sound, permissions and access logic, safety/preview rules, widget kit | other libraries (ADR 0005) | feature wiring |
+| Feature screens, flavor tables, onboarding content | no | yes |
+
+### 11.3 Components: names and API in the library
+Earlier names are **superseded** where they carry app meaning.
+| Earlier name (section 8) | Library name | API notes (no app text) |
+|---|---|---|
+| `PhoneOptimizerTheme` | `DsTheme` [A] | `colorScheme`, optional `typography`, `shapes`, `dynamicColor: Boolean` |
+| `ProvenanceLabel` | `SourceLabel` | `source: Reported / Measured / Estimate / Unavailable`, optional `text` override; default words are `ds_` strings; the honest-claims rule stays app policy |
+| `AccessStateCard` | `StateCard` | `state: Granted / Needed / Unavailable / Blocked`, slots for title, body, actions; knows nothing about permissions or Shizuku |
+| `PreviewList` | `SelectableList` | groups, row slots, `locked` rows with reason text, totals slot |
+| `ProtectedBadge` | `LockedBadge` | `text` parameter |
+| `ConfirmSheet` | `ConfirmSheet` | `verb`, `summary` lines, `notAffected`, `undoNote` as parameters; confirm button repeats the verb |
+| `MeasuredResult` | `ResultCard` | rows of label, value, `SourceLabel` |
+| `EmptyState` | `EmptyState` | title, reason, optional action |
+| new | `AdSlotFrame` | `label` (default "Ad"), content slot; draws frame, label and spacing per `ux-flows.md` 10.3; collapses to zero height when content is empty |
+| new | `HingeSafe`, `TabletopLayout(top, bottom)`, `TwoPane(first, second)` | section 13 |
+
+## 12. Catalog / sample app for the library (screens to specify and later build)
+A small app inside the library repo, used for standalone tests (L1, L2), screenshot tests and the owner's design review. It contains no Phone Optimizer content. Screen list:
+| # | Screen | Shows | Checks |
+|---|---|---|---|
+| 1 | Index | list of the screens below, version, build info | navigation, TalkBack order |
+| 2 | Tokens | color roles light/dark, dynamic vs static, contrast pairs with measured ratios, type scale, spacing, shape, elevation, motion specs | contrast table (A2), 200% font |
+| 3 | Components | every component in every state (default, disabled, locked, error, long text, RTL) incl. `StateCard` four states, `SelectableList`, `ConfirmSheet`, `ResultCard`, `SourceLabel`, `EmptyState` | A1-A6, screenshot tests |
+| 4 | Ad slot | `AdSlotFrame` with a fake creative, no creative, long label, 200% font; spacing guides drawn | AS1-AS4, collapse to zero |
+| 5 | Adaptive shell | nav bar, rail, list-detail with placeholder, two-pane, supporting pane | no back arrow in two-pane, placeholder |
+| 6 | Posture lab | **fold simulator**: width presets 360/411/600/840dp, posture selector (closed, flat, book, tabletop), draggable fold bounds and occlusion toggle, safe-zone overlay | H1-H5 without hardware; also the injection harness for screenshot tests |
+| 7 | Brand swap | two unrelated brand schemes (not the Phone Optimizer teal) applied live | proves no app branding in the library |
+| 8 | Accessibility | toggles for font scale (1.0 to 2.0), RTL, reduced motion, high contrast text, dark mode | A4, A5, RTL |
+The posture lab is a test aid, not a user feature. It is how FD1, FD3 and FD4 are checked now, before any emulator or foldable exists.
+
+## 13. Posture and hinge components (specified here, built in the library)
+| Component | Behavior | Notes |
+|---|---|---|
+| `HingeSafe` | exposes the fold bounds and safe zone (bounds plus 16dp) in local coordinates; modifier keeps children out of the zone when it is separating or occluding | uses the folding-feature state; never assumes a 50/50 split [V adaptive skill] |
+| `TabletopLayout(top, bottom)` | top region above the fold, bottom region below; falls back to normal layout if the top content does not fit at the current font scale (H5) | conditional layout when content differs between postures (skill option A) |
+| `TwoPane(first, second)` | splits at the fold in book posture, by width otherwise; no pane under 320dp; own gutters and scroll per pane | list-detail behavior itself comes from the Navigation 3 scene strategy (O2) |
+| Posture input | one injectable provider so tests and the posture lab can fake posture and fold bounds | no hinge angle logic |
+| Unverified [U] | the media-query-based posture API in the adaptive skill needs an experimental flag in Compose; whether to use it or the window-info flow is an Engineer choice | check versions before coding |
+Accessibility: pane order for TalkBack is first pane then second; selecting a list item moves focus to the detail pane heading; layout switches keep focus on the same logical element; no touch target inside the safe zone is smaller than 48dp.

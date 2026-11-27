@@ -28,3 +28,9 @@ None.
 Added on A063 home screen, buttons work, survives reboot and app update (M); copy review F3.2.
 ## Questions
 Widget configuration screen needed? Default no.
+
+## Posture, flavor and ads (#60)
+- Posture: not affected; the launcher may recreate it on fold/unfold or when moved between the cover and inner display, so the widget re-renders from its last known data and never shows a blank frame (F3.3).
+- Flavor: identical in `full` and `play`; Wave B buttons only exist in `full` with elevated mode on. No wording about removed features.
+- **Ads: never.** No ad, no consent UI, no ad label on the widget (banned context).
+- Acceptance: added on both displays of a foldable later (M, not verified now).
