@@ -2,15 +2,15 @@
 
 Author: Product & Research. Date: 2026-11-27. Issue #27 (parent #19). Based on `research/feasibility.md` and `research/monetization-and-policy.md` (read those for sources and `[K]` unverified tags). This is a recommendation; scope is the owner's decision.
 
-## Owner decision (2026-11-27, supersedes the scope tiers below)
-The owner reviewed the recommendation ("everything is fine") and decided:
-- **Personal-use app, sideloaded on the owner's phone. Not published on Google Play** (for now). Build every feature that is technically possible, including the ones the Play build would exclude.
-- **Keep Play-compatible structure anyway:** manifest/permission hygiene, onboarding with permission explanations, privacy-minded design, honest copy, and a clean separation so restricted pieces live in an "advanced" layer. Play-restricted parts (All files access, installed-app inventory, Shizuku/adb actions, any accessibility automation) are allowed in the owner's build but isolated, so a Play flavor could drop them later without a rewrite.
-- So the "MVP / Next / Advanced" tiers below become **build order**, not a ship/not-ship split: Play-safe items first, then the advanced layer (batch cache clear, force-stop, junk scan, photo finder with full library access).
-- Play-store-only work (developer account, 12-tester closed test, Data safety form, store listing, ads, billing) is **deferred**. Ads and billing stay as abstractions in the module plan only if the Architect finds them cheap; no SDKs are added now.
-- **Still holds:** no fake "boost" or "clean X GB" claims. This is a technical limit, not only a Play rule: Android already manages memory and the numbers must come from the device.
-
-Decisions 5, 6 and 8 of the list below were not answered. Working defaults until the owner says otherwise: no ads, a one-off cycle-count check in a debug build on the owner's phone is allowed (read-only, in the first engineering task), working title kept, About details deferred.
+## Owner decisions (2026-11-27, latest; supersede conflicting text below and in earlier docs)
+- **Scope:** build every technically possible feature (build order = tiers below, not a ship/not-ship split). Personal sideload on the owner's phone first.
+- **Libraries first (ADR 0005):** reusable modules are built now as standalone, independently tested libraries; the pilot consumes them and finds their bugs. Replaces "monorepo, extract later" (ADR 0004).
+- **Play is a later decision, but structure must be ready:** every feature and permission is classified Play-safe or Play-problematic; problematic ones are removable from a `play` flavor (code, manifest, resources). The `play` flavor will carry ads (seam proven now, AdMob SDK added later after vetting and an account).
+- **Foldable support from the start:** posture-aware layouts; tested later on an emulator and a real foldable (emulator install needs approval).
+- **Approved:** Shizuku as a spike-only dependency; minSdk 31.
+- **Still holds:** no fake "boost" or "clean X GB" claims. This applies on ad-supported screens too.
+- Earlier working defaults superseded: "no ads" now applies to the `full` (personal) flavor only; the Play-only work (developer account, closed test, Data safety, listing, billing) stays deferred.
+- Unanswered, defaults kept: one-off read-only cycle-count check in a debug build allowed; working title kept; About details later.
 
 ## Positioning
 An honest, offline, ad-light "device care" app: it shows what the phone actually reports and shortcuts you to the system screens that matter. It does not pretend to speed up or clean the phone. Honesty is the differentiator in a category full of fake boosters, and it is also what Play review requires.
