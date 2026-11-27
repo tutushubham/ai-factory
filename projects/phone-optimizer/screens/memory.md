@@ -17,3 +17,8 @@ Progress bar text equivalent "Used 4.5 GB of 7.4 GB". No live announcements for 
 None.
 ## Acceptance
 Plausible vs `/proc/meminfo` via adb (M); copy review F6.2.
+
+## Posture, flavor and ads (#60)
+- Posture: book: values left, explainer right; tabletop: header above the fold, rows and explainer below.
+- Flavor and ads: identical; no ad.
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.

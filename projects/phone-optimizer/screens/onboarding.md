@@ -5,7 +5,7 @@ Explain each optional access (what, why, what stops working if skipped), request
 ## Layout
 - Compact: `HorizontalPager`, 1 welcome page + 1 page per access (5) + summary. Bottom bar: `Skip` (text button, left) and primary (right). Dots indicator is decorative (hidden from TalkBack); step announced as "Step 2 of 7".
 - Medium/Expanded: single centered column max 560dp, or two panes (list of accesses left, detail right).
-- Welcome page: app name, one sentence ("Shows what your phone reports and helps with settings and cleanup. Works offline."), a "Never does" list (no boosting claims, no data leaves the phone, nothing deleted without your OK), primary `Start` (straight to Home), secondary `Set up extra features`.
+- Welcome page: app name, one sentence ("Shows what your phone reports and helps with settings and cleanup. Works offline."), a "Never does" list (no boosting claims, no data leaves the phone, nothing deleted without your OK), primary `Start` (straight to Home in `full`; in `play` it is `Continue` and leads to the consent page, see Posture, flavor and ads), secondary `Set up extra features`.
 ## Components
 `AccessStateCard` per access, `Button`, `TextButton`, `HorizontalPager`, `ModalBottomSheet` (Shizuku setup steps).
 ## Per-access page
@@ -41,3 +41,10 @@ None (X8). Local flag `onboarding_done`.
 - States match system after returning (M on A063).
 ## Assumptions / questions
 Page order and the "Never does" wording need owner OK.
+
+## Posture, flavor and ads (#60)
+- Posture: book: step list ("Step 2 of 5") left of the fold, current page right; tabletop: heading and why on top, state card and Allow / Not now in the bottom half. Kept: current page (also after process death); states re-read from the system.
+- **Flavor `play`:** pages are Welcome, Display settings, Usage access, About ads (consent, `ad-consent.md`), Summary ("Step n of 5"). Welcome primary is `Continue` (to the consent page, then Home); it adds one line "Free, with ads. You choose how in a later step." and its "Never does" list drops "no data leaves the phone" in favor of "never sends your battery, app or file data" (honest wording). No Shizuku, photos or all-files page. **Superseded for `play`:** the `Start` straight-to-Home behavior (D10 stays for `full`).
+- Ads: never on any onboarding page.
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
+- Acceptance: `play` onboarding contains no removed-feature wording (U); consent page reachable by TalkBack with labelled buttons (M).

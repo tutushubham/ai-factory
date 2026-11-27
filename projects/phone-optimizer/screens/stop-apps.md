@@ -27,3 +27,10 @@ Local history: apps stopped, measured memory before/after.
 Protected apps never selectable (U); preview and confirm required (I); copy review F8.3.
 ## Questions
 How are candidates sourced (usage stats needs usage access; running list is limited since API 22)? Product to answer in the spike.
+
+## Posture, flavor and ads (#60)
+- Posture: Medium+ and book: list left, totals and `Review` right. Tabletop: totals and progress on top, list in the bottom half; `ConfirmSheet` limited to the bottom half, scrollable, nothing under the fold; Cancel during progress sits in the bottom half.
+- Kept on fold: selection, expanded categories, scroll, scan progress, open ConfirmSheet; an action in flight keeps running and the result is restored (and is in History).
+- Flavor: `full` only; absent from `play`.
+- Ads: none (destructive flow, results).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.

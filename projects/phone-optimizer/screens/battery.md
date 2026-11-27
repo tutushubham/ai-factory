@@ -31,3 +31,10 @@ None.
 Values match `dumpsys battery` within drift (M, F1.1); no number when the API returns none (U, M); no health percentage without labelled method (U); updates in 5 s after plug/unplug (I).
 ## Questions
 Owner to confirm A063 design capacity (brief says 4500 mAh, unverified) and whether an estimate is wanted. Default: hidden.
+
+## Posture, flavor and ads (#60)
+- Posture: book: header + rows left, explainer right. Tabletop: level/status header above the fold, rows below. Replaces the one-line "Tabletop" note in Layout.
+- Kept on fold: scroll, expanded "About these numbers".
+- Flavor and ads: identical in both flavors; no ad (measured values).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
+- Acceptance: simulated tabletop screenshot has nothing across the fold (U).

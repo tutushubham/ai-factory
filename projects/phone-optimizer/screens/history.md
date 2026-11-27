@@ -18,3 +18,9 @@ Each entry one focus item with day, time, result; time in locale format; filter 
 Defines the local entry fields: feature, timestamp, count, result (measured value or "No measurable change"), status (done, partial, interrupted, cancelled, undone).
 ## Acceptance
 Last actions listed (I, X10); no personal file names beyond paths the user selected, and entry details stay on the device.
+
+## Posture, flavor and ads (#60)
+- Posture: list left, entry right (book and flat); tabletop: entry summary on top, list at the bottom. Kept: scroll, filter chips, selected entry (also after process death).
+- Flavor: filter chips only for features present in the build.
+- Ads: none (results).
+- A11y: targets 48dp and 8dp apart also beside the fold; TalkBack order pane 1 then pane 2; focus kept on the same element after a layout change; at 200% font tabletop falls back to the normal layout.
