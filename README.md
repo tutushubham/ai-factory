@@ -11,6 +11,7 @@ A reusable, AI-run studio for building Android apps. A Director and a small crew
 ## Use
 Open a Claude Code session in this repo, then:
 - `Start a new project: <idea>` runs the `new-project` skill.
+- `Take over this app: <folder or repo>` runs the `adopt-project` skill on an unfinished app.
 - `Process the Ready cards` routes and runs whatever is in Ready on the board.
 - `Evaluate this repo: <url>` vets an external repository before any reuse (`repo-intake` skill).
 - `Status` reports what is in progress, blocked and waiting for you.

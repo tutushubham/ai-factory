@@ -37,6 +37,8 @@ Each agent has a contract in `agents/`: role, responsibilities, boundaries, inpu
 Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build (libraries first, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation, every merge and every release.
 
 ## Standards for every app
+These apply to apps the factory starts. An app it takes over keeps its structure and adopts a standard only when the owner asks.
+
 - Libraries first: generic code an app needs now is built as a standalone library before the app uses it. The app keeps its identity and feature logic, code Google Play could reject, and code not yet shown to be reusable ("Library or app" in `CLAUDE.md`).
 - Play-removable: every feature and permission is classed Play-safe or Play-problematic; problematic code lives in modules a `play` flavor never includes.
 - Ads-ready: the `play` flavor gets ads through a provider contract, so the SDK is added to that flavor only.
