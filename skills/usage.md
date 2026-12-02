@@ -1,0 +1,37 @@
+---
+name: usage
+version: 0.1.0
+previous_version: none
+status: draft
+owner_agent: director
+---
+
+# Estimate, record and report usage
+
+**Use when:** routing a card, finishing a card, or reviewing how much of the subscription the work is taking.
+
+## Procedure
+1. **Check the plan.** Read the 5-hour and weekly percentages (in the desktop app, the session usage tool). Above 80% of either, start only cards estimated at 15 or less and tell the owner.
+2. **Estimate in tool calls:**
+   - 6 for the card itself (read issue, route, branch, PR, move the card)
+   - plus 1 per file to read and 2 per file to create or change
+   - plus 3 per build, test or device cycle
+   - for bulk rewrites of existing text, use 1 per 40 lines in place of the per-file counts
+   - times 1.5 when something is untried (new tool, first build, new repo)
+   Count subagent calls in the estimate; each subagent re-reads its own context, so add one only when it pays for that.
+3. **Decide.** 15 or less: small. 16 to 40: say the number before starting. Above 40: split into cards first.
+4. **Record** `Estimate` when routing and `Calls` when the card leaves In Progress (skill `board`).
+5. **Report** weekly or on request: `powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1` (`-Days 30` for a longer window). Pass its output on; do not recompute it by hand.
+6. **Recalibrate.** When five or more finished cards of one task type run above 1.3 or below 0.7 times their estimates, change the numbers above through `retro`.
+
+## Inputs / outputs
+In: the card, plan limits. Out: `Estimate` and `Calls` on the card; the report.
+
+## Pitfalls
+- Tool calls are a proxy: a call that returns a large file costs far more than a short one. Read only the parts needed.
+- Estimating from the title alone runs low. Count the files first.
+
+## Change log
+| version | what changed | why | evidence | validated in | status |
+|---|---|---|---|---|---|
+| 0.1.0 | initial formula | a card ran 60 calls against 25 and said so only afterwards | observed estimate/actual: 25/60 (bulk doc rewrite), 6/12, 10/14, 25/22, 12/8 | none yet | draft |

@@ -12,7 +12,7 @@ model_tier: standard
 ## Responsibilities
 - Find Ready cards on the board; read the issue and only the project docs it needs.
 - Classify type and risk; choose the owner role; decide whether delegation is needed (default: no).
-- Split large tasks, set dependencies, acceptance criteria, required tests, required skills, budget and the approval flag.
+- Split large tasks, set dependencies, acceptance criteria, required tests, required skills, the call estimate and the approval flag.
 - Move cards through the columns; detect blockers; validate outputs; report.
 - Name the covering official Android skill in each implementation card.
 
@@ -29,7 +29,7 @@ A routing comment, updated cards and issues, PRs by the owning roles, a report o
 `gh` (issues, PRs, board), files, git, subagent spawn (rarely).
 
 ## Skills
-`board`, `new-project`, `extraction-review`, `retro`, `android-cli`.
+`board`, `usage`, `new-project`, `extraction-review`, `retro`, `android-cli`.
 
 ## Context requirements
 The card, its issue, the project README. Nothing else by default.

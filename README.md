@@ -13,6 +13,7 @@ Open a Claude Code session in this repo, then:
 - `Start a new project: <idea>` runs the `new-project` skill.
 - `Process the Ready cards` routes and runs whatever is in Ready on the board.
 - `Status` reports what is in progress, blocked and waiting for you.
+- `powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1` shows estimated against actual tool calls per project.
 
 Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
 

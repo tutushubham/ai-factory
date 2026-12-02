@@ -15,7 +15,7 @@ Low and medium risk tasks that need no approval go straight to a feature branch.
 Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation. Definitions are in `agents/`. An agent owns a responsibility; a skill (`skills/`) is a reusable procedure.
 
 ## Board and issues
-- Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Budget, Calls (actual tool calls).
+- Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate and Calls (both in tool calls).
 - An issue lives in the repo that owns the work and is always on the board. Closed means Done. Sub-tasks are separate issues linked to their parent.
 - Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user.
 - Verify state on GitHub before acting on "merged" or "done" from chat.
@@ -37,7 +37,10 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 - Subscription login only. `ANTHROPIC_API_KEY` stays unset. An API key exists but may be used only after the owner approves that specific use; never read, print, store or commit it. No pay-as-you-go or extra usage without approval.
 - Cheapest suitable model; the strongest only for architecture, hard debugging and complex coding.
 - Concise structured inputs and outputs. State lives in files and on the board, not in chat. Do not repeat research; check the project's `docs/research/` first.
-- State a tool-call budget when routing; if a task will clearly exceed it, say so before starting. Record actual calls on the card.
+- Before routing, read the plan limits (the runtime's usage tool, or ask the owner). Above 80% of the 5-hour or weekly limit, start only small cards and say why.
+- Estimate every card in tool calls with the `usage` skill, record it in `Estimate` and state it before starting. Split anything above 40.
+- Record `Calls`, including subagents' calls, when the card leaves In Progress. At 1.5 times the estimate, stop, report and ask.
+- Prefer a fresh session per card or small batch: a long session re-sends its whole history on every step.
 - At most 3 attempts at the same failing step, then stop and ask with what was tried.
 - No redundant reviews. Batch related work.
 
