@@ -9,6 +9,7 @@ projects:
     purpose: Offline Android device-care app; the factory's pilot
     repos:
       - tutushubham/phone-optimizer
+      - tutushubham/android-libs
     status: planning
     started: 2026-11-27
     modules_used: []
