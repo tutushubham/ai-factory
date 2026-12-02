@@ -15,3 +15,18 @@ modules:
     maturity: experimental
     reuse_history: []
     customization: rename the package and applicationId; copy or use as a GitHub template
+  - name: android-libs
+    kind: library repo (shared by all apps)
+    purpose: Reusable Android libraries, each versioned and tested on its own
+    repository: https://github.com/tutushubham/android-libs
+    version: unreleased (nothing published yet)
+    modules:
+      - {name: model, purpose: "shared types: access state, feature id, measurement with source, action result, history entry", usage: model/README.md}
+      - {name: testing, purpose: "test-only helpers: fixed instant and test measurement", usage: testing/README.md}
+    dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2]
+    compatibility: {minSdk: 31, compileSdk: 37.2, targetSdk: 36, jdk: 21}
+    tests: unit tests per module; CI job per module
+    documentation: README (module list), one README per module, catalog sample app
+    maturity: experimental
+    reuse_history: []
+    customization: depend on io.github.tutushubham:<module>:<version> once published; until then use a Gradle composite build of a local clone

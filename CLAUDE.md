@@ -29,6 +29,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 
 ## Reuse first
 - Search `registry/modules.yml` and `registry/projects.yml` before building a capability, and the official Android skills (`registry/android-skills.md`) before implementing: if a skill covers the task, install it in the project (skill `android-cli`) and use it. Install only what is needed.
+- A card that adds or changes a library is not done until that library's entry in `registry/modules.yml` (purpose, usage doc, version, maturity) is updated in a factory PR.
 - Prefer established, widely used open-source tools and services over custom ones. Build custom only when nothing fits, and say why.
 - Prefer the simplest thing that works now. Add no framework, service or file the task does not need.
 - Vet every dependency, SDK and external repo (licence, maintenance, security, size) before using it.
