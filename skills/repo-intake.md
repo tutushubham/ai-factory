@@ -1,7 +1,7 @@
 ---
 name: repo-intake
-version: 0.1.0
-previous_version: none
+version: 0.1.1
+previous_version: 0.1.0
 status: draft
 owner_agent: product-research
 ---
@@ -17,7 +17,7 @@ owner_agent: product-research
    - overview: `gh api repos/$R --jq '{license: .license.spdx_id, archived, fork, default_branch, open_issues: .open_issues_count, size_kb: .size}'`
    - releases and commits: `gh api "repos/$R/releases?per_page=5"`, `gh api "repos/$R/commits?per_page=10"` (record the evaluated commit)
    - people: `gh api "repos/$R/contributors?per_page=5"`
-   - files that matter: `gh api "repos/$R/git/trees/HEAD?recursive=1" --jq '.tree[].path | select(test("[.](jar|aar|so|dex|apk|jks|keystore)$|AndroidManifest[.]xml$|[.]versions[.]toml$|[.]gradle([.]kts)?$|/src/(test|androidTest)/"))'`
+   - files that matter: `gh api "repos/$R/git/trees/HEAD?recursive=1" --jq '.truncated, (.tree[].path | select(test("[.](jar|aar|so|dex|apk|jks|keystore)$|AndroidManifest[.]xml$|[.]versions[.]toml$|[.]gradle([.]kts)?$|/src/(test|androidTest)/")))'`. The first line must be `false`; `true` means GitHub cut the list, so list the needed folders with `gh api repos/$R/contents/<dir>` and say so in the report
    - one file: `gh api repos/$R/contents/<path> -H "Accept: application/vnd.github.raw"`; licence file: `gh api repos/$R/license --jq .path`
    - advisories: `gh api repos/$R/security-advisories`, and per dependency `gh api "advisories?ecosystem=maven&affects=<group:artifact@version>"`
    - CI: `gh api "repos/$R/actions/runs?branch=<default_branch>&per_page=5"`
@@ -74,3 +74,4 @@ In: a repository URL and the need. Out: an evaluation comment with a verdict; a 
 | version | what changed | why | evidence | validated in | status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | the owner will provide repositories and wants them vetted before reuse | ai-factory#101; the read queries run against android/nowinandroid | none yet | draft |
+| 0.1.1 | the file listing reports whether GitHub cut it | a very large repository could be judged on a partial file list | ai-factory#101; found in review, command run against android/nowinandroid | none yet | draft |
