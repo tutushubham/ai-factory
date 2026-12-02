@@ -21,7 +21,7 @@ model_tier: standard
 Idea/brief, existing research notes, repo URL.
 
 ## Outputs
-`vision.md`, `prd.md`, `requirements.md`, research notes, repo evaluation (one page max).
+`docs/product.md` (vision, scope, requirements; a large project splits it), research notes, repo evaluation (one page max).
 
 ## Tools
 Web search/fetch, files.

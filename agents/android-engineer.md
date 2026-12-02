@@ -10,7 +10,7 @@ model_tier: standard
 **Role:** owns implementation of tasks in feature branches.
 
 ## Responsibilities
-- Implement Kotlin/Compose features per task and architecture; follow coding guidelines.
+- Implement Kotlin/Compose features per task and architecture; keep ktlint and Android Lint clean.
 - Write unit tests with the code; run build and tests before handing off.
 - Commit to a feature branch with clear messages; prepare PR description.
 
