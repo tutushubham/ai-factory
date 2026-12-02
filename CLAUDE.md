@@ -32,7 +32,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 - A card that adds or changes a library is not done until that library's entry in `registry/modules.yml` (purpose, usage doc, version, maturity) is updated in a factory PR.
 - Prefer established, widely used open-source tools and services over custom ones. Build custom only when nothing fits, and say why.
 - Prefer the simplest thing that works now. Add no framework, service or file the task does not need.
-- Vet every dependency, SDK and external repo (licence, maintenance, security, size) before using it.
+- Vet every dependency, SDK and external repo (licence, maintenance, security, size) before using it; external repos go through the `repo-intake` skill.
 
 ## Library or app
 Decide where code goes before writing it; take the first row that matches and record it in the routing comment.

@@ -1,6 +1,7 @@
 # Reusable modules and starters. Search here before building a capability.
 # Fields: name, kind, purpose, repository, version, modules, dependencies, compatibility,
 # tests, documentation, maturity, reuse_history, customization.
+# External repos enter only after the repo-intake skill and add: license, evaluation (link).
 modules:
   - name: android-template
     kind: starter
