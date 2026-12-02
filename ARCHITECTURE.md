@@ -17,7 +17,7 @@ The layers are loosely coupled. All knowledge is plain files and GitHub data, so
 - **Library repos**: reusable modules built as standalone, independently versioned and tested libraries. Apps consume them. New modules are extracted or added as projects need them, and recorded in `registry/modules.yml`.
 
 ## Board
-One GitHub Project spans every repo. Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Budget, Calls. Moving a card to Ready is the signal for the Director to route it. The board is the live status of all projects and the future dashboard's data source.
+One GitHub Project spans every repo. Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate, Calls. Moving a card to Ready is the signal for the Director to route it. The board is the live status of all projects and the future dashboard's data source.
 
 ## Roles
 | Role | Owns |

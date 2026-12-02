@@ -1,5 +1,5 @@
 name: Task
-description: A unit of work. Status, agent, priority, risk, approval and budget live on the board.
+description: A unit of work. Status, agent, priority, risk, approval and estimate live on the board.
 body:
   - type: textarea
     id: description
