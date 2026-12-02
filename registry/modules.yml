@@ -23,10 +23,10 @@ modules:
     version: unreleased (nothing published yet)
     modules:
       - {name: model, purpose: "shared types: access state, feature id, measurement with source, action result, history entry", usage: model/README.md}
-      - {name: testing, purpose: "test-only helpers: fixed instant and test measurement", usage: testing/README.md}
+      - {name: testing, purpose: "test-only helpers: fixed instant, test measurement, screen-size matrix, @PreviewAdaptive", usage: testing/README.md}
     dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2]
     compatibility: {minSdk: 31, compileSdk: 37.2, targetSdk: 36, jdk: 21}
-    tests: unit tests per module; CI job per module
+    tests: unit, Robolectric Compose and screenshot tests; CI job per module
     documentation: README (module list), one README per module, catalog sample app
     maturity: experimental
     reuse_history: []
