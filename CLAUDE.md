@@ -44,6 +44,8 @@ Decide where code goes before writing it; take the first row that matches and re
 | Is generic and needed now | Library repo, with its `registry/modules.yml` entry updated in a factory PR |
 | Might be useful later, or unsure | App repo; move it when a second use appears |
 
+An app taken over with `adopt-project` keeps new code in its own repo unless the owner asks for the factory standards.
+
 ## Cost rules (Claude Pro subscription)
 - Subscription login only. `ANTHROPIC_API_KEY` stays unset. An API key exists but may be used only after the owner approves that specific use; never read, print, store or commit it. No pay-as-you-go or extra usage without approval.
 - Cheapest suitable model; the strongest only for architecture, hard debugging and complex coding.

@@ -8,7 +8,7 @@ owner_agent: director
 
 # Start a new project
 
-**Use when:** the owner gives an idea, requirements, documents or repositories for a new app.
+**Use when:** the owner gives an idea, requirements, documents or repositories for a new app. For an app that already exists use `adopt-project`.
 
 ## Procedure
 1. Capture the brief in the owner's words in `docs/product.md` of the new repo. Ask at most three clarifying questions, only about things research cannot answer.
