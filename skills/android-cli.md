@@ -11,7 +11,7 @@ owner_agent: android-engineer
 **Use when:** a task touches Android project creation, docs lookup, previews, device inspection, SDK or build inspection, or an area covered by an official Android skill.
 
 ## Procedure
-1. Check the catalog first: `registry/android-skills.md`. If an official skill covers the task, use it instead of working from scratch, and name it in the issue's `required_skills`.
+1. Check the catalog first: `registry/android-skills.md`. If an official skill covers the task, use it instead of working from scratch, and name it in the issue's Required skills field.
 2. Always pass `--no-metrics` (telemetry is on by default). Check the tool with `android info --no-metrics` (SDK path, version).
 3. If downloads (skills list/add/update) fail with a connect timeout, check `CLAUDE.local.md` for the local network workaround and apply it to that process only.
 4. Install a skill per project, only what is needed: `android skills add <name> --agent=claude-code --project=<repo> --no-metrics` (writes `<repo>/.claude/skills/<name>/`). Commit it with a note in `tech-stack.md`. Updates arrive as PRs.
