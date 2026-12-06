@@ -23,6 +23,7 @@ modules:
     version: unreleased (nothing published yet)
     modules:
       - {name: model, purpose: "shared types: access state, feature id, measurement with source, action result, history entry", usage: model/README.md}
+      - {name: designsystem, purpose: "brand-neutral Material 3 tokens, DsTheme, neutral scheme, status roles (components follow)", usage: designsystem/README.md}
       - {name: testing, purpose: "test-only helpers: fixed instant, test measurement, screen-size matrix, @PreviewAdaptive", usage: testing/README.md}
     dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2]
     compatibility: {minSdk: 31, compileSdk: 37.2, targetSdk: 36, jdk: 21}
