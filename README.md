@@ -19,6 +19,8 @@ Open a Claude Code session in this repo, then:
 
 Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
 
+The Ready check can also be scheduled to run unattended ([ARCHITECTURE.md](ARCHITECTURE.md), Runtime).
+
 An unattended run tells you by mentioning you on the `Owner notifications` issue. To get that on your phone, turn on push notifications for direct mentions in the GitHub app.
 
 ## Requirements
