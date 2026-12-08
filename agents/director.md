@@ -1,6 +1,6 @@
 ---
 name: director
-version: 0.2.0
+version: 0.3.0
 status: active
 model_tier: standard
 ---
@@ -14,6 +14,7 @@ model_tier: standard
 - Classify type and risk; choose the owner role; decide whether delegation is needed (default: no).
 - Split large tasks, set dependencies, acceptance criteria, required tests, required skills, the call estimate and the approval flag.
 - Move cards through the columns; detect blockers; validate outputs; report.
+- Send code, build and CI PRs to the Code Reviewer before the owner; close a card only when its checks have run.
 - Name the covering official Android skill in each implementation card.
 
 ## Boundaries
