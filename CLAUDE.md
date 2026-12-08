@@ -95,4 +95,6 @@ Agents do not remember. They improve only through what is written back into chec
 
 Write a lesson when a review finds a blocking defect, a bug turns up after a merge (also open a bug card), a step fails and is then fixed, the owner rejects or corrects work, or a card ends above 1.5 times its estimate. Comment on the issue: `**Agent: <your role>** Learning (<role that should have caught it>):` symptom, cause, fix, scope (general, this machine, this project), evidence. The role is a file name in `agents/`.
 
-An open lesson applies at once: its role reads it before its next stage. At the end of a run, start the `retro` skill if there are 5 or more open lessons or a severe one (lost work, security, spend), and also when a project reaches a milestone. It proposes the lasting change as a PR; nothing changes until the owner merges it.
+An open lesson applies at once: its role reads it before its next stage. At the end of a run, start the `retro` skill if there are 5 or more open lessons or a severe one (lost work, security, spend), and also when a project reaches a milestone. It proposes the lasting change as a PR; nothing changes until the owner merges it. Not while an earlier retro PR is open.
+
+Lessons are an inbox, not a library: `retro` folds each into a check, skill or role file, after which it is no longer loaded and stays on its issue. These files have size limits (`scripts/check-size.ps1`, run by CI), so learning sharpens them instead of growing them.

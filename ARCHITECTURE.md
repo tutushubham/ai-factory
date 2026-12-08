@@ -48,7 +48,7 @@ These apply to apps the factory starts. An app it takes over keeps its structure
 - Honest claims: numbers come from the device; no "boost" copy.
 
 ## Learning
-A failure becomes a lesson on its issue, addressed to the role that should have caught it, and that role reads it before its next stage. `retro` turns proven lessons into automated checks, skills or role files, as PRs backed by evidence. Review findings, bugs, unrun checks and estimate accuracy show whether this is working. After each project the Director runs `extraction-review`: reusable parts move into libraries and the registry, so the next project starts faster.
+A failure becomes a lesson on its issue, addressed to the role that should have caught it, and that role reads it before its next stage. `retro` turns proven lessons into automated checks, skills or role files, as PRs backed by evidence. What agents load stays bounded: folded lessons are not read again, and CI limits the size of the rules, role files and skills. Review findings, bugs, unrun checks and estimate accuracy show whether this is working. After each project the Director runs `extraction-review`: reusable parts move into libraries and the registry, so the next project starts faster.
 
 ## Runtime
 Claude Code on the owner's Pro subscription. Hermes or any other runtime can replace it because nothing lives in the runtime. Anthropic's terms do not allow routing subscription credentials through third-party tools, so another runtime would use an API key with a budget cap and the owner's approval.
