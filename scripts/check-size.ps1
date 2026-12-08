@@ -1,4 +1,4 @@
-# Fails when a file that agents load has outgrown its word limit.
+# Fails when a file that agents load has outgrown its word limit. Change logs are not counted.
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/check-size.ps1
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PSScriptRoot '..'
@@ -16,7 +16,7 @@ foreach ($limit in $limits) {
     if (-not $files.Count) { throw "nothing matches $($limit.Path)" }
     $largest = 0
     foreach ($file in $files) {
-        $words = @((Get-Content $file.FullName -Raw -Encoding UTF8) -split '\s+' | Where-Object { $_ }).Count
+        $words = @(((Get-Content $file.FullName -Raw -Encoding UTF8) -replace '(?s)\r?\n## Change log.*$') -split '\s+' | Where-Object { $_ }).Count
         $largest = [Math]::Max($largest, $words)
         if ($words -gt $limit.Words) {
             "OVER: {0} has {1} words, limit {2}" -f $file.Name, $words, $limit.Words

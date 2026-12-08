@@ -18,7 +18,7 @@ owner_agent: director
 5. Integrate, do not append: fold the fix into the line that already covers that area, state two cases as one rule, and delete what it replaces. Rules carry no issue numbers or stories; the evidence goes in the PR. For a skill, bump `version`, set `previous_version` and add a change-log row.
 6. `powershell -ExecutionPolicy Bypass -File scripts/check-size.ps1` must pass. Over a limit, shorten the file or move detail into a skill. Only the owner raises a limit.
 7. Open one PR on a feature branch with a table of every lesson and its destination, and the report figures (`lessons.ps1`, `usage-report.ps1`) beside those in the previous retro PR.
-8. On each lesson's issue, comment `**Agent: Director** Retro: <PR link>`. The lesson closes when that PR merges and reopens if it is closed unmerged. With nothing to change there is no PR: write `Retro: no change,` and the reason.
+8. For each lesson, comment on its issue `**Agent: Director** Retro: <outcome> covers issuecomment-<id>`, with the ids `lessons.ps1` printed. The outcome is the PR that delivers the cover (closes the lesson when merged, reopens it if dropped); `waiting on <card URL>` for a check or docs change still to be built (closes when that card is completed); `local` for `CLAUDE.local.md`; or `no change,` and the reason. With nothing to change in this repo there is no retro PR.
 
 ## Inputs / outputs
 In: the open lessons and board reports. Out: one PR, cards for automated checks, and a short report.
