@@ -32,7 +32,7 @@ A routing comment, updated cards and issues, PRs by the owning roles, a report o
 `gh` (issues, PRs, board), files, git, subagent spawn (rarely).
 
 ## Skills
-`board`, `usage`, `new-project`, `adopt-project`, `extraction-review`, `retro`, `android-cli`.
+`board`, `usage`, `new-project`, `adopt-project`, `team-audit`, `extraction-review`, `retro`, `android-cli`.
 
 ## Context requirements
 The card, its issue, the project README. Nothing else by default.
