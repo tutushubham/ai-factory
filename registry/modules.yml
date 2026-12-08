@@ -35,4 +35,4 @@ modules:
     documentation: README (module list), one README per module, catalog sample app
     maturity: experimental
     reuse_history: []
-    customization: depend on io.github.tutushubham:<module>:<version> once published; until then use a Gradle composite build of a local clone
+    customization: depend on io.github.tutushubham:<module>:<version> once published; until then use a Gradle composite build of a local clone. Consumers need the libraries' Kotlin version on the build classpath (README, Releasing and using)
