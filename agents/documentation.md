@@ -1,6 +1,6 @@
 ---
 name: documentation
-version: 0.2.0
+version: 0.3.0
 status: active
 model_tier: cheap
 ---
@@ -40,7 +40,7 @@ Edit docs and registry files on feature branches.
 Docs match reality, are concise, and contain no duplicated or historical text.
 
 ## Feedback loop
-Receive card, load context, plan, execute, evaluate, record a `Learning:` comment on recurring gaps, propose changes through `retro`.
+Standard (see `_TEMPLATE.md`).
 
 ## Escalation
 Conflicts between docs and code; decisions that nobody has made yet.

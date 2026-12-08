@@ -13,9 +13,12 @@ Open a Claude Code session in this repo, then:
 - `Start a new project: <idea>` runs the `new-project` skill.
 - `Take over this app: <folder or repo>` runs the `adopt-project` skill on an unfinished app.
 - `Process the Ready cards` routes and runs whatever is in Ready on the board.
+- `Audit <project>` has every role examine it and returns one action list (`team-audit` skill).
 - `Evaluate this repo: <url>` vets an external repository before any reuse (`repo-intake` skill).
 - `Status` reports what is in progress, blocked and waiting for you.
-- `powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1` shows estimated against actual tool calls per project.
+- `What did we learn?` runs the `retro` skill. It also starts by itself when enough lessons are open.
+- `powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1` shows estimated against actual tool calls, bugs and unrun checks per project.
+- `powershell -ExecutionPolicy Bypass -File scripts/lessons.ps1` shows open lessons and review findings.
 
 Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
 

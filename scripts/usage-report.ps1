@@ -1,4 +1,4 @@
-# Usage report from the board: estimate vs actual tool calls per project.
+# Board report: estimate vs actual tool calls, bugs and unrun checks per project.
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1 [-Days 7]
 param([int]$Days = 7)
 
@@ -10,11 +10,12 @@ $number = [int][regex]::Match($registry, '(?m)^\s+number:\s*(\d+)').Groups[1].Va
 $query = @'
 query($owner:String!,$number:Int!,$cursor:String){ user(login:$owner){ projectV2(number:$number){
   items(first:100,after:$cursor){ pageInfo{ hasNextPage endCursor } nodes{
-    content{ ... on Issue{ number closedAt repository{ name } } }
+    content{ ... on Issue{ number createdAt closedAt repository{ name } } }
     status: fieldValueByName(name:"Status"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
     project: fieldValueByName(name:"Project"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
     estimate: fieldValueByName(name:"Estimate"){ ... on ProjectV2ItemFieldNumberValue{ number } }
     calls: fieldValueByName(name:"Calls"){ ... on ProjectV2ItemFieldNumberValue{ number } }
+    type: fieldValueByName(name:"Task type"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
   } } } } }
 '@
 
@@ -34,6 +35,8 @@ try {
                 Status   = $n.status.name
                 Estimate = $n.estimate.number
                 Calls    = $n.calls.number
+                Type     = $n.type.name
+                Created  = if ($n.content.createdAt) { [datetime]$n.content.createdAt } else { $null }
                 Closed   = if ($n.content.closedAt) { [datetime]$n.content.closedAt } else { $null }
             }
         }
@@ -61,6 +64,9 @@ foreach ($group in ($cards | Group-Object Project | Sort-Object Name)) {
     if ($unrecorded.Count) { "  no Calls recorded: " + ($unrecorded.Card -join ', ') }
     $unestimated = @($open | Where-Object { -not $_.Estimate })
     "  open: {0} cards, estimated remaining {1}, without estimate {2}" -f $open.Count, (Sum $open 'Estimate'), $unestimated.Count
+    $bugs = @($group.Group | Where-Object { $_.Type -eq 'bug' -and $_.Created -ge $since })
+    $testing = @($group.Group | Where-Object { $_.Status -eq 'Testing' })
+    "  bugs opened: {0}, waiting for checks: {1}" -f $bugs.Count, $testing.Count
 }
 
 ""

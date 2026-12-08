@@ -31,10 +31,12 @@ One GitHub Project spans every repo. Columns: Backlog, Ready, Planning, In Progr
 | Code Reviewer | One focused review per change |
 | Documentation | README, docs and registry accuracy |
 
+A card passes the stages it needs (frame, design, plan, build, review, verify, design check), each worked as its role (table in `CLAUDE.md`).
+
 Each agent has a contract in `agents/`: role, responsibilities, boundaries, inputs, outputs, tools, skills, context, permissions, evaluation, feedback loop, escalation.
 
 ## Flow of one project
-Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build (libraries first, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation, every merge and every release.
+Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build in usable slices (the libraries a slice needs, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation, every merge and every release.
 
 ## Standards for every app
 These apply to apps the factory starts. An app it takes over keeps its structure and adopts a standard only when the owner asks.
@@ -46,7 +48,7 @@ These apply to apps the factory starts. An app it takes over keeps its structure
 - Honest claims: numbers come from the device; no "boost" copy.
 
 ## Learning
-Observations (issue comments) feed `retro`, which proposes versioned skill changes as PRs backed by evidence. After each project the Director runs `extraction-review`: reusable parts move into libraries and the registry, so the next project starts faster.
+A failure becomes a lesson on its issue, addressed to the role that should have caught it, and that role reads it before its next stage. `retro` turns proven lessons into automated checks, skills or role files, as PRs backed by evidence. What agents load stays bounded: folded lessons are not read again, and CI limits the size of the rules, role files and skills. Review findings, bugs, unrun checks and estimate accuracy show whether this is working. After each project the Director runs `extraction-review`: reusable parts move into libraries and the registry, so the next project starts faster.
 
 ## Runtime
 Claude Code on the owner's Pro subscription. Hermes or any other runtime can replace it because nothing lives in the runtime. Anthropic's terms do not allow routing subscription credentials through third-party tools, so another runtime would use an API key with a budget cap and the owner's approval.

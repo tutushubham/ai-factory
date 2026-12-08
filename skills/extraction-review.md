@@ -16,7 +16,7 @@ owner_agent: android-architect
 3. Propose extractions as cards: what moves, to which library, the API change, the tests needed. Keep modules small; do not extract speculative code.
 4. After the owner approves, extract with tests, publish a new version, and switch the project to the artifact.
 5. Update `registry/modules.yml`: version, maturity and `reuse_history` (which projects use the module).
-6. Run the `retro` skill for the project's `Learning:` comments.
+6. Run the `retro` skill.
 
 ## Inputs / outputs
 In: a project repo and `registry/`. Out: extraction cards, updated registry, and retro changes as PRs.

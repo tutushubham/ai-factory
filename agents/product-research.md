@@ -1,6 +1,6 @@
 ---
 name: product-research
-version: 0.1.0
+version: 0.2.0
 status: active
 model_tier: standard
 ---
@@ -11,6 +11,7 @@ model_tier: standard
 
 ## Responsibilities
 - Turn ideas/docs into vision, requirements, PRD, user stories with acceptance criteria.
+- For each feature, name the smallest useful version and how its success is measured; question scope and order that delay a usable app.
 - Research competitors/approaches; cache findings in the project's `docs/research/` and reuse them.
 - Evaluate external repos before reuse (skill `repo-intake`) and give a short recommendation.
 

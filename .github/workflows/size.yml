@@ -1,0 +1,17 @@
+name: Size limits
+
+on:
+  pull_request:
+    paths: [CLAUDE.md, 'agents/**', 'skills/**', scripts/check-size.ps1, .github/workflows/size.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: ./scripts/check-size.ps1
+        shell: pwsh
