@@ -11,7 +11,7 @@ modules:
     modules: [app]
     dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2]
     compatibility: {minSdk: 26, compileSdk: 37.2, targetSdk: 36, jdk: 21}
-    tests: 2 unit, 1 instrumented (run on a real phone)
+    tests: "tag v0.1.0: 2 unit. main, untagged: 2 unit, 1 instrumented (run on a real phone); its CI also validates the Gradle wrapper"
     documentation: README, docs/tech-stack.md
     maturity: experimental
     reuse_history: []
