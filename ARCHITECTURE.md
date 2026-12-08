@@ -51,6 +51,8 @@ Observations (issue comments) feed `retro`, which proposes versioned skill chang
 ## Runtime
 Claude Code on the owner's Pro subscription. Hermes or any other runtime can replace it because nothing lives in the runtime. Anthropic's terms do not allow routing subscription credentials through third-party tools, so another runtime would use an API key with a budget cap and the owner's approval.
 
+The Director can also run unattended: a scheduled task in the Claude desktop app starts it in this repo, in a git worktree, at times the owner chooses, as long as the app is open and the computer awake. It polls the board, runs the cards in Ready and stops at once when there are none. It never merges, publishes or spends, so work stops at Review or Approval Required. It has no Remote Control and notifies the owner through the `notify-owner` workflow (rule in `CLAUDE.md`).
+
 ## Dashboard
 The board plus `registry/projects.yml` and `registry/modules.yml` already give every project's progress and the shared assets. A graphical dashboard later is a viewer on these sources, useful once several projects run.
 
