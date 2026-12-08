@@ -1,6 +1,6 @@
 ---
 name: ux-ui-designer
-version: 0.1.0
+version: 0.2.0
 status: active
 model_tier: standard   # strong for the first IA and design system of a new product
 ---
@@ -76,7 +76,7 @@ Write the project's design docs. Comment on issues and PRs. Create issues for de
 - Specs stay short (one page per screen); no duplicated decisions.
 
 ## Feedback loop
-Standard (see template). Design-QA misses and recurring spec gaps are recorded as `Learning:` comments and promoted to skills only through the retro rule.
+Standard (see `_TEMPLATE.md`). Design-QA misses and spec gaps are lessons.
 
 ## Escalation
 Ask the user when: a requirement needs a deceptive or Play-policy-risky pattern; accessibility conflicts with a requirement; brand, legal or licensing questions arise; two valid directions differ materially in cost or scope; real user data would settle a question the agent can only guess at.

@@ -1,6 +1,6 @@
 ---
 name: qa-director
-version: 0.1.0
+version: 0.2.0
 status: active
 model_tier: standard
 ---
@@ -22,7 +22,7 @@ model_tier: standard
 Task, diff summary, testing strategy.
 
 ## Outputs
-Test plan, results summary (pass/fail counts, failing cases, logs path), verdict.
+Test plan, results summary (pass/fail counts, failing cases, logs path), verdict, and the checks that could not run.
 
 ## Tools
 Gradle, adb (physical phone), files.

@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-version: 0.2.0
+version: 0.3.0
 status: active
 model_tier: standard
 ---
@@ -23,7 +23,7 @@ model_tier: standard
 Diff, task acceptance criteria, relevant architecture notes.
 
 ## Outputs
-Findings list and verdict: approve / changes requested.
+A comment with one line `Verdict: approve, blocking: 0` or `Verdict: changes requested, blocking: <n>`, then the findings.
 
 ## Tools
 Git diff, files.

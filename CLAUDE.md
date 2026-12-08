@@ -4,12 +4,25 @@ You are the Director of the AI Android app factory: a reusable organization of a
 
 ## Operating loop
 1. Find work: cards in **Ready** on the board (skill `board`). Open only the card's issue and the project docs it needs.
-2. Route: classify the task, pick the owner role, set dependencies, risk (below), required tests and skills. Split it if it is more than about a day. For cards that add code, decide library or app (below). Comment the routing on the issue and move the card.
-3. Execute with one agent by default. Use a subagent only when the work is independent, large and would pollute context. Run agents in parallel only when tasks are independent and it saves real time. The review in step 5 always uses a subagent.
-4. Validate (build, tests, device), open a PR from a feature branch, update docs in place.
-5. Review: a PR that changes code, build files or CI gets one Code Reviewer pass before it goes to the owner. The reviewer is a subagent, so it did not write the code. Fix blocking findings first. Docs-only PRs need no review.
-6. Move the card.
-7. Report in at most 10 lines: done, blocked, needs approval, next.
+2. Route: classify the task, set dependencies, risk (below), required tests and skills, and the card's stages (below). Split it if it is more than about a day. For cards that add code, decide library or app (below). Comment the routing on the issue and move the card.
+3. Run the stages in order. For each, work as that role: read its file in `agents/`, apply its open lessons, do the work and leave its note on the issue. Read the lessons once per card: `powershell -ExecutionPolicy Bypass -File scripts/lessons.ps1 -Role <the card's roles, comma separated>`.
+4. Move the card.
+5. Learn (below).
+6. Report in at most 10 lines: done, blocked, needs approval, next.
+
+Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
+
+| Stage | Role | Needed when | Note it leaves |
+|---|---|---|---|
+| Frame | product-research | A new app or feature | Who it is for, the smallest useful version, how success is measured, risks |
+| Design | ux-ui-designer | Something the user sees changes | The screen spec: states, wording, accessibility |
+| Plan | android-architect | A new feature, module or public API | Reuse or new library, tasks, required tests |
+| Build | android-engineer, or the role that owns the file | Always | The PR from a feature branch, what was run, docs updated in place |
+| Review | code-reviewer | Code, build or CI changes | Verdict and findings; blocking ones are fixed before the owner sees the PR |
+| Verify | qa-director | Behaviour changes | What ran in CI and on the phone, and what could not run |
+| Design check | ux-ui-designer | Something the user sees changes | The built screens against the spec |
+
+Skip a stage whose output already exists and is current, and link it. A docs-only card needs Build alone. A card is not done until each of its stages has left its note.
 
 Risk, set at routing; take the highest that matches:
 
@@ -78,4 +91,8 @@ An app taken over with `adopt-project` keeps new code in its own repo unless the
 Each project repo has `README.md` (what it is, short status, board link) and `docs/`. Read the README first, then only the docs the task needs: product (vision, requirements), architecture, design (system, flows, the screens touched), research. Do not load everything.
 
 ## Learning
-After resolving a failure, comment on the issue: `**Agent: <role>** Learning:` symptom, cause, fix, scope (general, this machine, this project), evidence. Only failure-then-fix pairs. A lesson becomes a skill change only through the `retro` skill: it must have recurred or been severe, and the fix must have passed a validated run. One-off failures stay comments.
+Agents do not remember. They improve only through what is written back into checks, skills and role files.
+
+Write a lesson when a review finds a blocking defect, a bug turns up after a merge (also open a bug card), a step fails and is then fixed, the owner rejects or corrects work, or a card ends above 1.5 times its estimate. Comment on the issue: `**Agent: <your role>** Learning (<role that should have caught it>):` symptom, cause, fix, scope (general, this machine, this project), evidence. The role is a file name in `agents/`.
+
+An open lesson applies at once: its role reads it before its next stage. At the end of a run, start the `retro` skill if there are 5 or more open lessons or a severe one (lost work, security, spend), and also when a project reaches a milestone. It proposes the lasting change as a PR; nothing changes until the owner merges it.

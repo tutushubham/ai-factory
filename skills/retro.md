@@ -1,31 +1,33 @@
 ---
 name: retro
-version: 0.1.0
-previous_version: none
+version: 0.2.0
+previous_version: 0.1.0
 status: draft
 owner_agent: director
 ---
 
-# Retro: turn observations into skill changes
+# Retro: turn lessons into lasting changes
 
-**Use when:** after a multi-issue run or phase ends, or when the user asks "what did we learn". Never automatic; every change is a PR the user merges.
+**Use when:** the trigger under "Learning" in `CLAUDE.md` is met, or the owner asks "what did we learn". Every change is a PR the owner merges.
 
 ## Procedure
-1. Gather in one call: `gh search issues "Learning:" --owner <owner> --match comments --json number,repository,title`, then read only the `Learning:` comments (`gh issue view <n> --json comments`). Do not reread whole histories.
-2. Group entries by cause. Merge duplicates; note how many times each recurred and on which issues.
-3. Sort each group by scope: `general` (skill or CLAUDE.md), `this-machine` (`CLAUDE.local.md`), `this-project` (that project's docs). Drop tooling noise that cost one call and will not recur.
-4. Promote only if the cause recurred at least twice, or was severe (lost work, security, spend), and the fix was validated in a passing run. Otherwise leave it as an observation.
-5. For each promotion: edit the skill, bump `version` and set `previous_version`, add a change-log row (what, why, evidence issue/PR, project validated in, status). Keep skills short; delete lines made obsolete.
-6. Open one PR on a feature branch with a summary of promoted and rejected observations. Comment on the source issues with the PR link.
+1. Gather: `powershell -ExecutionPolicy Bypass -File scripts/lessons.ps1 -All` lists every lesson and the review totals. Open an issue only when its lesson is unclear.
+2. Group open lessons by cause and count how often each has occurred, including already processed ones.
+3. Sort each group by scope: `general` (this repo or a library), `this-machine` (`CLAUDE.local.md`), `this-project` (that project's docs). Drop tooling noise that cost one call and will not recur.
+4. Promote if the cause occurred twice, was severe (lost work, security, spend) or came from the owner's correction, and the fix has passed a real run. Otherwise keep it as an observation.
+5. Put each promoted lesson in the strongest place that fits: an automated check (test, CI guard, lint rule; open a card in the repo that needs it), then a skill, then the role's file in `agents/`, then `CLAUDE.md`. For a skill, bump `version`, set `previous_version` and add a change-log row. Delete lines the change makes obsolete.
+6. Open one PR on a feature branch listing what was promoted, what was kept and the report figures (`lessons.ps1`, `usage-report.ps1`) beside those in the previous retro PR.
+7. On every issue whose lesson you handled, promoted or not, comment `**Agent: Director** Retro: <PR link>`. That closes the lesson.
 
 ## Inputs / outputs
-In: issues with `Learning:` comments. Out: one PR (skill edits, at most a few `CLAUDE.md` lines) and a short report.
+In: the lessons and board reports. Out: one PR, cards for automated checks, and a short report.
 
 ## Pitfalls
-- One-off failures are not lessons. Do not promote on a single occurrence unless severe.
+- One-off failures are not rules. Do not promote on a single occurrence unless severe or the owner asked.
 - No new reasoning steps or process for its own sake; only failure-then-fix pairs.
 
 ## Change log (evidence-based; no entry without evidence)
 | version | what changed | why | evidence | projects validated in | validation status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial draft | turn observations into controlled skill changes | template build observations | none yet | draft (first use: next retro) |
+| 0.2.0 | has a trigger; lessons name a role, can become checks or role-file lines, and are closed with a comment | eleven lessons had been recorded and no retro had run | ai-factory#102 | none yet | draft |
