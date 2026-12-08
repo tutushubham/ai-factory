@@ -19,5 +19,7 @@ Open a Claude Code session in this repo, then:
 
 Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
 
+An unattended run tells you by mentioning you on the `Owner notifications` issue. To get that on your phone, turn on push notifications for direct mentions in the GitHub app.
+
 ## Requirements
 Claude Code signed in with a subscription, `gh` logged in with `repo`, `workflow` and `project` access, JDK 21, Android SDK with platform-tools, a connected Android phone for device tests. Machine-specific notes go in `CLAUDE.local.md` (git-ignored).

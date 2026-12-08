@@ -19,6 +19,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 - An issue lives in the repo that owns the work and is always on the board. Closed means Done. Sub-tasks are separate issues linked to their parent.
 - Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user.
 - Verify state on GitHub before acting on "merged" or "done" from chat.
+- An unattended run cannot reach the owner's phone. It notifies with `gh workflow run notify-owner.yml -R tutushubham/ai-factory -f message="..."`: once per run, with links, and only when work is completed, blocked or needs approval, a PR is opened, tests fail or a milestone is reached. The `Owner notifications` issue it writes to is a mailbox, not a task, and stays off the board.
 
 ## Repo hygiene
 - Edit in place. Fold every change into the document it belongs to. No addenda, changelogs, superseded files, TODO lists or workaround notes. Git history is the log.
