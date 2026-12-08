@@ -1,0 +1,41 @@
+name: Notify owner
+
+# Unattended runs cannot push to the owner's phone. This mentions the owner on a
+# mailbox issue, so GitHub sends the notification.
+# gh workflow run notify-owner.yml -R <this repo> -f message="..."
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: What the owner must act on, with links
+        required: true
+        type: string
+  push:
+    branches: [feat/106-notify-owner]
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mention the owner on the mailbox issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          MESSAGE: ${{ inputs.message || 'Test notification for ai-factory#106. Tell the Director whether it reached your phone.' }}
+        run: |
+          label=owner-notifications
+          issue=$(gh issue list --label "$label" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$issue" ]; then
+            gh label create "$label" --description "Mailbox for unattended runs, not a task" --force
+            url=$(gh issue create --label "$label" --title "Owner notifications" \
+              --body "Mailbox for unattended runs. Not a task: keep it open and off the board.")
+            issue=${url##*/}
+          fi
+          # Only the owner may be mentioned, whatever the message contains.
+          printf '**Agent: Director**\n@%s %s\n' "$OWNER" "${MESSAGE//@/(at)}" |
+            gh issue comment "$issue" --body-file -
