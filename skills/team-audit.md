@@ -24,17 +24,17 @@ owner_agent: director
 | qa-director | What has been shown to work, on the phone and in CI, and what never ran? |
 | documentation | Do README, docs, board and registry match the code? |
 
-3. Each report is one comment on its card: at most 10 findings, each with `must`, `should` or `could`, the evidence (file and line, issue or command output) and the action; then what was not examined, and anything that would make the factory stronger.
+3. Each report is posted on its card: every relevant finding, however many, in one or two lines each with `must`, `should` or `could`, the evidence (file and line, issue or command output) and the action; then what was not examined, and anything that would make the factory stronger. No quota either way: do not cut real findings to look brief, or pad to look thorough. A long report continues in further comments.
 4. The card holds the state: if the plan passes 80% of a limit, stop and resume later with the roles that have not reported.
-5. As Director, read all reports and decide. Check each `must` against its evidence, merge findings with one cause, settle conflicts between roles and say how, and drop what is not needed.
-6. Post one list on the Director card: what is complete, and the actions in order with owner role, estimate and dependencies. Ask the owner to approve it, then make `must` actions P1 cards and `should` actions P2 cards; `could` stays in the report. Fix nothing during the audit.
+5. As Director, judge every finding on its own merit, not on how many its role raised or how it marked them. Check the evidence, merge findings with one cause, settle conflicts between roles and say how.
+6. Post on the Director card: what is complete; the actions in order with owner role, estimate and dependencies; and a table giving every finding one outcome: action now (`must`), later (`should`), or not doing, with the reason. None is left out. Ask the owner to approve it, then make `must` actions P1 cards and `should` actions P2 cards. Fix nothing during the audit.
 7. Record a lesson for each defect that a role or check should have caught earlier, and for each factory gap the reports raise; then run `retro`.
 
 ## Inputs / outputs
 In: a project, its repos, board cards and docs. Out: one report per role, one approved action list, its cards, lessons.
 
 ## Pitfalls
-- A report without evidence is an opinion; verify it or drop it.
+- A finding without evidence is an opinion: verify it before deciding, rather than ignoring it.
 - Seven subagents are a large spend. Audit only what exists, and give each role only what it needs.
 
 ## Change log
