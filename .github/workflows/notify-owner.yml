@@ -10,8 +10,6 @@ on:
         description: What the owner must act on, with links
         required: true
         type: string
-  push:
-    branches: [feat/106-notify-owner]
 
 permissions:
   issues: write
@@ -26,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
-          MESSAGE: ${{ inputs.message || 'Test notification for ai-factory#106. Tell the Director whether it reached your phone.' }}
+          MESSAGE: ${{ inputs.message }}
         run: |
           label=owner-notifications
           issue=$(gh issue list --label "$label" --state open --limit 1 --json number --jq '.[0].number // empty')
