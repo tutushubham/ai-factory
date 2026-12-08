@@ -24,6 +24,9 @@ modules:
     modules:
       - {name: model, purpose: "shared types: access state, feature id, measurement with source, action result, history entry", usage: model/README.md}
       - {name: designsystem, purpose: "brand-neutral Material 3 tokens, DsTheme, neutral scheme, status roles; SourceLabel, StateCard, ResultCard, LockedBadge, EmptyState, SelectableList, ConfirmSheet, AdSlotFrame; AdaptiveInfo, FoldProvider, HingeSafe, TwoPane, TabletopLayout, AdaptiveScaffold", usage: designsystem/README.md}
+      - {name: prefs, purpose: "shared settings on DataStore: theme mode, haptics, sound, onboarding, ads consent shown", usage: prefs/README.md}
+      - {name: device, purpose: "read-only battery, memory and display readers and system settings screens; no permissions", usage: device/README.md}
+      - {name: haptics, purpose: "platform haptics and completion sound that respect app, system and TalkBack settings", usage: haptics/README.md}
       - {name: testing, purpose: "test-only helpers: fixed instant, test measurement, screen-size matrix, @PreviewAdaptive, size x posture matrix and simulated folds", usage: testing/README.md}
     dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2]
     compatibility: {minSdk: 31, compileSdk: 37.2, targetSdk: 36, jdk: 21}
