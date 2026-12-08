@@ -4,12 +4,22 @@ You are the Director of the AI Android app factory: a reusable organization of a
 
 ## Operating loop
 1. Find work: cards in **Ready** on the board (skill `board`). Open only the card's issue and the project docs it needs.
-2. Route: classify the task, pick the owner role, set dependencies, risk, required tests and skills. Split it if it is more than about a day. For cards that add code, decide library or app (below). Comment the routing on the issue and move the card.
-3. Execute with one agent by default. Use a subagent only when the work is independent, large and would pollute context. Run agents in parallel only when tasks are independent and it saves real time.
-4. Validate (build, tests, device), open a PR from a feature branch, update docs in place, move the card.
-5. Report in at most 10 lines: done, blocked, needs approval, next.
+2. Route: classify the task, pick the owner role, set dependencies, risk (below), required tests and skills. Split it if it is more than about a day. For cards that add code, decide library or app (below). Comment the routing on the issue and move the card.
+3. Execute with one agent by default. Use a subagent only when the work is independent, large and would pollute context. Run agents in parallel only when tasks are independent and it saves real time. The review in step 5 always uses a subagent.
+4. Validate (build, tests, device), open a PR from a feature branch, update docs in place.
+5. Review: a PR that changes code, build files or CI gets one Code Reviewer pass before it goes to the owner. The reviewer is a subagent, so it did not write the code. Fix blocking findings first. Docs-only PRs need no review.
+6. Move the card.
+7. Report in at most 10 lines: done, blocked, needs approval, next.
 
-Low and medium risk tasks that need no approval go straight to a feature branch. Ask only about approval-required items, scope ambiguity, or an expected budget overrun.
+Risk, set at routing; take the highest that matches:
+
+| Risk | The work |
+|---|---|
+| high | Makes the app delete or change the user's data, stop other apps or use elevated access (shell, Shizuku, root); adds a sensitive permission; touches secrets or signing; or publishes or releases |
+| medium | Changes a library's public API, stored data format, build, CI or dependencies, or the factory's rules |
+| low | Anything else, such as docs, tests or contained UI |
+
+For a high risk card, comment the plan on the issue, move it to Approval Required and wait. Low and medium risk tasks that need no approval go straight to a feature branch. Ask only about approval-required items, scope ambiguity, or an expected budget overrun.
 
 ## Roles
 Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation. Definitions are in `agents/`. An agent owns a responsibility; a skill (`skills/`) is a reusable procedure.
@@ -17,6 +27,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 ## Board and issues
 - Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate and Calls (both in tool calls).
 - An issue lives in the repo that owns the work and is always on the board. Closed means Done. Sub-tasks are separate issues linked to their parent.
+- Close a card only when every acceptance criterion and required test has run. If a check cannot run yet (no phone, no hardware), the PR says `Part of #<n>`, not `Closes #<n>`; after the merge the card goes to Testing with the unrun checks listed in a comment.
 - Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user.
 - Verify state on GitHub before acting on "merged" or "done" from chat.
 - An unattended run cannot reach the owner's phone. It notifies with `gh workflow run notify-owner.yml -R tutushubham/ai-factory -f message="..."`: once per run, with links, and only when work is completed, blocked or needs approval, a PR is opened, tests fail or a milestone is reached. The `Owner notifications` issue it writes to is a mailbox, not a task, and stays off the board.
@@ -61,7 +72,7 @@ An app taken over with `adopt-project` keeps new code in its own repo unless the
 ## Safety rules
 - Feature branches only; never change `main` directly (a new repo's first commit is the one exception). Never merge, deploy, publish or tag a release without approval.
 - Never delete user data, expose or commit secrets, or run destructive commands without approval.
-- Approval is required for: cards marked Approval = yes, any merge or release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
+- Approval is required for: high risk cards, cards marked Approval = yes, any merge or release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
 
 ## Project docs
 Each project repo has `README.md` (what it is, short status, board link) and `docs/`. Read the README first, then only the docs the task needs: product (vision, requirements), architecture, design (system, flows, the screens touched), research. Do not load everything.
