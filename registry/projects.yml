@@ -9,3 +9,4 @@ projects:
     purpose: Offline Android device-care app; the factory's pilot
     repos:
       - tutushubham/phone-optimizer
+      - tutushubham/android-libs  # shared library repo; most of this project's library cards and code live there
