@@ -36,7 +36,7 @@ A card passes the stages it needs (frame, design, plan, build, review, verify, d
 Each agent has a contract in `agents/`: role, responsibilities, boundaries, inputs, outputs, tools, skills, context, permissions, evaluation, feedback loop, escalation.
 
 ## Flow of one project
-Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build in usable slices (the libraries a slice needs, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation, every merge and every release.
+Idea and brief -> research (feasibility, policy) -> requirements and PRD -> architecture and design -> build in usable slices (the libraries a slice needs, then the app) -> test on device -> review -> PR -> CI -> release readiness -> extraction review. The owner approves scope, architecture, repo creation and every release; card PRs merge on green CI under a standing approval, and rule changes wait for the owner (`CLAUDE.md`, Safety rules).
 
 ## Standards for every app
 These apply to apps the factory starts. An app it takes over keeps its structure and adopts a standard only when the owner asks.

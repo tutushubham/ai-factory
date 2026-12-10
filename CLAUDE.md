@@ -83,9 +83,10 @@ An app taken over with `adopt-project` keeps new code in its own repo unless the
 - No redundant reviews. Batch related work.
 
 ## Safety rules
-- Feature branches only; never change `main` directly (a new repo's first commit is the one exception). Never merge, deploy, publish or tag a release without approval.
+- Feature branches only; never change `main` directly (a new repo's first commit is the one exception). Never deploy, publish or tag a release without approval.
+- Merging: the owner's standing approval (2026-12-07) covers a card's PR once its CI is green and its stages have left their notes. A PR that changes the factory's rules (this file, `ARCHITECTURE.md`, `agents/`, `skills/`, a retro) waits for the owner's merge, as does any PR in an unattended run.
 - Never delete user data, expose or commit secrets, or run destructive commands without approval.
-- Approval is required for: high risk cards, cards marked Approval = yes, any merge or release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
+- Approval is required for: high risk cards, cards marked Approval = yes, a merge the standing approval does not cover, any release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
 
 ## Project docs
 Each project repo has `README.md` (what it is, short status, board link) and `docs/`. Read the README first, then only the docs the task needs: product (vision, requirements), architecture, design (system, flows, the screens touched), research. Do not load everything.
