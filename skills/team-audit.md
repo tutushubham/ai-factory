@@ -1,7 +1,7 @@
 ---
 name: team-audit
-version: 0.1.0
-previous_version: none
+version: 0.1.1
+previous_version: 0.1.0
 status: draft
 owner_agent: director
 ---
@@ -11,7 +11,7 @@ owner_agent: director
 **Use when:** the owner asks for an audit, a project is about to reach a milestone, or built work has skipped stages. Finish what exists before adding to it.
 
 ## Procedure
-1. Read the plan limits (skill `usage`). Make one audit card per role in the project repo, and one Director card that depends on them, all P1, in Backlog: the audit run takes them, not the scheduled check. No lower priority card of the project starts until the P1 work is done.
+1. Read the plan limits (skill `usage`). Estimate the Android Engineer's clean-clone build audit at 40 calls and the Director's consolidation at 40. Make one audit card per role in the project repo, and one Director card that depends on them, all P1, in Backlog: the audit run takes them, not the scheduled check. No lower priority card of the project starts until the P1 work is done.
 2. Run each role as its own read-only subagent, two or three at a time. Give it its file in `agents/`, its open lessons, its card and the repos; not the other reports, so each view is its own.
 
 | Role | Asks |
@@ -41,3 +41,4 @@ In: a project, its repos, board cards and docs. Out: one report per role, one ap
 | version | what changed | why | evidence | validated in | status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | pilot work was merged without review, design check or QA | ai-factory#104, #137 | none yet | draft |
+| 0.1.1 | estimates for the build audit and the consolidation | both ran about twice the usage formula's figure | phone-optimizer#60 (41 against 20), #62 (45 against 20) | phone-optimizer | draft |

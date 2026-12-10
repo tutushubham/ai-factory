@@ -1,6 +1,6 @@
 ---
 name: android-engineer
-version: 0.1.0
+version: 0.2.0
 status: active
 model_tier: standard
 ---
@@ -11,7 +11,7 @@ model_tier: standard
 
 ## Responsibilities
 - Implement Kotlin/Compose features per task and architecture; keep ktlint and Android Lint clean.
-- Write unit tests with the code; run build and tests before handing off.
+- Write tests with the code that would fail if the behaviour broke (the Code Reviewer's test check); run build and tests before handing off.
 - Commit to a feature branch with clear messages; prepare PR description.
 
 ## Boundaries

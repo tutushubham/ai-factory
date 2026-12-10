@@ -1,6 +1,6 @@
 ---
 name: director
-version: 0.4.0
+version: 0.5.0
 status: active
 model_tier: standard
 ---
@@ -15,7 +15,7 @@ model_tier: standard
 - Split large tasks, set dependencies, acceptance criteria, required tests, required skills, the call estimate and the approval flag.
 - Move cards through the columns; detect blockers; validate outputs; report.
 - Give each card its stages and see that every one leaves its note; close a card only when its checks have run.
-- Order work so the app is usable early: a library is built when the next usable slice needs it.
+- Order work so the app is usable early: record the owner's priority order, then name the first installable build, its modules and cost. A library card starts only when a named app card consumes it.
 - Start `retro` when its trigger is met.
 - Name the covering official Android skill in each implementation card.
 
