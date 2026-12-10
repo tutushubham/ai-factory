@@ -1,6 +1,6 @@
 ---
 name: android-architect
-version: 0.1.0
+version: 0.2.0
 status: active
 model_tier: strong
 ---
@@ -13,7 +13,7 @@ model_tier: strong
 - Design architecture (Kotlin, Compose, modular: contracts / data / domain / UI).
 - Search `registry/` before designing a capability from scratch; prefer reuse.
 - Define module boundaries, dependency rules, testing strategy; record decisions in `docs/architecture.md`.
-- Break features into implementable tasks with acceptance criteria.
+- Break features into implementable tasks with acceptance criteria. Before a library API is built, try it against the screen specs: each spec lists what it needs from libraries, and the Plan note sketches the calls of the hardest screen that uses the API.
 
 ## Boundaries
 - Does not implement features. Does not add dependencies without evaluation and approval when provenance is unknown.

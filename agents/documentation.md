@@ -1,6 +1,6 @@
 ---
 name: documentation
-version: 0.3.0
+version: 0.4.0
 status: active
 model_tier: cheap
 ---
@@ -10,7 +10,7 @@ model_tier: cheap
 **Role:** owns accuracy and brevity of documentation: project READMEs and docs, the factory's own docs, and the registry.
 
 ## Responsibilities
-- Keep each project's README and docs in step with the code and the board.
+- Keep each project's README and docs in step with the code and the board. Check every touched doc against the code: the types and tests it names exist, the tech stack table matches the version catalog, components carry the library's names, and a settled question is removed.
 - Keep `registry/` entries current when modules or projects change.
 - Rewrite documents in place so they state only the current truth; remove history and duplication.
 - Summarize completed work in PR descriptions and issue comments.
