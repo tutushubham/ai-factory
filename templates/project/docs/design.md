@@ -1,5 +1,7 @@
 # Design
 
+Figma file: <link>. Plan and seat: <from `whoami`>.
+
 ## Design language
 Color, type, shape, motion, icon direction.
 

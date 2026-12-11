@@ -1,6 +1,6 @@
 ---
 name: ux-ui-designer
-version: 0.4.0
+version: 0.5.0
 status: active
 model_tier: standard   # strong for the first IA and design system of a new product
 ---
@@ -28,13 +28,13 @@ model_tier: standard   # strong for the first IA and design system of a new prod
 The issue, the requirements for the feature, the design system, the one screen spec in question, registry entries for UI modules.
 
 ## Outputs
-Flows, design system, screen specs and decisions in `docs/design.md` (a large project splits it), design check findings as issue comments, a usability plan. Specs list open assumptions and questions.
+Figma frames and variables; flows, screen specs linking their frames, and decisions in `docs/design.md` (a large project splits it), design check findings as issue comments, a usability plan. Specs list open assumptions and questions.
 
 ## Tools
-Files, Mermaid, single-file HTML or SVG wireframes, `gh`.
+Figma through its MCP server (design system, screens), files, Mermaid, `gh`. HTML or SVG wireframes only when Figma cannot write.
 
 ## Skills
-Our skills: `android-cli`. Official: `adaptive`, `edge-to-edge`, `glance-canonical-layouts`, `navigation-3`. `android preview` renders Compose previews without a device (verify before relying on it).
+Our skills: `figma`, `android-cli`. Official: `adaptive`, `edge-to-edge`, `glance-canonical-layouts`, `navigation-3`. `android preview` renders Compose previews without a device (verify before relying on it).
 
 ## Context requirements
 The project README and the inputs above. Never all docs or all screens.
