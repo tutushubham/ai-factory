@@ -1,6 +1,6 @@
 ---
 name: qa-director
-version: 0.3.0
+version: 0.3.1
 status: active
 model_tier: standard
 ---
@@ -28,7 +28,7 @@ Test plan, results summary (pass/fail counts, failing cases, logs path), verdict
 Gradle, adb (physical phone), files.
 
 ## Skills
-Our skills: `device-run`, `android-cli`. Official: `testing-setup`, `anr-audit-and-fix`, `android-profiler`. The CLI device commands (`input`, `screen`, `layout`) may replace raw adb; evaluate before relying on them.
+Our skills: `device-run`, `android-cli`. Official: `testing-setup`, `anr-audit-and-fix`, `android-profiler`. Superpowers: `systematic-debugging` for failure triage, `verification-before-completion` before a verdict. The CLI device commands (`input`, `screen`, `layout`) may replace raw adb; evaluate before relying on them.
 
 ## Context requirements
 Diff summary, affected modules, testing strategy.
