@@ -1,7 +1,7 @@
 ---
 name: board
-version: 0.1.1
-previous_version: 0.1.0
+version: 0.2.0
+previous_version: 0.1.1
 status: validated
 owner_agent: director
 ---
@@ -17,6 +17,7 @@ owner_agent: director
 4. New issue: `gh issue create -R <repo> ...`, then `gh project item-add <n> --owner <owner> --url <issue-url> --format json`, then set Status, Project, Agent, Priority, Risk, Approval, Estimate and Task type.
 5. Many edits: one GraphQL request with aliased `updateProjectV2ItemFieldValue` calls, sent with `gh api graphql --input <file.json>`. Windows PowerShell strips inner double quotes from command-line arguments, so never pass the query inline. Send at most about 8 updates per request and read the values back: a larger batch applied only partly.
 6. Status meanings: Ready = route it; Planning, In Progress = being worked; Review = in code review or waiting for the owner's merge; Testing = checks still to run, listed in a comment; Blocked = needs something, say what in a comment; Approval Required = waiting for the owner; Done = closed, with every check run.
+7. Check: `powershell -ExecutionPolicy Bypass -File scripts/board-check.ps1` lists cards with empty fields, a risk below what the title names, a dependency that is not a card, Done with an unrun check, or a missing stage note. It looks at open cards and those closed in the last 2 days (`-Days` to widen). Run it before reporting instead of checking by hand.
 
 ## Inputs / outputs
 In: board owner and number. Out: cards in the right column with their fields filled.
@@ -32,3 +33,4 @@ In: board owner and number. Out: cards in the right column with their fields fil
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | board created and 35 cards added and filled through these commands | board setup, 2026-11-27 | phone-optimizer | validated (one run) |
 | 0.1.1 | Review, Testing and Done defined apart | cards reached Done with phone checks not run | ai-factory pilot review, phone-optimizer#8 | none yet | draft |
+| 0.2.0 | `board-check.ps1` replaces checking by hand | wrong fields and risk, unrun checks and skipped stages were found only by the audit | phone-optimizer#62, #64; android-libs#21, #22 | none yet | draft |
