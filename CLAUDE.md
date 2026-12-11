@@ -59,6 +59,9 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 - Prefer the simplest thing that works now. Add no framework, service or file the task does not need.
 - Vet every dependency, SDK and external repo (licence, maintenance, security, size) before using it; external repos go through the `repo-intake` skill.
 
+## Plugin skills
+Plugins (Superpowers, Figma) add skills that roles name in their Skills line. This file and the role files win over any plugin skill. From Superpowers, never use `writing-plans`, `executing-plans`, `subagent-driven-development` or `dispatching-parallel-agents` (the stages and cost rules replace them); use `brainstorming` only with the owner in the session, never unattended; use `finishing-a-development-branch` only to open the PR, never to merge or discard. When a plugin is missing, follow the role file without it.
+
 ## Library or app
 Decide where code goes before writing it; take the first row that matches and record it in the routing comment.
 

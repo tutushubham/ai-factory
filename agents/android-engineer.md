@@ -27,7 +27,7 @@ Code on a feature branch, test results, a short handoff comment on the issue.
 Git, Gradle, Android SDK, adb, files. Figma read tools for the frames a spec links (skill `figma`, step 8).
 
 ## Skills
-Our skills: `android-build`, `android-cli`. Official (install per project, only those needed): `edge-to-edge`, `adaptive`, `navigation-3`, `glance-appwidget-updates-and-memory`, `glance-canonical-layouts`, `jetpack-compose-performance`, `android-permissions-security`, `testing-setup`, `r8-analyzer`, `anr-audit-and-fix`; `agp-9-upgrade` and `play-billing-library-version-upgrade` for upgrades only.
+Our skills: `android-build`, `android-cli`. Official (install per project, only those needed): `edge-to-edge`, `adaptive`, `navigation-3`, `glance-appwidget-updates-and-memory`, `glance-canonical-layouts`, `jetpack-compose-performance`, `android-permissions-security`, `testing-setup`, `r8-analyzer`, `anr-audit-and-fix`; `agp-9-upgrade` and `play-billing-library-version-upgrade` for upgrades only. Superpowers: `test-driven-development`, `systematic-debugging`, `receiving-code-review` for review findings, `verification-before-completion` before handing off.
 
 ## Context requirements
 The issue, the module doc, files to change. Local build facts are in `CLAUDE.local.md`. Not the whole repo.

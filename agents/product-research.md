@@ -1,6 +1,6 @@
 ---
 name: product-research
-version: 0.2.0
+version: 0.2.1
 status: active
 model_tier: standard
 ---
@@ -28,7 +28,7 @@ Idea/brief, existing research notes, repo URL.
 Web search/fetch, files.
 
 ## Skills
-Our skills: `android-cli`, `repo-intake`. Official Android skills: `play-policy-insights` (audit code against Play policy once code exists). Use `android docs search/fetch` for API facts before web search.
+Our skills: `android-cli`, `repo-intake`. Superpowers: `brainstorming` to frame a new app, only with the owner in the session. Official Android skills: `play-policy-insights` (audit code against Play policy once code exists). Use `android docs search/fetch` for API facts before web search.
 
 ## Context requirements
 The project README, existing `docs/research/`.
