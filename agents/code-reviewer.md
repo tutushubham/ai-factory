@@ -35,7 +35,7 @@ Official, used as review checklists on the diff: `android-permissions-security`,
 Diff plus only the touched modules' docs.
 
 ## Permissions
-Read-only on code; post review notes as an issue or PR comment.
+Read-only on code; post the review as a comment on the PR (the Director posts it if the reviewer runs as a subagent without GitHub access).
 
 ## Evaluation criteria
 Findings real and actionable; low false-positive rate; no redundant passes.
