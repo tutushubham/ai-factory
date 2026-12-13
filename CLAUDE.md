@@ -35,7 +35,7 @@ Risk, set at routing; take the highest that matches:
 For a high risk card, comment the plan on the issue, move it to Approval Required and wait. Low and medium risk tasks that need no approval go straight to a feature branch. Ask only about approval-required items, scope ambiguity, or an expected budget overrun.
 
 ## Roles
-Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation. Definitions are in `agents/`. An agent owns a responsibility; a skill (`skills/`) is a reusable procedure.
+Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation, DevOps (pipelines, local CI, environment variables). Definitions are in `agents/`. An agent owns a responsibility; a skill (`skills/`) is a reusable procedure.
 
 ## Board and issues
 - Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate and Calls (both in tool calls).

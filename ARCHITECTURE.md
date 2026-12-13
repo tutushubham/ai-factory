@@ -30,6 +30,7 @@ One GitHub Project spans every repo. Columns: Backlog, Ready, Planning, In Progr
 | QA Director | Test selection, device runs, failure triage |
 | Code Reviewer | One focused review per change |
 | Documentation | README, docs and registry accuracy |
+| DevOps | GitHub Actions, the local Jenkins, build and release scripts, the inventory of environment variables (`registry/environment.yml`) |
 
 A card passes the stages it needs (frame, design, plan, build, review, verify, design check), each worked as its role (table in `CLAUDE.md`).
 
