@@ -26,5 +26,12 @@ The Ready check can also be scheduled to run unattended ([ARCHITECTURE.md](ARCHI
 
 An unattended run tells you by mentioning you on the `Owner notifications` issue. To get that on your phone, turn on push notifications for direct mentions in the GitHub app.
 
+## Local CI
+Runs a repo's pull request checks on this PC. While GitHub Actions is off, this is the CI a PR needs (`CLAUDE.md`, merging). It builds committed work from the local clones in `C:\dev` and takes its commands from the repo's own workflows. It lists the workflow steps it did not run, and runs no Actions (such as Gradle wrapper validation).
+
+- Once: `powershell -ExecutionPolicy Bypass -File ci/run.ps1 -Repo android-libs -Ref my-branch`
+- In Jenkins (`http://127.0.0.1:8090/`): `ci/jenkins.ps1 setup`, then `start`; also `stop` and `status`. The first start asks you to unlock it and create your account; no plugins are needed. It does not start with Windows.
+- To mavenLocal: add `-Publish` (and `-Module <name>`), or use the `android-libs-publish` job.
+
 ## Requirements
 Claude Code signed in with a subscription, `gh` logged in with `repo`, `workflow` and `project` access, JDK 21, Android SDK with platform-tools, a connected Android phone for device tests. Machine-specific notes go in `CLAUDE.local.md` (git-ignored).

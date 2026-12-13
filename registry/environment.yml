@@ -1,0 +1,40 @@
+# Environment variables and secrets: names, where they are set and what uses them. Never values.
+# Kept by the DevOps role (agents/devops.md). Machine paths are in CLAUDE.local.md.
+# Last checked against GitHub, Vercel and the workflow files: 2026-12-13.
+
+local_machine:
+  - {name: JAVA_HOME, used_by: all Gradle builds}
+  - {name: ANDROID_HOME, used_by: Android builds}
+  - {name: GRADLE_HOME, used_by: global gradle, only for generating wrappers}
+  - {name: JAVA_TOOL_OPTIONS, used_by: "IPv4 workaround for Gradle downloads; ci/run.ps1 sets it when unset"}
+  - {name: factoryLibs.path, kind: Gradle property, used_by: "phone-optimizer builds; ci/run.ps1 passes it"}
+  - {name: ANTHROPIC_API_KEY, kind: secret, rule: stays unset (CLAUDE.md, cost rules)}
+
+local_jenkins:
+  # No credentials are stored. ci/jenkins.ps1 removes token-like variables before starting it.
+  - {name: REF, kind: job parameter, used_by: every job}
+  - {name: MODULE, kind: job parameter, used_by: publish jobs}
+
+github_actions:
+  tutushubham/ai-factory:
+    - {name: github.token, kind: built-in, used_by: notify-owner.yml}
+  tutushubham/android-template: []
+  tutushubham/android-libs:
+    - {name: GITHUB_TOKEN, kind: built-in, used_by: release.yml}
+  tutushubham/phone-optimizer:
+    - {name: ANDROID_LIBS_TOKEN, kind: secret, used_by: "ci.yml: read-only checkout of android-libs"}
+
+consumers:
+  # Needed by a build that downloads android-libs from GitHub Packages, after the first release.
+  - {name: GITHUB_ACTOR, used_by: GitHub Packages}
+  - {name: GITHUB_TOKEN, kind: secret, used_by: GitHub Packages}
+
+websites:
+  # Vercel. VITE_ variables are compiled into the page and visible to every visitor.
+  journalism-blog-frontend:
+    - {name: JWT_SECRET, kind: secret, targets: [production, preview], used_by: signs the dashboard owner's login tokens}
+    - {name: VITE_API_URL, targets: [production, preview, development]}
+    - {name: VITE_APP_NAME, targets: [production, preview, development]}
+    - {name: VITE_APP_DESCRIPTION, targets: [production, preview, development]}
+
+servers: {}
