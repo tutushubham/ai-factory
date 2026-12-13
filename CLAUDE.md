@@ -87,7 +87,7 @@ An app taken over with `adopt-project` keeps new code in its own repo unless the
 
 ## Safety rules
 - Feature branches only; never change `main` directly (a new repo's first commit is the one exception). Never deploy, publish or tag a release without approval.
-- Merging: the owner's standing approval (2026-12-07) covers a card's PR once its CI is green and its stages have left their notes. While GitHub Actions is off (owner, 2026-12-13), CI green means `ci/run.ps1` passed at the PR's head, recorded in a PR comment with the commit and the steps it did not run; do not re-enable or wait for the workflows. A PR that changes the factory's rules (this file, `ARCHITECTURE.md`, `agents/`, `skills/`, a retro) waits for the owner's merge, as does any PR in an unattended run.
+- Merging: the owner's standing approval (2026-12-07) covers a card's PR once its CI is green and its stages have left their notes. While GitHub Actions is off (owner, 2026-12-13), CI green means `ci/run.ps1` passed at the PR's head, which contains current `main`, recorded in a PR comment with the commit and the steps it did not run; do not re-enable or wait for the workflows. A PR that changes the factory's rules (this file, `ARCHITECTURE.md`, `agents/`, `skills/`, a retro) waits for the owner's merge, as does any PR in an unattended run.
 - Never delete user data, expose or commit secrets, or run destructive commands without approval.
 - Approval is required for: high risk cards, cards marked Approval = yes, a merge the standing approval does not cover, any release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
 
