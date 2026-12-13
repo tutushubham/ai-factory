@@ -29,7 +29,7 @@ function Get-Cards {
         $alias = ($_ -replace ' ', '').ToLower()
         "$alias`: fieldValueByName(name:`"$_`"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } ... on ProjectV2ItemFieldNumberValue{ number } }"
     }) -join ' '
-    $query = "query(`$owner:String!,`$number:Int!,`$cursor:String){ user(login:`$owner){ projectV2(number:`$number){ items(first:50,after:`$cursor){ pageInfo{ hasNextPage endCursor } nodes{ $values content{ ... on Issue{ number title body closed closedAt repository{ nameWithOwner } comments(last:60){ nodes{ body } } } } } } } } }"
+    $query = "query(`$owner:String!,`$number:Int!,`$cursor:String){ user(login:`$owner){ projectV2(number:`$number){ items(first:50,after:`$cursor){ pageInfo{ hasNextPage endCursor } nodes{ $values content{ ... on Issue{ number title body closed closedAt repository{ nameWithOwner } comments(last:60){ nodes{ url body } } } } } } } } }"
     $cards = @()
     $cursor = $null
     do {
@@ -39,7 +39,7 @@ function Get-Cards {
             $card = [ordered]@{
                 Repo = $n.content.repository.nameWithOwner; Number = $n.content.number; Title = $n.content.title
                 Body = "$($n.content.body)"; Closed = $n.content.closed; ClosedAt = $n.content.closedAt
-                Status = $n.status.name; Comments = @($n.content.comments.nodes.body); Prs = @()
+                Status = $n.status.name; Comments = @($n.content.comments.nodes.body); CommentUrls = @($n.content.comments.nodes.url); Prs = @()
             }
             foreach ($f in $fields) {
                 $v = $n.(($f -replace ' ', '').ToLower())
@@ -67,6 +67,17 @@ function Get-Cards {
 function Select-Checked($cards) {
     $since = (Get-Date).ToUniversalTime().AddDays(-$Days)
     @($cards | Where-Object { -not $_.Closed -or ($_.ClosedAt -and ([datetime]$_.ClosedAt).ToUniversalTime() -ge $since) })
+}
+
+# A note is superseded only by a later agent note with a line
+# "Supersedes issuecomment-<its id>[, issuecomment-<id>]", the ids right after the word.
+function Test-Superseded($comments, $urls, $i) {
+    $id = [regex]::Match("$(@($urls)[$i])", 'issuecomment-\d+$').Value
+    if (-not $id) { return $false }
+    $later = @($comments) | Select-Object -Skip ($i + 1)
+    $ref = '(?:and[ \t]+)?(?:\S*#)?issuecomment-'
+    $line = "(?m)^(\*\*Agent:[^*\r\n]+\*\*[ \t]*)?Supersedes(?:[ \t,]+$ref\d+)*[ \t,]+$ref$($id -replace '\D')(?!\d)"
+    @($later | Where-Object { $_ -match '^\*\*Agent:' -and $_ -cmatch $line }).Count -gt 0
 }
 
 function Test-Note($comments, $role) { @($comments | Where-Object { $_ -match "^\*\*Agent: $role" }).Count -gt 0 }
@@ -103,8 +114,13 @@ foreach ($c in (Select-Checked $cards)) {
         if (-not $known["$repo#$($d.Groups[2].Value)"]) { & $say "dependency $($d.Value) is not a card on the board" }
     }
     if ($done) {
-        foreach ($note in ($c.Comments | Where-Object { $_ -match '(?i)\b(not run|not verified|could not run|never ran|not checked)\b' })) {
-            # Excused only by an open card on the board that is not this card.
+        for ($i = 0; $i -lt @($c.Comments).Count; $i++) {
+            $note = @($c.Comments)[$i]
+            # A phrase quoted on its own ('not run') mentions a note; it does not report a check.
+            $unrun = '(not run|not verified|could not run|never ran|not checked)'
+            if (($note -replace ('(?i)([`"''])' + $unrun + '\1')) -notmatch "(?i)\b$unrun\b") { continue }
+            # Excused by a later note that supersedes it, or by an open card on the board that is not this card.
+            if (Test-Superseded $c.Comments $c.CommentUrls $i) { continue }
             $open = @([regex]::Matches($note, '(?:github\.com/([\w.-]+/[\w.-]+)/issues/|([\w.-]+/[\w.-]+)?#)(\d+)') | Where-Object {
                 $r = if ($_.Groups[1].Success) { $_.Groups[1].Value } elseif ($_.Groups[2].Success) { $_.Groups[2].Value } else { $c.Repo }
                 $k = "$r#$($_.Groups[3].Value)"
