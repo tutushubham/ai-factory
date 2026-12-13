@@ -1,7 +1,7 @@
 ---
 name: usage
-version: 0.1.0
-previous_version: none
+version: 0.1.1
+previous_version: 0.1.0
 status: draft
 owner_agent: director
 ---
@@ -12,7 +12,7 @@ owner_agent: director
 
 ## Procedure
 1. **Check the plan.** Read the 5-hour and weekly percentages (in the desktop app, the session usage tool). Above 80% of either, start only cards estimated at 15 or less and tell the owner.
-2. **Estimate in tool calls:**
+2. **Estimate in tool calls**, for every stage of the card. A number already on the board may cover Build only: estimate again when routing.
    - 6 for the card itself (read issue, route, branch, PR, move the card)
    - plus 1 per file to read and 2 per file to create or change
    - plus 3 per build, test or device cycle
@@ -35,3 +35,4 @@ In: the card, plan limits. Out: `Estimate` and `Calls` on the card; the report.
 | version | what changed | why | evidence | validated in | status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial formula | a card ran 60 calls against 25 and said so only afterwards | observed estimate/actual: 25/60 (bulk doc rewrite), 6/12, 10/14, 25/22, 12/8 | none yet | draft |
+| 0.1.1 | the estimate covers every stage and is redone at routing | board estimates covered Build only, so two cards passed their stop | phone-optimizer#26, #13 | android-libs#23, #29 | draft |
