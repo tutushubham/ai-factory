@@ -1,7 +1,7 @@
 ---
 name: board
-version: 0.2.1
-previous_version: 0.2.0
+version: 0.2.2
+previous_version: 0.2.1
 status: validated
 owner_agent: director
 ---
@@ -25,7 +25,7 @@ In: board owner and number. Out: cards in the right column with their fields fil
 ## Pitfalls
 - The field is named `Task type`: GitHub reserves `Type`.
 - A new project name is a new option of the `Project` field. Add it in the GitHub UI (field settings, add option), which keeps existing values; do not recreate the options through the API.
-- Board views (Board layout, a "Needs me" filter) are created in the GitHub UI; `gh` cannot create views.
+- Board views (Board layout, a "Needs me" filter) and Insights charts are created in the GitHub UI; `gh` cannot create views or charts.
 - `gh issue transfer` renumbers issues and drops labels; GitHub rewrites cross-references to `owner/repo#n`.
 
 ## Change log
@@ -35,3 +35,4 @@ In: board owner and number. Out: cards in the right column with their fields fil
 | 0.1.1 | Review, Testing and Done defined apart | cards reached Done with phone checks not run | ai-factory pilot review, phone-optimizer#8 | none yet | draft |
 | 0.2.0 | `board-check.ps1` replaces checking by hand | wrong fields and risk, unrun checks and skipped stages were found only by the audit | phone-optimizer#62, #64; android-libs#21, #22 | none yet | draft |
 | 0.2.1 | a card's status and open PRs are read again before it is taken | two runs took one card and opened two PRs | android-libs#25 | phone-optimizer (one run) | draft |
+| 0.2.2 | Insights charts named as UI-only | the dashboard decision uses them instead of a custom viewer | ai-factory#107 | none yet | draft |
