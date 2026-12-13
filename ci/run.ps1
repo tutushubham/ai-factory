@@ -50,6 +50,7 @@ $sha = Resolve-Commit $source $Ref
 # Every one-line "run:" of a pull request workflow that calls Gradle or a repo script is run.
 # Every other "run:" step is listed as not run, so a pass never hides one.
 $commands = @()
+$perModule = @()
 $skipped = @()
 foreach ($file in @(git -C $source ls-tree --name-only $sha .github/workflows/)) {
     $yaml = @(git -C $source show "${sha}:$file")
@@ -63,6 +64,9 @@ foreach ($file in @(git -C $source ls-tree --name-only $sha .github/workflows/))
                 $i++
                 if ($yaml[$i].Trim()) { $skipped += $yaml[$i].Trim() }
             }
+        } elseif ($value -match '^\./gradlew\s' -and $value -match '\$\{\{ matrix\.module \}\}') {
+            # A job per module: run here once for each module the build lists.
+            $perModule += $value
         } elseif ($value -match '^\./(gradlew|scripts/[\w.-]+\.ps1)(\s|$)' -and $value -notmatch '\$\{\{') {
             $commands += $value
         } else {
@@ -74,6 +78,7 @@ if (-not $commands.Count) { throw "no command to run in the pull request workflo
 
 "$Repo at $Ref ($sha)"
 $commands | ForEach-Object { "  will run: $_" }
+$perModule | ForEach-Object { "  will run for each module: $_" }
 $skipped | ForEach-Object { "  not run locally: $_" }
 if ($List) { return }
 
@@ -107,6 +112,19 @@ try {
             Invoke-Native '.\gradlew.bat' (@($rest) + '--no-daemon' + $isolate)
         } else {
             Invoke-Native powershell (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $parts[0]) + $rest)
+        }
+    }
+    if ($perModule.Count) {
+        $listed = .\gradlew.bat -q listModules --no-daemon $isolate
+        if ($LASTEXITCODE -ne 0) { throw 'gradlew listModules failed' }
+        $modules = @(("$listed" | ConvertFrom-Json) | ForEach-Object { $_ })
+        if (-not $modules.Count) { throw 'listModules listed no module' }
+        foreach ($command in $perModule) {
+            foreach ($name in $modules) {
+                if ($name -notmatch '^[\w-]+$') { throw "bad module name '$name'" }
+                $parts = @($command.Replace('${{ matrix.module }}', $name) -split '\s+' | Where-Object { $_ })
+                Invoke-Native '.\gradlew.bat' (@($parts | Select-Object -Skip 1) + '--no-daemon' + $isolate)
+            }
         }
     }
     if ($Publish) {

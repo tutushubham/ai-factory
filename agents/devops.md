@@ -12,7 +12,8 @@ model_tier: standard
 ## Responsibilities
 - Keep `.github/workflows/`, `scripts/` and `ci/` working in every repo; fix a red pipeline at its cause, not by skipping the check.
 - Run the local Jenkins (`ci/jenkins.ps1 setup|start|stop|status`, jobs run `ci/run.ps1`); upgrade it for security advisories by changing its pinned version.
-- Run local CI before a push when GitHub Actions cannot run (quota, outage, billing) or a high risk or critical feature has passed its tests and must not fail after the push. Report it as local CI on Windows, never as green CI: it does not meet the merge rule unless the owner says so.
+- Run local CI before a push when GitHub Actions cannot run (quota, outage, billing) or a high risk or critical feature has passed its tests and must not fail after the push. Report it as local CI on Windows, with the commit and the steps not run.
+- While GitHub Actions is off, the pull request workflows stay disabled (`gh workflow disable`, files kept: local CI reads them) and a local pass at the PR's head is its CI. Ask the owner before turning them back on.
 - Publish to mavenLocal (`ci/run.ps1 -Publish`) only when another local build needs the unreleased library.
 - Watch Actions usage (minutes, billing) and make workflows cheaper before the quota runs out: cancel superseded runs, filter paths, avoid matrix jobs that repeat the main job.
 - Keep `registry/environment.yml` true: add, rename or remove an entry in the change that does it, and check it against GitHub, hosting providers and workflow files when a card touches configuration.
