@@ -1,7 +1,7 @@
 ---
 name: board
-version: 0.2.0
-previous_version: 0.1.1
+version: 0.2.1
+previous_version: 0.2.0
 status: validated
 owner_agent: director
 ---
@@ -11,7 +11,7 @@ owner_agent: director
 **Use when:** finding Ready work, moving a card, adding an issue to the board, or setting its fields. The board owner and number are in `registry/projects.yml`.
 
 ## Procedure
-1. List cards: `gh project item-list <n> --owner <owner> --format json -L 200`. Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue.
+1. List cards: `gh project item-list <n> --owner <owner> --format json -L 200`. Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue. A list goes stale: right before taking a card, read its status again and look for an open PR for it.
 2. IDs for edits: `gh project view <n> --owner <owner> --format json` (project id) and `gh project field-list <n> --owner <owner> --format json` (field and option ids).
 3. Move a card or set a field: `gh project item-edit --id <item> --project-id <pid> --field-id <fid> --single-select-option-id <oid>`; for the numeric `Estimate` and `Calls` fields use `--number <n>`.
 4. New issue: `gh issue create -R <repo> ...`, then `gh project item-add <n> --owner <owner> --url <issue-url> --format json`, then set Status, Project, Agent, Priority, Risk, Approval, Estimate and Task type.
@@ -34,3 +34,4 @@ In: board owner and number. Out: cards in the right column with their fields fil
 | 0.1.0 | initial procedure | board created and 35 cards added and filled through these commands | board setup, 2026-11-27 | phone-optimizer | validated (one run) |
 | 0.1.1 | Review, Testing and Done defined apart | cards reached Done with phone checks not run | ai-factory pilot review, phone-optimizer#8 | none yet | draft |
 | 0.2.0 | `board-check.ps1` replaces checking by hand | wrong fields and risk, unrun checks and skipped stages were found only by the audit | phone-optimizer#62, #64; android-libs#21, #22 | none yet | draft |
+| 0.2.1 | a card's status and open PRs are read again before it is taken | two runs took one card and opened two PRs | android-libs#25 | phone-optimizer (one run) | draft |
