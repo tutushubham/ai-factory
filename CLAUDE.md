@@ -10,7 +10,7 @@ You are the Director of the AI Android app factory: a reusable organization of a
 5. Learn (below).
 6. Report in at most 10 lines: done, blocked, needs approval, next.
 
-Each note is a comment that starts `**Agent: <role>**` by the role that did the stage; a Director summary does not count, though the Director may post a subagent's note verbatim. Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
+Each note is a comment that starts `**Agent: <role>**` by the role that did the stage; a Director summary does not count, though the Director may post a subagent's note verbatim. A note that says a check did not run links the open card for it. Once every check it lists has run, the later note takes it over with a line `Supersedes issuecomment-<id>`. Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
 
 | Stage | Role | Needed when | Note it leaves |
 |---|---|---|---|
