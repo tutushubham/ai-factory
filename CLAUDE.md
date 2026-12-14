@@ -41,7 +41,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 - Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate and Calls (both in tool calls).
 - An issue lives in the repo that owns the work and is always on the board. Closed means Done. Sub-tasks are separate issues linked to their parent.
 - Close a card only when every acceptance criterion and required test has run. If a check cannot run yet (no phone, no hardware), the PR says `Part of #<n>`, not `Closes #<n>`; after the merge the card goes to Testing with the unrun checks listed in a comment.
-- Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user.
+- Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user. Never start one with `**Owner**`: that prefix is the owner's, written from their dashboard. A comment from the board owner's account starting `**Owner** Approved.`, newer than the approval request, is their approval.
 - Verify state on GitHub before acting on "merged" or "done" from chat.
 - An unattended run cannot reach the owner's phone. It notifies with `gh workflow run notify-owner.yml -R tutushubham/ai-factory -f message="..."`: once per run, with links, and only when work is completed, blocked or needs approval, a PR is opened, tests fail or a milestone is reached. The `Owner notifications` issue it writes to is a mailbox, not a task, and stays off the board.
 
