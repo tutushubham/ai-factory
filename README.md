@@ -2,6 +2,17 @@
 
 A reusable, AI-run studio for building Android apps. A Director and a small crew of role agents turn an idea into a researched, designed, tested and reviewed app, reusing shared libraries and skills, and getting faster with each project.
 
+## What it shows
+- **Agent orchestration:** a Director agent routes cards from one GitHub Project board to eight role agents (product research, Android architect, UX/UI designer, Android engineer, code reviewer, QA, documentation, DevOps). Each role has a written contract covering responsibilities, boundaries, permissions and how its work is judged.
+- **Human in the loop:** the Director never merges, publishes or spends without the owner's approval. Work waits in Approval Required and Review.
+- **Reuse by design:** shared Kotlin libraries and reusable skills are recorded in a module registry, so each new app starts further ahead.
+- **Learning loop:** review findings and failures become lessons, and a retro folds them into checks, skills or role files. Size limits checked in CI keep those files short.
+- **Local CI:** PowerShell and Jenkins scripts run a repo's pull request checks on a local machine.
+- **Built with it so far:** [Phone Optimizer](https://github.com/tutushubham/phone-optimizer), the first app, and [android-libs](https://github.com/tutushubham/android-libs), its library set.
+
+**Stack:** Claude Code (agents, skills, plugins), GitHub Projects, Issues and Actions, Jenkins, PowerShell, Kotlin and the Android SDK and CLI.
+
+## Repo map
 - Model and rules: [ARCHITECTURE.md](ARCHITECTURE.md), [CLAUDE.md](CLAUDE.md) (the Director's instructions)
 - Crew: [agents/](agents/). Procedures: [skills/](skills/)
 - Shared assets: [registry/](registry/) (projects, reusable modules, official Android skills)
