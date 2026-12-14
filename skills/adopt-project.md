@@ -1,7 +1,7 @@
 ---
 name: adopt-project
-version: 0.1.0
-previous_version: none
+version: 0.2.0
+previous_version: 0.1.0
 status: draft
 owner_agent: director
 ---
@@ -14,11 +14,12 @@ owner_agent: director
 1. **Locate it** and check `registry/projects.yml`. Note the path or repo, the git state and the remote. Uncommitted or unpushed work: ask the owner what to do before touching anything. Code that is not the owner's goes through `repo-intake` first.
 2. **Check for secrets** before pushing anywhere. These list file names only; never open or print the values:
    - history: `git log --all --name-only --pretty=format: | sort -u | grep -iE '[.](jks|keystore|p12|pem)$|google-services[.]json|local[.]properties|keystore[.]properties|(^|/)[.]env'`
-   - content: `git grep -lIiE '(api[_-]?key|client[_-]?secret|password|token)'`
+   - content: `git grep -lIiE '(api[_-]?key|client[_-]?secret|_key"|[?&]key=|password|token|AIza[0-9A-Za-z_-]{35})'`
+   - removed content: `git log --all --format= --name-only -G'AIza[0-9A-Za-z_-]{35}|(password|secret)[[:space:]]*=' | sort -u`
 
-   In a folder without git, check file names with `find` and file contents with `grep -rlIiE` instead, and write `.gitignore` before the first commit. Report any hit. Rotating keys or rewriting history is the owner's decision.
+   In a folder without git, check file names with `find` and file contents with `grep -rlIiE` instead, and write `.gitignore` before the first commit. Report any hit. Rotating keys or rewriting history is the owner's decision. A hit in a public repo is already exposed: tell the owner in the session or the project's private notes, and put no file or key type on a public issue.
 3. **Audit** as the first card (Android Architect; research, no code changes). Work on a copy or a clean branch and record:
-   - what builds and which tests pass, using the project's own Gradle wrapper and versions; the first failure if not
+   - what builds and which tests pass, using the project's own Gradle wrapper and versions; the first failure if not. Compare what that needs (wrapper, JDK, SDK platform, build tools) with what is installed first: if the downloads need approval, audit by reading the code and list the build as not run
    - each feature: works, half-done or missing, with the evidence
    - stack and age: `minSdk`, `targetSdk`, Kotlin, AGP, Compose, dependencies that are dead or vulnerable
    - Play policy risks (permissions, data safety), if it will be published
@@ -42,3 +43,4 @@ In: the app's folder or repo and what the owner wants from it. Out: an audit com
 | version | what changed | why | evidence | validated in | status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | the owner has unfinished apps and `new-project` only creates new ones | ai-factory#114 | none yet | draft |
+| 0.2.0 | wider secret checks, public-repo reporting, toolchain check before the build | on the first app the content check missed key files, and the old build needed downloads past the approval limit | ai-factory#114 | first app, audit step only | draft |
