@@ -10,3 +10,7 @@ projects:
     repos:
       - tutushubham/phone-optimizer
       - tutushubham/android-libs  # shared library repo; most of this project's library cards and code live there
+  - name: gwalior-jharokha
+    purpose: Hindi and English city guide for Gwalior; adopted app, finishing it for Google Play
+    repos:
+      - tutushubham/Android-Zaika-e-Gwalior
