@@ -14,3 +14,7 @@ projects:
     purpose: Swipe-style gallery cleaner, album by album; built on the FocusFlow repo, which now holds it
     repos:
       - tutushubham/FocusFlow
+  - name: travel-companion
+    purpose: Pocket travel companion, Vietnam first; an adopted old city guide, modernized before new features
+    repos:
+      - tutushubham/Android-Zaika-e-Gwalior
