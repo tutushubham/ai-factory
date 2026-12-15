@@ -10,6 +10,10 @@ projects:
     repos:
       - tutushubham/phone-optimizer
       - tutushubham/android-libs  # shared library repo; most of this project's library cards and code live there
+  - name: keep-or-toss
+    purpose: Swipe-style gallery cleaner, album by album; built on the FocusFlow repo, which now holds it
+    repos:
+      - tutushubham/FocusFlow
   - name: travel-companion
     purpose: Pocket travel companion, Vietnam first; an adopted old city guide, modernized before new features
     repos:
