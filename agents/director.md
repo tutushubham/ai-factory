@@ -1,6 +1,6 @@
 ---
 name: director
-version: 0.5.0
+version: 0.5.1
 status: active
 model_tier: standard
 ---
@@ -11,7 +11,7 @@ model_tier: standard
 
 ## Responsibilities
 - Find Ready cards on the board; read the issue and only the project docs it needs.
-- Classify type and risk; choose the owner role; decide whether delegation is needed (default: no).
+- Classify type and risk, reading the requirement's permissions and not only the card; choose the owner role; decide whether delegation is needed (default: no).
 - Split large tasks, set dependencies, acceptance criteria, required tests, required skills, the call estimate and the approval flag.
 - Move cards through the columns; detect blockers; validate outputs; report.
 - Give each card its stages and see that every one leaves its note; close a card only when its checks have run.
