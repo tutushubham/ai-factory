@@ -18,7 +18,7 @@ owner_agent: director
    - plus 3 per build, test or device cycle
    - for bulk rewrites of existing text, use 1 per 40 lines in place of the per-file counts
    - times 1.5 when something is untried (new tool, first build, new repo)
-   - never below 60 for a screen feature, 100 for a takeover that changes the toolchain, or 120 for a new high-risk library
+   - for the whole card before any split, never below 60 for a screen feature, 100 for a takeover that changes the toolchain, or 120 for a new high-risk library
    Count subagent calls in the estimate; each subagent re-reads its own context, so add one only when it pays for that.
 3. **Decide.** 15 or less: small. 16 to 40: say the number before starting. Above 40: split into cards first.
 4. **Record** `Estimate` when routing and `Calls` when the card leaves In Progress (skill `board`).
