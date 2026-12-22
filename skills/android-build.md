@@ -1,7 +1,7 @@
 ---
 name: android-build
-version: 0.2.0
-previous_version: 0.1.0
+version: 0.2.1
+previous_version: 0.2.0
 status: validated
 owner_agent: android-engineer
 ---
@@ -26,9 +26,11 @@ In: the issue, the project's `docs/architecture.md` and tech stack. Out: green `
 ## Pitfalls
 - Windows commits `gradlew` without the exec bit: CI fails with `Permission denied` (exit 126).
 - Wrapper `networkTimeout` of 10s is too short on slow redirects; the template uses 60s.
+- Robolectric's defaults are not a device's: a library test with no SDK set (`@Config` or `robolectric.properties`) runs on 24, below minSdk; and without `@GraphicsMode(GraphicsMode.Mode.NATIVE)` each character measures 1px, so a large-font test passes while checking nothing.
 
 ## Change log (evidence-based; no entry without evidence)
 | version | what changed | why | evidence | projects validated in | validation status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | observed failures and fixes while building the template | android-template PRs 1 to 3 | android-template | validated (one run) |
 | 0.2.0 | removed machine-specific and process lessons; dropped one-off tooling noise | the skill must stay reusable across machines and projects | template build and retro | none new | validated (0.1.0 run); re-validate on the next project |
+| 0.2.1 | pitfall: Robolectric's SDK and text measurement defaults | 19 tests failed on SDK 24, and a 200% font test passed while measuring nothing | phone-optimizer#15; android-libs#63 | none yet | draft |
