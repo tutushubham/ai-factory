@@ -45,7 +45,7 @@ These apply to apps the factory starts. An app it takes over keeps its structure
 - Libraries first: generic code an app needs now is built as a standalone library before the app uses it. The app keeps its identity and feature logic, code Google Play could reject, and code not yet shown to be reusable ("Library or app" in `CLAUDE.md`).
 - Play-removable: every feature and permission is classed Play-safe or Play-problematic; problematic code lives in modules a `play` flavor never includes.
 - Ads-ready: the `play` flavor gets ads through a provider contract, so the SDK is added to that flavor only.
-- Adaptive from the start: window size and fold posture aware layouts, verified by previews, screenshot tests and later an emulator and a real foldable.
+- Adaptive from the start: window size and fold posture aware layouts, verified by previews, screenshot tests, an emulator and later a real foldable.
 - Honest claims: numbers come from the device; no "boost" copy.
 
 ## Learning
@@ -60,4 +60,4 @@ The Director can also run unattended: a scheduled task in the Claude desktop app
 The board plus `registry/projects.yml` and `registry/modules.yml` already give every project's progress and the shared assets. The board's Insights charts are the dashboard: progress per project (cards by Status, grouped by Project), cost per project (sum of Calls by Project) and estimate accuracy (sum of Estimate against Calls). They are made in the GitHub UI and read the same fields. To see what waits for them and act on it from a phone, the owner uses a dashboard page on their own site, a separate project that reads and writes this board directly: it keeps no copy of the board and needs no Claude session. Approve comments `**Owner** Approved.` and moves the card to Ready; Reject comments the reason and moves it to Blocked. The charts stay for cost and estimates.
 
 ## Device
-Testing uses the owner's physical phone. An emulator and a foldable come when foldable verification starts; installing the emulator needs approval.
+Testing uses the installed emulator, and the owner's physical phone for hardware, vendor and final checks. A real foldable comes when foldable verification starts; installing more emulators or images needs approval.
