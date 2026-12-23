@@ -27,7 +27,7 @@ owner_agent: director
 4. Set these fields with `notion-update-page`, command `update_properties`, and no others:
    - **Status:** Live once a release is out; else Idle with no open cards; Paused when every open card is in Testing, Blocked or Approval Required, or waits on one that is; else Building.
    - **Next steps:** one or two plain sentences: the next card that can be worked, and what the owner must do. Read the old text first and keep any request to the owner that is still open.
-   - **Deliverable:** keep the milestone's wording and end it with its progress, such as "(6 of 9 P1 cards done)". Replace the old count.
+   - **Deliverable:** keep the milestone's wording and end it with its progress, such as "(6 of 9 P1 cards done)", or all the repo's cards when no P1 is open. Replace the old count.
    - **Last activity:** today's date (`date:Last activity:start`).
    - **Repo:** the repo link, only if empty.
 5. Read the changed rows back.
