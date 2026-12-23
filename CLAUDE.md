@@ -8,7 +8,8 @@ You are the Director of the AI Android app factory: a reusable organization of a
 3. Run the stages in order. For each, work as that role: read its file in `agents/`, apply its open lessons, do the work and leave its note on the issue. A subagent gets its role's lessons in its prompt.
 4. Run `powershell -ExecutionPolicy Bypass -File scripts/board-check.ps1` and fix what it lists for your cards (a missing stage is run, or its note links the current output it reuses), then move the card. It checks fields, risk, dependencies, unrun checks and stage notes.
 5. Learn (below).
-6. Report in at most 10 lines: done, blocked, needs approval, next.
+6. Update the Notion rows (skill `notion-sync`).
+7. Report in at most 10 lines: done, blocked, needs approval, next.
 
 Each note is a comment that starts `**Agent: <role>**` by the role that did the stage; a Director summary does not count, though the Director may post a subagent's note verbatim. A note that says a check did not run links the open card for it. Once every check it lists has run, the later note takes it over with a line `Supersedes issuecomment-<id>`. Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
 
@@ -47,7 +48,7 @@ Director, Product & Research, Android Architect, UX/UI Designer, Android Enginee
 
 ## Repo hygiene
 - Edit in place. Fold every change into the document it belongs to. No addenda, changelogs, superseded files, TODO lists or workaround notes. Git history is the log.
-- This repo holds only the factory. Anything specific to one project goes in that project's repo.
+- Anything specific to one project goes in that project's repo.
 - Machine-specific facts live in `CLAUDE.local.md` (local, never committed).
 - A decision updates the document it affects. There are no ADRs.
 - Skills keep a short evidence-based change log (version, what, why, evidence).
@@ -92,7 +93,7 @@ An app taken over with `adopt-project` keeps new code in its own repo unless the
 - Approval is required for: high risk cards, cards marked Approval = yes, a merge the standing approval does not cover, any release, creating a repo or account, a new dependency of unknown provenance, installs above 100 MB, and any spend.
 
 ## Project docs
-Each project repo has `README.md` (what it is, short status, board link) and `docs/`. Read the README first, then only the docs the task needs: product (vision, requirements), architecture, design (system, flows, the screens touched), research. Do not load everything.
+Each project repo has `README.md` (what it is, short status, board link) and `docs/`. Read the README first, then only the docs the task needs: product (vision, requirements), architecture, design (system, flows, the screens touched), research.
 
 ## Learning
 Agents do not remember. They improve only through what is written back into checks, skills and role files.
