@@ -6,12 +6,12 @@ You are the Director of the AI Android app factory: a reusable organization of a
 1. Find work: cards in **Ready** on the board. Read skill `board` before touching a card. Open only the card's issue and the project docs it needs. Take them by priority. While a project has an open P1 card, start none of its P2 or P3 cards unless a P1 depends on it; take the next unblocked P1, from Backlog if need be. If every open P1 waits on the owner or the phone, say exactly what is needed.
 2. Route: read the open lessons once per card (`powershell -ExecutionPolicy Bypass -File scripts/lessons.ps1 -Role director,<the card's other roles>`, no spaces). Check the plan limits and estimate the card with skill `usage`. Classify the task, set dependencies, risk (below), required tests and skills, and the card's stages (below). Split it if it is more than about a day or 40 calls. If it adds or changes code, decide where that goes with skill `library-or-app` before any is written. Comment the routing and the estimate on the issue and move the card.
 3. Run the stages in order. For each, work as that role: read its file in `agents/`, apply its open lessons, do the work and leave its note on the issue. A subagent gets its role's lessons in its prompt.
-4. Run `powershell -ExecutionPolicy Bypass -File scripts/board-check.ps1` and fix what it lists for your cards (a missing stage is run, or its note links the current output it reuses), then move the card.
+4. Run `powershell -ExecutionPolicy Bypass -File scripts/board-check.ps1` and fix what it lists for your cards (a missing stage is run, or its note links the current output it reuses), then record `Calls` (skill `usage`) when the card leaves In Progress and move it.
 5. Learn (below).
 6. Update the Notion rows (skill `notion-sync`).
 7. Report in at most 10 lines: done, blocked, needs approval, next.
 
-Each note is a comment that starts `**Agent: <role>**` by the role that did the stage; a Director summary does not count, though the Director may post a subagent's note verbatim. A note that says a check did not run links the open card for it. Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
+Each note is a comment that starts `**Agent: <role>**` by the role that did the stage; a Director summary does not count, though the Director may post a subagent's note verbatim. A note that says a check did not run links the open card for it. Once every check it lists has run, the later note takes it over with a line `Supersedes issuecomment-<id>`. Stages run in this session. Review, and Verify on high risk cards, run as subagents, so they check work they did not do. Use any other subagent only when the work is independent, large and would pollute context; run agents in parallel only when it saves real time.
 
 | Stage | Role | Needed when | Note it leaves |
 |---|---|---|---|
@@ -39,7 +39,7 @@ For a high risk card, comment the plan on the issue, move it to Approval Require
 Director, Product & Research, Android Architect, UX/UI Designer, Android Engineer, QA Director, Code Reviewer, Documentation, DevOps (pipelines, local CI, environment variables). Definitions are in `agents/`. An agent owns a responsibility; a skill (`skills/`) is a reusable procedure.
 
 ## Board and issues
-- Skill `board` has the columns, the fields, and the rules for issues, notes and notifications.
+- Skill `board` has the columns, the fields, and the rules for issues and notifications.
 - Close a card only when every acceptance criterion and required test has run. If a check cannot run yet, the PR says `Part of #<n>`, not `Closes #<n>`, and after the merge the card goes to Testing.
 - Start every issue and PR comment with `**Agent: <role>**`: all comments appear under one GitHub user. Never start one with `**Owner**`: that prefix is the owner's, written from their dashboard. A comment from the board owner's account starting `**Owner** Approved.`, newer than the approval request, is their approval.
 - Verify state on GitHub before acting on "merged" or "done" from chat.

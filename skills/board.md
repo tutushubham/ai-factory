@@ -8,7 +8,7 @@ owner_agent: director
 
 # Read and move cards on the board
 
-**Use when:** finding Ready work, moving or closing a card, adding an issue to the board, setting its fields, leaving a stage note, or notifying the owner from an unattended run. The board owner and number are in `registry/projects.yml`.
+**Use when:** finding Ready work, moving or closing a card, adding an issue to the board, setting its fields, or notifying the owner from an unattended run. The board owner and number are in `registry/projects.yml`.
 
 ## Procedure
 1. List cards: `gh project item-list <n> --owner <owner> --format json -L 200`. Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue. A list goes stale: right before taking a card, read its status again and look for an open PR for it.
@@ -23,7 +23,6 @@ owner_agent: director
 - Columns: Backlog, Ready, Planning, In Progress, Review, Testing, Blocked, Approval Required, Done. Fields: Project, Agent, Priority, Task type, Risk, Approval, Estimate and Calls (both in tool calls).
 - An issue lives in the repo that owns the work and is always on the board. Closed means Done. Sub-tasks are separate issues linked to their parent.
 - A check that cannot run yet (no phone, no hardware) is listed in a comment when the card goes to Testing.
-- A note that says a check did not run links the open card for it. Once every check it lists has run, the later note takes it over with a line `Supersedes issuecomment-<id>`.
 - An unattended run notifies with `gh workflow run notify-owner.yml -R tutushubham/ai-factory -f message="..."`: once per run, with links, and only when work is completed, blocked or needs approval, a PR is opened, tests fail or a milestone is reached. The `Owner notifications` issue it writes to is a mailbox, not a task, and stays off the board.
 
 ## Inputs / outputs
@@ -43,4 +42,4 @@ In: board owner and number. Out: cards in the right column with their fields fil
 | 0.2.0 | `board-check.ps1` replaces checking by hand | wrong fields and risk, unrun checks and skipped stages were found only by the audit | phone-optimizer#62, #64; android-libs#21, #22 | none yet | draft |
 | 0.2.1 | a card's status and open PRs are read again before it is taken | two runs took one card and opened two PRs | android-libs#25 | phone-optimizer (one run) | draft |
 | 0.2.2 | Insights charts named as UI-only | the dashboard decision uses them instead of a custom viewer | ai-factory#107 | none yet | draft |
-| 0.3.0 | takes the column, field, issue, note and notification rules from `CLAUDE.md` | every session loaded rules only board work needs | owner request | none yet | draft |
+| 0.3.0 | takes the column, field, issue and notification rules from `CLAUDE.md` | every session loaded rules only board work needs | owner request | none yet | draft |
