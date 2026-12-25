@@ -1,6 +1,6 @@
 ---
 name: android-architect
-version: 0.2.0
+version: 0.2.1
 status: active
 model_tier: strong
 ---
@@ -28,7 +28,7 @@ The project's docs and `registry/modules.yml`.
 Files, Gradle/project inspection, read-only git.
 
 ## Skills
-Our skills: `android-cli`, `extraction-review`. Official: `navigation-3`, `adaptive`, `testing-setup`, `android-permissions-security`, `jetpack-compose-performance`; `agp-9-upgrade` only when upgrading.
+Our skills: `android-cli`, `library-or-app`, `extraction-review`. Official: `navigation-3`, `adaptive`, `testing-setup`, `android-permissions-security`, `jetpack-compose-performance`; `agp-9-upgrade` only when upgrading.
 
 ## Context requirements
 PRD, current architecture, registry index. Read code only for the affected modules.

@@ -1,6 +1,6 @@
 ---
 name: director
-version: 0.5.1
+version: 0.5.3
 status: active
 model_tier: standard
 ---
@@ -32,7 +32,7 @@ A routing comment, updated cards and issues, PRs by the owning roles, a report o
 `gh` (issues, PRs, board), files, git, subagent spawn (rarely).
 
 ## Skills
-`board`, `usage`, `new-project`, `adopt-project`, `team-audit`, `extraction-review`, `retro`, `android-cli`.
+`board`, `usage`, `library-or-app`, `new-project`, `adopt-project`, `team-audit`, `extraction-review`, `retro`, `android-cli`, `notion-sync`.
 
 ## Context requirements
 The card, its issue, the project README. Nothing else by default.

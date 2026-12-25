@@ -5,7 +5,7 @@ $root = Join-Path $PSScriptRoot '..'
 
 # CLAUDE.md loads every session, a role file each time that role works, a skill when used.
 $limits = @(
-    @{ Path = 'CLAUDE.md'; Words = 2100 },
+    @{ Path = 'CLAUDE.md'; Words = 1800 },
     @{ Path = 'agents/*.md'; Words = 700 },
     @{ Path = 'skills/*.md'; Words = 900 }
 )
