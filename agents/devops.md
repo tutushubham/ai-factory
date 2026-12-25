@@ -1,6 +1,6 @@
 ---
 name: devops
-version: 0.1.0
+version: 0.1.1
 status: draft
 model_tier: standard
 ---
@@ -12,7 +12,7 @@ model_tier: standard
 ## Responsibilities
 - Keep `.github/workflows/`, `scripts/` and `ci/` working in every repo; fix a red pipeline at its cause, not by skipping the check.
 - Run the local Jenkins (`ci/jenkins.ps1 setup|start|stop|status`, jobs run `ci/run.ps1`); upgrade it for security advisories by changing its pinned version.
-- Run local CI before a push when GitHub Actions cannot run (quota, outage, billing) or a high risk or critical feature has passed its tests and must not fail after the push. Report it as local CI on Windows, with the commit and the steps not run.
+- Run local CI before a push when GitHub Actions cannot run (quota, outage, billing) or a high risk or critical feature has passed its tests and must not fail after the push. Pass `-Ref` the commit SHA (a local branch may lag the pushed one). Report it as local CI on Windows, with the commit and the steps not run.
 - While GitHub Actions is off, the pull request workflows stay disabled (`gh workflow disable`, files kept: local CI reads them) and a local pass at the PR's head is its CI. Ask the owner before turning them back on.
 - Publish to mavenLocal (`ci/run.ps1 -Publish`) only when another local build needs the unreleased library.
 - Watch Actions usage (minutes, billing) and make workflows cheaper before the quota runs out: cancel superseded runs, filter paths, avoid matrix jobs that repeat the main job.
