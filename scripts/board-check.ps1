@@ -4,57 +4,38 @@
 [CmdletBinding(PositionalBinding = $false)]
 param([int]$Days = 2, [string]$Fixture)
 
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.Encoding]::UTF8
+. (Join-Path $PSScriptRoot '_board.ps1')
 $fields = 'Project', 'Agent', 'Priority', 'Risk', 'Approval', 'Estimate', 'Task type'
 
-function Invoke-Graph($query, $variables) {
-    # gh reads the request from a file: Windows PowerShell strips quotes from arguments.
-    $file = [IO.Path]::GetTempFileName()
-    try {
-        $body = @{ query = $query; variables = $variables } | ConvertTo-Json -Depth 5
-        [IO.File]::WriteAllText($file, $body, (New-Object Text.UTF8Encoding($false)))
-        $result = gh api graphql --input $file | ConvertFrom-Json
-        if ($LASTEXITCODE -ne 0) { throw 'GitHub query failed' }
-        $result.data
-    } finally { Remove-Item $file -ErrorAction SilentlyContinue }
-}
-
 function Get-Cards {
-    $root = Join-Path $PSScriptRoot '..'
-    $registry = Get-Content (Join-Path $root 'registry\projects.yml') -Raw
-    $owner = [regex]::Match($registry, '(?m)^\s+owner:\s*(\S+)').Groups[1].Value
-    $number = [int][regex]::Match($registry, '(?m)^\s+number:\s*(\d+)').Groups[1].Value
-    $values = ($fields + 'Status' | ForEach-Object {
-        $alias = ($_ -replace ' ', '').ToLower()
-        "$alias`: fieldValueByName(name:`"$_`"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } ... on ProjectV2ItemFieldNumberValue{ number } }"
-    }) -join ' '
-    $query = "query(`$owner:String!,`$number:Int!,`$cursor:String){ user(login:`$owner){ projectV2(number:`$number){ items(first:50,after:`$cursor){ pageInfo{ hasNextPage endCursor } nodes{ $values content{ ... on Issue{ number title body closed closedAt repository{ nameWithOwner } comments(last:60){ nodes{ url body } } } } } } } } }"
-    $cards = @()
-    $cursor = $null
-    do {
-        $page = (Invoke-Graph $query @{ owner = $owner; number = $number; cursor = $cursor }).user.projectV2.items
-        foreach ($n in $page.nodes) {
-            if (-not $n.content.number) { continue }
-            $card = [ordered]@{
-                Repo = $n.content.repository.nameWithOwner; Number = $n.content.number; Title = $n.content.title
-                Body = "$($n.content.body)"; Closed = $n.content.closed; ClosedAt = $n.content.closedAt
-                Status = $n.status.name; Comments = @($n.content.comments.nodes.body); CommentUrls = @($n.content.comments.nodes.url); Prs = @()
-            }
-            foreach ($f in $fields) {
-                $v = $n.(($f -replace ' ', '').ToLower())
-                $card[$f] = if ($v.name) { $v.name } elseif ($null -ne $v.number) { "$($v.number)" } else { '' }
-            }
-            $cards += [pscustomobject]$card
+    $content = 'title body closed closedAt repository{ nameWithOwner } comments(last:60){ nodes{ url body } }'
+    $cards = @(foreach ($n in (Get-BoardItems ($fields + 'Status') $content 50)) {
+        $card = [ordered]@{
+            Repo = $n.content.repository.nameWithOwner; Number = $n.content.number; Title = $n.content.title
+            Body = "$($n.content.body)"; Closed = $n.content.closed; ClosedAt = $n.content.closedAt
+            Status = $n.status.name; Comments = @($n.content.comments.nodes.body); CommentUrls = @($n.content.comments.nodes.url); Prs = @()
         }
-        $cursor = $page.pageInfo.endCursor
-    } while ($page.pageInfo.hasNextPage)
+        foreach ($f in $fields) {
+            $v = $n.(($f -replace ' ').ToLower())
+            $card[$f] = if ($v.name) { $v.name } elseif ($null -ne $v.number) { "$($v.number)" } else { '' }
+        }
+        [pscustomobject]$card
+    })
 
-    # Pull requests that mention a card, only for the cards checked.
-    $prQuery = 'query($owner:String!,$name:String!,$number:Int!){ repository(owner:$owner,name:$name){ issue(number:$number){ timelineItems(last:30,itemTypes:[CROSS_REFERENCED_EVENT]){ nodes{ ... on CrossReferencedEvent{ source{ ... on PullRequest{ url body merged state createdAt files(first:100){ nodes{ path } } comments(last:40){ nodes{ body } } } } } } } } } }'
-    foreach ($card in (Select-Checked $cards)) {
-        $o, $r = $card.Repo -split '/'
-        $nodes = (Invoke-Graph $prQuery @{ owner = $o; name = $r; number = $card.Number }).repository.issue.timelineItems.nodes
+    # Pull requests that mention a card, only for the cards checked, several cards to a request.
+    $fragment = 'fragment refs on Issue{ timelineItems(last:30,itemTypes:[CROSS_REFERENCED_EVENT]){ nodes{ ... on CrossReferencedEvent{ source{ ... on PullRequest{ url body merged state createdAt files(first:100){ nodes{ path } } comments(last:40){ nodes{ body } } } } } } } }'
+    $checked = @(Select-Checked $cards)
+    $refs = $null
+    for ($i = 0; $i -lt $checked.Count; $i++) {
+        if ($i % 10 -eq 0) {
+            $batch = for ($j = $i; $j -lt [Math]::Min($i + 10, $checked.Count); $j++) {
+                $o, $r = $checked[$j].Repo -split '/'
+                "c$j`: repository(owner:`"$o`",name:`"$r`"){ issue(number:$($checked[$j].Number)){ ...refs } }"
+            }
+            $refs = Invoke-Graph "{ $batch } $fragment"
+        }
+        $card = $checked[$i]
+        $nodes = $refs."c$i".issue.timelineItems.nodes
         # Only pull requests that do this card's work (Closes, Fixes, Part of, Card), not ones that merely mention it.
         $mine = "(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?|part of|card)\W+(\S*$([regex]::Escape($card.Repo))(/issues/|#)|#)$($card.Number)\b"
         $card.Prs = @($nodes.source | Where-Object { $_.url -and $_.body -match $mine } | ForEach-Object {

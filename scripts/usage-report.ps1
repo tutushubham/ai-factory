@@ -2,48 +2,19 @@
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1 [-Days 7]
 param([int]$Days = 7)
 
-$ErrorActionPreference = 'Stop'
-$registry = Get-Content (Join-Path $PSScriptRoot '..\registry\projects.yml') -Raw
-$owner = [regex]::Match($registry, '(?m)^\s+owner:\s*(\S+)').Groups[1].Value
-$number = [int][regex]::Match($registry, '(?m)^\s+number:\s*(\d+)').Groups[1].Value
-
-$query = @'
-query($owner:String!,$number:Int!,$cursor:String){ user(login:$owner){ projectV2(number:$number){
-  items(first:100,after:$cursor){ pageInfo{ hasNextPage endCursor } nodes{
-    content{ ... on Issue{ number createdAt closedAt repository{ name } } }
-    status: fieldValueByName(name:"Status"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
-    project: fieldValueByName(name:"Project"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
-    estimate: fieldValueByName(name:"Estimate"){ ... on ProjectV2ItemFieldNumberValue{ number } }
-    calls: fieldValueByName(name:"Calls"){ ... on ProjectV2ItemFieldNumberValue{ number } }
-    type: fieldValueByName(name:"Task type"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } }
-  } } } } }
-'@
-
-# gh reads the request from a file: Windows PowerShell strips quotes from arguments.
-$cards = @()
-$cursor = $null
-$file = [IO.Path]::GetTempFileName()
-try {
-    do {
-        $body = @{ query = $query; variables = @{ owner = $owner; number = $number; cursor = $cursor } } | ConvertTo-Json -Depth 4
-        [IO.File]::WriteAllText($file, $body, (New-Object Text.UTF8Encoding($false)))
-        $page = (gh api graphql --input $file | ConvertFrom-Json).data.user.projectV2.items
-        foreach ($n in $page.nodes) {
-            $cards += [pscustomobject]@{
-                Card     = '{0}#{1}' -f $n.content.repository.name, $n.content.number
-                Project  = $n.project.name
-                Status   = $n.status.name
-                Estimate = $n.estimate.number
-                Calls    = $n.calls.number
-                Type     = $n.type.name
-                Created  = if ($n.content.createdAt) { [datetime]$n.content.createdAt } else { $null }
-                Closed   = if ($n.content.closedAt) { [datetime]$n.content.closedAt } else { $null }
-            }
-        }
-        $cursor = $page.pageInfo.endCursor
-    } while ($page.pageInfo.hasNextPage)
-}
-finally { Remove-Item $file -ErrorAction SilentlyContinue }
+. (Join-Path $PSScriptRoot '_board.ps1')
+$cards = @(foreach ($n in (Get-BoardItems 'Status', 'Project', 'Estimate', 'Calls', 'Task type' 'createdAt closedAt repository{ name }')) {
+    [pscustomobject]@{
+        Card     = '{0}#{1}' -f $n.content.repository.name, $n.content.number
+        Project  = $n.project.name
+        Status   = $n.status.name
+        Estimate = $n.estimate.number
+        Calls    = $n.calls.number
+        Type     = $n.tasktype.name
+        Created  = [datetime]$n.content.createdAt
+        Closed   = if ($n.content.closedAt) { [datetime]$n.content.closedAt } else { $null }
+    }
+})
 
 function Sum($items, $name) { [int]($items | Measure-Object -Property $name -Sum).Sum }
 
@@ -70,6 +41,6 @@ foreach ($group in ($cards | Group-Object Project | Sort-Object Name)) {
 }
 
 ""
-"Over 1.5 times the estimate (any status):"
-$over = @($cards | Where-Object { $_.Estimate -and $_.Calls -gt (1.5 * $_.Estimate) })
+"Over 1.5 times the estimate (open, or finished in these days):"
+$over = @($cards | Where-Object { (-not $_.Closed -or $_.Closed -ge $since) -and $_.Estimate -and $_.Calls -gt (1.5 * $_.Estimate) })
 if ($over.Count) { $over | ForEach-Object { "  {0}: {1:N0} against {2:N0}" -f $_.Card, $_.Calls, $_.Estimate } } else { "  none" }
