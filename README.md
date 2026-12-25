@@ -8,7 +8,7 @@ A reusable, AI-run studio for building Android apps. A Director and a small crew
 - **Reuse by design:** shared Kotlin libraries and reusable skills are recorded in a module registry, so each new app starts further ahead.
 - **Learning loop:** review findings and failures become lessons, and a retro folds them into checks, skills or role files. Size limits checked in CI keep those files short.
 - **Local CI:** PowerShell and Jenkins scripts run a repo's pull request checks on a local machine.
-- **Built with it so far:** [Phone Optimizer](https://github.com/tutushubham/phone-optimizer), the first app, and [android-libs](https://github.com/tutushubham/android-libs), its library set.
+- **Built with it so far:** [Phone Optimizer](https://github.com/tutushubham/phone-optimizer), the first app, and [android-libs](https://github.com/tutushubham/android-libs), the library set its apps share. In progress: Keep or Toss, a gallery cleaner, and a Vietnam travel companion.
 
 **Stack:** Claude Code (agents, skills, plugins), GitHub Projects, Issues and Actions, Jenkins, PowerShell, Kotlin and the Android SDK and CLI.
 

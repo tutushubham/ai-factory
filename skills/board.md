@@ -1,7 +1,7 @@
 ---
 name: board
-version: 0.3.0
-previous_version: 0.2.2
+version: 0.3.1
+previous_version: 0.3.0
 status: validated
 owner_agent: director
 ---
@@ -11,7 +11,7 @@ owner_agent: director
 **Use when:** finding Ready work, moving or closing a card, adding an issue to the board, setting its fields, or notifying the owner from an unattended run. The board owner and number are in `registry/projects.yml`.
 
 ## Procedure
-1. List cards: `gh project item-list <n> --owner <owner> --format json -L 200`. Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue. A list goes stale: right before taking a card, read its status again and look for an open PR for it.
+1. List cards: `gh project item-list <n> --owner <owner> --format json -L 1000` (a lower limit cuts the list off without saying so). Filter in the shell (`status`, `agent`, `project` are lowercase properties on each item; `content.number` and `content.repository` locate the issue). Never load every issue. A list goes stale: right before taking a card, read its status again and look for an open PR for it.
 2. IDs for edits: `gh project view <n> --owner <owner> --format json` (project id) and `gh project field-list <n> --owner <owner> --format json` (field and option ids).
 3. Move a card or set a field: `gh project item-edit --id <item> --project-id <pid> --field-id <fid> --single-select-option-id <oid>`; for the numeric `Estimate` and `Calls` fields use `--number <n>`.
 4. New issue: `gh issue create -R <repo> ...`, then `gh project item-add <n> --owner <owner> --url <issue-url> --format json`, then set Status, Project, Agent, Priority, Risk, Approval, Estimate and Task type.
@@ -43,3 +43,4 @@ In: board owner and number. Out: cards in the right column with their fields fil
 | 0.2.1 | a card's status and open PRs are read again before it is taken | two runs took one card and opened two PRs | android-libs#25 | phone-optimizer (one run) | draft |
 | 0.2.2 | Insights charts named as UI-only | the dashboard decision uses them instead of a custom viewer | ai-factory#107 | none yet | draft |
 | 0.3.0 | takes the column, field, issue and notification rules from `CLAUDE.md` | every session loaded rules only board work needs | owner request | none yet | draft |
+| 0.3.1 | the list limit is 1000 | the board grew from 129 to 168 items in two days, close to the old limit of 200 | board count, 2026-12-25 | none yet | draft |
