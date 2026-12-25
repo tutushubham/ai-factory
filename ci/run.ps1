@@ -66,7 +66,7 @@ foreach ($file in @(git -C $source ls-tree --name-only $sha .github/workflows/))
                 if ($yaml[$i].Trim()) { $skipped += $yaml[$i].Trim() }
             }
         } elseif ($value -match '^\./gradlew\s' -and $value -match '\$\{\{ matrix\.module \}\}') {
-            # A job per module: run here once for each module the build lists.
+            # A job per module: run here in one go for every module the build lists.
             $perModule += $value
         } elseif ($value -match '^\./(gradlew|scripts/[\w.-]+\.ps1)(\s|$)' -and $value -notmatch '\$\{\{') {
             $commands += $value
@@ -120,12 +120,16 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'gradlew listModules failed' }
         $modules = @(("$listed" | ConvertFrom-Json) | ForEach-Object { $_ })
         if (-not $modules.Count) { throw 'listModules listed no module' }
+        foreach ($name in $modules) { if ($name -notmatch '^[\w-]+$') { throw "bad module name '$name'" } }
+        # One Gradle run for all modules: they share this checkout, so a run each adds only start-up time.
         foreach ($command in $perModule) {
-            foreach ($name in $modules) {
-                if ($name -notmatch '^[\w-]+$') { throw "bad module name '$name'" }
-                $parts = @($command.Replace('${{ matrix.module }}', $name) -split '\s+' | Where-Object { $_ })
-                Invoke-Native '.\gradlew.bat' (@($parts | Select-Object -Skip 1) + '--no-daemon' + $isolate)
-            }
+            $parts = @($command.Replace('${{ matrix.module }}', '<module>') -split '\s+' | Where-Object { $_ } | Select-Object -Skip 1)
+            # Only a task may name the module: a repeated option would keep its last value and check one module.
+            if (@($parts | Where-Object { $_.Contains('<module>') -and $_ -notmatch '^:<module>:[\w-]+$' }).Count) { throw "cannot run for all modules at once: $command" }
+            $arguments = @(foreach ($part in $parts) {
+                    if ($part.Contains('<module>')) { $modules | ForEach-Object { $part.Replace('<module>', $_) } } else { $part }
+                })
+            Invoke-Native '.\gradlew.bat' ($arguments + '--no-daemon' + $isolate)
         }
     }
     if ($Publish) {
