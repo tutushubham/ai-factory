@@ -123,6 +123,8 @@ try {
         # One Gradle run for all modules: they share this checkout, so a run each adds only start-up time.
         foreach ($command in $perModule) {
             $parts = @($command.Replace('${{ matrix.module }}', '<module>') -split '\s+' | Where-Object { $_ } | Select-Object -Skip 1)
+            # Only a task may name the module: a repeated option would keep its last value and check one module.
+            if (@($parts | Where-Object { $_.Contains('<module>') -and $_ -notmatch '^:<module>:[\w-]+$' }).Count) { throw "cannot run for all modules at once: $command" }
             $arguments = @(foreach ($part in $parts) {
                     if ($part.Contains('<module>')) { $modules | ForEach-Object { $part.Replace('<module>', $_) } } else { $part }
                 })
