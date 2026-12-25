@@ -4,7 +4,7 @@ A reusable, AI-run studio for building Android apps. A Director and a small crew
 
 ## What it shows
 - **Agent orchestration:** a Director agent routes cards from one GitHub Project board to eight role agents (product research, Android architect, UX/UI designer, Android engineer, code reviewer, QA, documentation, DevOps). Each role has a written contract covering responsibilities, boundaries, permissions and how its work is judged.
-- **Human in the loop:** the Director never merges, publishes or spends without the owner's approval. Work waits in Approval Required and Review.
+- **Human in the loop:** the Director never publishes, spends or changes its own rules without the owner's approval. A card's PR merges only after its checks and review pass; high-risk work waits in Approval Required.
 - **Reuse by design:** shared Kotlin libraries and reusable skills are recorded in a module registry, so each new app starts further ahead.
 - **Learning loop:** review findings and failures become lessons, and a retro folds them into checks, skills or role files. Size limits checked in CI keep those files short.
 - **Local CI:** PowerShell and Jenkins scripts run a repo's pull request checks on a local machine.
@@ -31,7 +31,7 @@ Open a Claude Code session in this repo, then:
 - `powershell -ExecutionPolicy Bypass -File scripts/usage-report.ps1` shows estimated against actual tool calls, bugs and unrun checks per project.
 - `powershell -ExecutionPolicy Bypass -File scripts/lessons.ps1` shows open lessons and review findings.
 
-Work waits for you in **Approval Required** and **Review**. The Director never merges, publishes or spends without your approval.
+Work waits for you in **Approval Required** and **Review**. Card PRs merge under your standing approval once checks and review pass; rule changes, releases, spending and high-risk cards always wait for you (`CLAUDE.md`, Safety rules).
 
 The Ready check can also be scheduled to run unattended ([ARCHITECTURE.md](ARCHITECTURE.md), Runtime).
 
