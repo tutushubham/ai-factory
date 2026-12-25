@@ -1,7 +1,7 @@
 ---
 name: device-run
-version: 0.1.2
-previous_version: 0.1.1
+version: 0.1.3
+previous_version: 0.1.2
 status: draft
 owner_agent: qa-director
 ---
@@ -11,7 +11,7 @@ owner_agent: qa-director
 **Use when:** verifying that a debug build installs, launches and survives on the emulator or a connected phone, or running instrumented tests on it.
 
 ## Procedure
-1. Precondition: `adb devices -l` lists a device in `device` state (not `unauthorized`/`offline`). Use the installed emulator; hardware, vendor and final checks need the phone. With several devices attached, set `ANDROID_SERIAL` so adb and Gradle use only yours. If the check needs the phone and it is missing: move the card to Blocked, comment the user steps (enable Developer options > USB debugging, connect, File transfer mode, accept the prompt), stop; do not poll. The adb path is in `CLAUDE.local.md`.
+1. Precondition: `adb devices -l` lists a device in `device` state (not `unauthorized`/`offline`). Use the installed emulator, after checking free disk and memory; hardware, vendor and final checks need the phone. With several devices attached, set `ANDROID_SERIAL` so adb and Gradle use only yours. If the check needs the phone and it is missing: move the card to Blocked, comment the user steps (enable Developer options > USB debugging, connect, File transfer mode, accept the prompt), stop; do not poll. The adb path is in `CLAUDE.local.md`.
 2. Record model, Android version and API (`getprop ro.product.model`, `ro.build.version.release`, `ro.build.version.sdk`) in `CLAUDE.local.md`. Never record the serial.
 3. Install: `./gradlew installDebug` (see `skills/android-build.md`).
 4. Launch: `adb logcat -c`, then `adb shell am start -W -n <applicationId>/.MainActivity` (check `Status: ok`); wait ~4 s; `adb shell pidof <applicationId>` must return a pid.
@@ -35,3 +35,4 @@ In: the issue, a connected authorized device, debug-buildable project. Out: pass
 | 0.1.0 | initial draft | first real-device run | android-template PR 5 | android-template | draft (one run) |
 | 0.1.1 | `wm size`/`wm density` allowed with owner approval and a mandatory reset | the adaptive checks need other widths, which step 8 forbade | phone-optimizer#57 step 24, audit finding QA-14 (ai-factory#139) | none yet | draft |
 | 0.1.2 | the installed emulator counts as a device; one device chosen by `ANDROID_SERIAL` | step 1 blocked the card without a phone, though the owner allowed the emulator; several devices are often attached | emulator run in android-libs#72; owner, 2026-12-22 | phone-optimizer | draft |
+| 0.1.3 | free disk and memory checked before booting an emulator | an emulator was created on a full, shared machine and the card ran far over | phone-optimizer#33 | none yet | draft |
