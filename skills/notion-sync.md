@@ -1,7 +1,7 @@
 ---
 name: notion-sync
-version: 0.1.0
-previous_version: none
+version: 0.1.1
+previous_version: 0.1.0
 status: draft
 owner_agent: director
 ---
@@ -11,19 +11,9 @@ owner_agent: director
 **Use when:** a run worked on at least one card, just before the report.
 
 ## Procedure
-1. Connection: the tools come from the owner's claude.ai Notion connector; no repo config. The Notion line in `CLAUDE.local.md` of the main checkout names the data source: the **Projects** database on the page "2026 Goal Tracker". If the tools are missing, need sign-in or fail, say so in the report and carry on: this never blocks a card.
-2. Rows: read them once (`notion-query-data-sources`, mode `rows`). One row stands for one repo; update only the rows of repos this run worked on, matched by the `Repo` URL:
-
-   | Board project | Repo | Row |
-   |---|---|---|
-   | factory | ai-factory | ai-factory |
-   | phone-optimizer | phone-optimizer | Phone Optimizer |
-   | phone-optimizer | android-libs | android-libs |
-   | keep-or-toss | FocusFlow | FocusFlow |
-   | travel-companion | Android-Zaika-e-Gwalior | none yet |
-
-   Another repo: its row is the one with its URL. No row: create one with Project, Repo and Status, and add it here. Two rows with the same URL: update neither and say so in the report.
-3. Count the repo's cards, after the last card has moved: `gh project item-list <n> --owner <owner> --format json -L 400 -q '[.items[] | select(.content.repository=="<owner>/<repo>")] | group_by([.priority,.status])[] | "\(.[0].priority) \(.[0].status) \(length)"'`.
+1. Connection: the tools come from the owner's claude.ai Notion connector; no repo config. They may be deferred: load them with the tool search first. The Notion line in `CLAUDE.local.md` of the main checkout names the data source: the **Projects** database on the page "2026 Goal Tracker". If the tools are missing, need sign-in or fail, say so in the report and carry on: this never blocks a card.
+2. Rows: read them once (`notion-query-data-sources`, mode `rows`). One row stands for one repo, matched by its `Repo` URL, not by the board's Project; update only the rows of repos this run worked on. No row: create one with Project, Repo and Status. Two rows with the same URL: update neither and say so in the report.
+3. Count the repo's cards, after the last card has moved: `gh project item-list <n> --owner <owner> --format json -L 1000 -q '[.items[] | select(.content.repository=="<owner>/<repo>")] | group_by([.priority,.status])[] | "\(.[0].priority) \(.[0].status) \(length)"'`.
 4. Set these fields with `notion-update-page`, command `update_properties`, and no others:
    - **Status:** Live once a release is out; else Idle with no open cards; Paused when every open card is in Testing, Blocked or Approval Required, or waits on one that is; else Building.
    - **Next steps:** one or two plain sentences: the next card that can be worked, and what the owner must do. Read the old text first and keep any request to the owner that is still open.
@@ -45,3 +35,4 @@ In: the repos this run worked on, the board. Out: their Notion rows current; one
 | version | what changed | why | evidence | projects validated in | validation status |
 |---|---|---|---|---|---|
 | 0.1.0 | initial procedure | the owner's Notion page went stale because its nightly routine cannot read the board | ai-factory#150 | none yet | draft |
+| 0.1.1 | rows are matched by repo URL alone; deferred tools; a higher list limit | the table of rows was out of date a day after it was written; the unattended run found the tools deferred | ai-factory#149 | none yet | draft |
