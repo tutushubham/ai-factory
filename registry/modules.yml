@@ -23,7 +23,7 @@ modules:
     version: "unreleased: nothing published; modules move together, each at the version listed"
     modules:
       - {name: model, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "shared types: access state, feature id, measurement with source, action result, history entry", usage: model/README.md}
-      - {name: designsystem, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "brand-neutral Material 3 tokens, DsTheme, neutral scheme, status roles; SourceLabel, StateCard, ResultCard, LockedBadge, EmptyState, SelectableList, ConfirmSheet, AdSlotFrame; AdaptiveInfo, FoldProvider, HingeSafe, TwoPane, TabletopLayout, AdaptiveScaffold", usage: designsystem/README.md}
+      - {name: designsystem, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "brand-neutral Material 3 tokens, DsTheme, neutral scheme, status roles; SourceLabel, StateCard, ResultCard, LockedBadge, EmptyState, SelectableList, ConfirmSheet, AdSlotFrame; AdaptiveInfo, FoldProvider, HingeSafe, TwoPane, TabletopLayout, AdaptiveScaffold; gradient ScreenBackground, Tile, HeroNumber, number styles, RingGauge, Sparkline, BarChart", usage: designsystem/README.md}
       - {name: prefs, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "shared settings on DataStore: theme mode, haptics, sound, onboarding, ads consent shown", usage: prefs/README.md}
       - {name: device, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "read-only battery, memory and display readers and system settings screens; no permissions", usage: device/README.md}
       - {name: haptics, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "platform haptics and completion sound that respect app, system and TalkBack settings", usage: haptics/README.md}
