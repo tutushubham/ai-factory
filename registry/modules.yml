@@ -37,7 +37,7 @@ modules:
       - {name: media, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "photo and video albums, items and the largest files from MediaStore; trash and permanent delete only through a safety confirmation, with removed, not removed and unverified outcomes; declares no permission (the app declares READ_MEDIA_*)", usage: media/README.md}
       - {name: testing, version: 0.1.0-SNAPSHOT, maturity: experimental, purpose: "test-only helpers: fixed instant, test measurement, screen-size matrix, @PreviewAdaptive, size x posture matrix and simulated folds; fakes (settings, battery, system screens, haptics, access provider, media source and remover) and verifyAccessProviderContract, the check every access provider runs", usage: testing/README.md}
     dependencies: [Kotlin 2.4.21, AGP 9.5.3, Compose BOM 2026.11.01, Gradle 9.9.2, AndroidX Window 1.5.1, DataStore 1.3.0, Navigation 3 1.2.2, Robolectric 4.18.1 (tests)]
-    compatibility: {minSdk: 31, compileSdk: 37.2, targetSdk: 36, jdk: 21}
+    compatibility: {minSdk: 33, compileSdk: 37.2, targetSdk: 36, jdk: 21}
     tests: "unit and Robolectric tests in every module; screenshot tests only in catalog; CI job per module. Checked on a phone in phone-optimizer#57 (defects: android-libs#36); media, safety and disclosure also through keep-or-toss (FocusFlow#5, FocusFlow#8)"
     documentation: README (module list), one README per module, catalog sample app
     maturity: experimental
