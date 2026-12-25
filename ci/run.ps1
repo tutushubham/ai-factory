@@ -15,7 +15,8 @@ if (-not $Ref) { $Ref = 'HEAD' }
 if ($Repo -notmatch '^[A-Za-z][\w.-]*$') { throw "bad -Repo '$Repo'" }
 if ($Ref -notmatch '^\w[\w./-]*$') { throw "bad -Ref '$Ref'" }
 if ($Module -and $Module -notmatch '^[\w-]+$') { throw "bad -Module '$Module'" }
-if ($Work -match '\s') { throw '-Work must not contain spaces' }
+# C:name without a slash (Git Bash drops unquoted backslashes) would build inside the current folder.
+if ($Work -notmatch '^[A-Za-z]:[\\/]\S*$') { throw "-Work must be a full path without spaces, not '$Work'" }
 # Builds run repo code; they do not get this shell's credentials.
 Get-ChildItem env: | Where-Object { $_.Name -match '(?i)TOKEN|SECRET|PASSWORD|API_?KEY|_PAT$|^CLAUDE|^ANTHROPIC' } |
     ForEach-Object { [Environment]::SetEnvironmentVariable($_.Name, $null) }

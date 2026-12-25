@@ -9,16 +9,13 @@
 [CmdletBinding(PositionalBinding = $false)]
 param([string[]]$Role, [string]$Find)
 
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.Encoding]::UTF8
+. (Join-Path $PSScriptRoot '_board.ps1')
 $root = Join-Path $PSScriptRoot '..'
-$projects = Get-Content (Join-Path $root 'registry\projects.yml') -Raw
 $modules = Get-Content (Join-Path $root 'registry\modules.yml') -Raw
-$owner = [regex]::Match($projects, '(?m)^\s+owner:\s*(\S+)').Groups[1].Value
 $known = @(Get-ChildItem (Join-Path $root 'agents\*.md') | ForEach-Object BaseName | Where-Object { $_ -ne '_TEMPLATE' })
 
 $repos = @("$owner/ai-factory")
-$repos += [regex]::Matches($projects, "(?m)^\s+-\s+($owner/[\w.-]+)\s*$") | ForEach-Object { $_.Groups[1].Value }
+$repos += [regex]::Matches($registry, "(?m)^\s+-\s+($owner/[\w.-]+)\s*$") | ForEach-Object { $_.Groups[1].Value }
 $repos += [regex]::Matches($modules, "github\.com/($owner/[\w.-]+)") | ForEach-Object { $_.Groups[1].Value }
 $repos = $repos | Sort-Object -Unique
 

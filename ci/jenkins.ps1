@@ -60,8 +60,9 @@ switch ($Action) {
         # A copy, so jobs do not depend on which checkout or worktree ran setup.
         Copy-Item (Join-Path $PSScriptRoot 'run.ps1') (Join-Path $Root 'bin\run.ps1') -Force
         $ref = @{ REF = @('HEAD', 'Branch, tag or commit of the local clone') }
+        # In a worktree .git is a file: only clones get jobs.
         $repos = @(Get-ChildItem $Clones -Directory | Where-Object {
-            (Test-Path (Join-Path $_.FullName '.git')) -and (Test-Path (Join-Path $_.FullName '.github\workflows'))
+            (Test-Path (Join-Path $_.FullName '.git') -PathType Container) -and (Test-Path (Join-Path $_.FullName '.github\workflows'))
         })
         foreach ($repo in $repos) {
             $name = $repo.Name
